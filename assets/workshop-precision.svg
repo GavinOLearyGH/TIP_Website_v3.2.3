@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Precision golf club workshop</title>
+  <desc id="desc">A close editorial view of an iron head, shaft, measuring caliper and build sheet on a dark green workshop bench.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061e15"/>
+      <stop offset="0.56" stop-color="#0b4d30"/>
+      <stop offset="1" stop-color="#073e28"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#cfd7d2"/>
+      <stop offset="0.48" stop-color="#7d8b84"/>
+      <stop offset="0.7" stop-color="#f5f7f6"/>
+      <stop offset="1" stop-color="#839089"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d7973"/>
+      <stop offset="0.5" stop-color="#26342d"/>
+      <stop offset="1" stop-color="#b8c0bc"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity=".36"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="1085" cy="88" r="290" fill="#0f6b3a" opacity=".38"/>
+  <circle cx="106" cy="790" r="260" fill="#061e15" opacity=".64"/>
+  <path d="M0 675C280 602 495 650 720 596S1002 515 1200 562V900H0Z" fill="#041711" opacity=".54"/>
+
+  <!-- specification sheet -->
+  <g transform="translate(80 96) rotate(-4 235 245)" filter="url(#shadow)">
+    <rect x="0" y="0" width="470" height="490" rx="12" fill="#f7f4eb"/>
+    <rect x="28" y="28" width="414" height="434" rx="4" fill="#fffdf8" stroke="#cad4ce" stroke-width="2"/>
+    <text x="58" y="78" font-family="Arial, sans-serif" font-size="20" letter-spacing="5" font-weight="700" fill="#08763d">THE IRISH PAR</text>
+    <text x="58" y="116" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#101713">BUILD SPECIFICATION</text>
+    <line x1="58" y1="138" x2="412" y2="138" stroke="#0b4d30" stroke-width="3"/>
+    <g font-family="Arial, sans-serif" font-size="18" fill="#425047">
+      <text x="58" y="184">LOFT</text><text x="300" y="184" font-weight="700" fill="#101713">34.0°</text>
+      <text x="58" y="229">LIE</text><text x="300" y="229" font-weight="700" fill="#101713">63.0°</text>
+      <text x="58" y="274">LENGTH</text><text x="300" y="274" font-weight="700" fill="#101713">36.75"</text>
+      <text x="58" y="319">SWINGWEIGHT</text><text x="300" y="319" font-weight="700" fill="#101713">D2</text>
+      <text x="58" y="364">TOTAL WEIGHT</text><text x="300" y="364" font-weight="700" fill="#101713">435 g</text>
+    </g>
+    <g stroke="#d5ddd8" stroke-width="2"><line x1="58" y1="196" x2="412" y2="196"/><line x1="58" y1="241" x2="412" y2="241"/><line x1="58" y1="286" x2="412" y2="286"/><line x1="58" y1="331" x2="412" y2="331"/><line x1="58" y1="376" x2="412" y2="376"/></g>
+    <rect x="58" y="406" width="112" height="25" rx="12" fill="#e6f1ea"/><text x="74" y="424" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" font-weight="700" fill="#08763d">MEASURED</text>
+  </g>
+
+  <!-- shaft -->
+  <g filter="url(#shadow)">
+    <path d="M358 815L895 185" stroke="#1d2822" stroke-width="42" stroke-linecap="round"/>
+    <path d="M358 815L895 185" stroke="url(#steelDark)" stroke-width="28" stroke-linecap="round"/>
+    <path d="M365 805L891 192" stroke="#edf3ef" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  </g>
+
+  <!-- iron head -->
+  <g transform="translate(775 115) rotate(13 150 145)" filter="url(#shadow)">
+    <path d="M88 38C154 3 257 8 314 58c13 92-18 188-102 253-64 21-137 9-182-39-37-73-34-169 7-236 14-22 29-36 51-48Z" fill="url(#steel)" stroke="#17221d" stroke-width="8"/>
+    <path d="M83 76c75-30 166-26 222 12-2 49-15 91-41 127-67 18-145 7-193-28-12-39-8-79 12-111Z" fill="#dce2df" opacity=".7"/>
+    <path d="M102 104h165M93 139h180M88 174h176M94 209h143" stroke="#7b8982" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+    <circle cx="174" cy="158" r="38" fill="#0b4d30"/>
+    <path d="M156 139h36v41h-36z" fill="none" stroke="#fff" stroke-width="5"/><text x="174" y="166" text-anchor="middle" font-family="Arial" font-size="18" font-weight="800" fill="#fff">TIP</text>
+    <path d="M52 255c22 38 57 57 107 67" fill="none" stroke="#f7fbf8" stroke-width="7" opacity=".8"/>
+  </g>
+
+  <!-- caliper -->
+  <g transform="translate(618 600) rotate(-9 250 95)" filter="url(#shadow)">
+    <rect x="0" y="72" width="466" height="48" rx="10" fill="url(#steel)" stroke="#2b3831" stroke-width="5"/>
+    <rect x="118" y="39" width="154" height="112" rx="10" fill="#17261f" stroke="#d7ded9" stroke-width="5"/>
+    <rect x="139" y="63" width="112" height="42" rx="4" fill="#d8eadf"/>
+    <text x="195" y="92" text-anchor="middle" font-family="monospace" font-size="26" font-weight="700" fill="#073e28">36.75</text>
+    <path d="M22 71V5h28v67M418 72V7h28v65" fill="none" stroke="url(#steel)" stroke-width="20"/>
+    <g stroke="#26332c" stroke-width="3"><line x1="302" y1="75" x2="302" y2="116"/><line x1="327" y1="75" x2="327" y2="116"/><line x1="352" y1="75" x2="352" y2="116"/><line x1="377" y1="75" x2="377" y2="116"/></g>
+  </g>
+
+  <!-- editorial label -->
+  <g transform="translate(74 770)">
+    <text x="0" y="0" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="5">MEASURED. ADJUSTED. DOCUMENTED.</text>
+    <line x1="0" y1="30" x2="610" y2="30" stroke="#d6c394" stroke-width="3"/>
+  </g>
+</svg>

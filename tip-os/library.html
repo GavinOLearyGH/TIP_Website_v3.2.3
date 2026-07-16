@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TIP Locker — The Irish Par Curriculum</title>
+  <meta name="description" content="The TIP Locker: training, equipment, journeys, and learning for your golf." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <div class="app-shell locker-shell">
+    <header class="topbar">
+      <a class="top-action locker-back" href="./game.html" aria-label="Back to TIP">←</a>
+      <div class="brand-lockup">
+        <img src="./tip-logo.png" alt="The Irish Par" class="brand-logo" />
+        <div>
+          <div class="brand-kicker">The Irish Par</div>
+          <h1>TIP Locker</h1>
+        </div>
+      </div>
+      <span class="top-action locker-mark" aria-hidden="true">TIP</span>
+    </header>
+
+    <main class="main locker-main">
+      <section class="card locker-intro">
+        <div class="label">TIP Locker</div>
+        <h2 class="title">Everything that helps build your golfer.</h2>
+        <p class="subtitle">Find training, equipment guidance, journey references, and ideas worth bringing back to TIP.</p>
+        <label class="input locker-search"><span>Search your Locker</span><input id="lockerSearch" type="search" placeholder="Tempo, wedges, mobility, putting..." /></label>
+      </section>
+
+      <nav class="locker-tabs" aria-label="Locker sections">
+        <button class="active" data-locker-tab="training">Training</button>
+        <button data-locker-tab="equipment">Equipment</button>
+        <button data-locker-tab="journeys">Journeys</button>
+        <button data-locker-tab="learning">Learning</button>
+      </nav>
+
+      <section id="lockerPersonalResults" class="locker-personal-results"></section>
+
+      <section id="locker-training" class="locker-panel active">
+        <section class="card locker-section-head"><div class="label">Training</div><h2 class="title small-title">Work you can do.</h2><p class="subtitle">Browse drills across Swing, Skill, Stretch, and Strength.</p></section>
+        <div id="trainingResults" class="locker-grid"></div>
+      </section>
+
+      <section id="locker-equipment" class="locker-panel">
+        <section class="card locker-section-head"><div class="label">Equipment</div><h2 class="title small-title">Know what is in your hands.</h2><p class="subtitle">Simple references for club care, fitting, and workshop decisions.</p></section>
+        <div class="locker-grid" data-static-section="equipment"></div>
+      </section>
+
+      <section id="locker-journeys" class="locker-panel">
+        <section class="card locker-section-head"><div class="label">Journeys</div><h2 class="title small-title">Know the path without forcing the result.</h2><p class="subtitle">Use these references to understand the work behind each season goal.</p></section>
+        <div class="locker-grid" data-static-section="journeys"></div>
+      </section>
+
+      <section id="locker-learning" class="locker-panel">
+        <section class="card locker-section-head"><div class="label">Learning</div><h2 class="title small-title">Ideas worth carrying to the course.</h2><p class="subtitle">The Irish Par philosophy, methods, books, and pocket references.</p></section>
+        <div class="locker-grid" data-static-section="learning"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="lockerDialog" class="mission-dialog locker-dialog">
+    <div id="lockerDialogContent"></div>
+    <button class="btn secondary" id="closeLockerDialog" type="button">Close</button>
+  </dialog>
+
+  <script src="./data/tip-curriculum-v1.js"></script>
+  <script src="./tip-lesson-ui.js"></script>
+  <script>
+  (() => {
+    const curriculum = window.TIP_CURRICULUM?.lessons || [];
+    const byId = Object.fromEntries(curriculum.map(x=>[x.lessonId,x]));
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const safeJSON = (key,fallback=[]) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
+    const list = items => (items || []).map(x=>`<li>${esc(x)}</li>`).join('');
+    const notebookItems = () => safeJSON('tip_os_notebook',[]).map(n=>({kind:'note',section:'your-notes',id:n.id || `note-${Math.random()}`,title:n.title || 'Golfer Note',text:n.text || n.reflection || '',meta:`Your Notes${n.date ? ` • ${n.date}` : ''}`,sourceNote:n}));
+    const staticItems = {
+      equipment: curriculum.filter(x=>x.foundation==='Builder'),
+      journeys: curriculum.filter(x=>x.foundation==='Journey'),
+      learning: curriculum.filter(x=>['Mind','Experience'].includes(x.foundation))
+    };
+    const dialog=document.getElementById('lockerDialog'), content=document.getElementById('lockerDialogContent'); let activeItem=null;
+    function contextFrom(item,action='ask'){ return {action,kind:item.kind||'lesson',id:item.lessonId||item.id||'',lessonId:item.lessonId||'',title:item.title||'Locker Item',text:item.summary||item.text||'',how:(item.instructions||[]).join(' '),meta:`${item.foundation||''}${item.skill?` • ${item.skill}`:''}`,dimension:item.foundation||'',category:item.skill||'',section:item.section||''}; }
+    function handoff(item,action){ localStorage.setItem('tip_locker_context',JSON.stringify(contextFrom(item,action))); location.href='./game.html'; }
+    function lessonHTML(x){ return window.TIPLessonUI.render(x,[]); }
+    function openItem(item){
+      activeItem=item;
+      if(item.kind==='note'){
+        content.innerHTML=`<div class="modal-card"><div class="label">${esc(item.meta)}</div><h2>${esc(item.title)}</h2><p class="subtitle">${esc(item.text)}</p><div class="locker-detail-actions one-action"><button class="btn" id="lockerAsk">Ask TIP About This Note</button></div></div>`;
+        dialog.showModal(); requestAnimationFrame(()=>{dialog.scrollTop=0;content.scrollTop=0;});
+        document.getElementById('lockerAsk').onclick=()=>handoff(activeItem,'ask');
+        return;
+      }
+      window.TIPLessonUI.open({ lesson:item, actions:[
+        {label:'Ask TIP About This',secondary:true,onClick:()=>handoff(item,'ask')},
+        {label:'Build a Plan From This',onClick:()=>handoff(item,'build')}
+      ]});
+    }
+    document.getElementById('closeLockerDialog').onclick=()=>dialog.close();
+    const card=item=>`<article class="card locker-item" data-open-locker="${esc(item.lessonId||item.id)}"><div><div class="locker-meta">${esc(item.foundation||item.meta||'TIP Locker')}${item.skill?` • ${esc(item.skill)}`:''}</div><h3>${esc(item.title)}</h3><p>${esc(item.summary||item.text||'')}</p>${item.durationMinutes?`<small>${esc((item.location||[]).join(' / '))} • ${item.durationMinutes} min</small>`:''}</div><button class="locker-ask" data-open-locker="${esc(item.lessonId||item.id)}">Open Lesson</button></article>`;
+    const training=curriculum.filter(x=>['Swing','Skill','Stretch','Strength'].includes(x.foundation));
+    const allItems=()=>[...training,...notebookItems(),...Object.entries(staticItems).flatMap(([section,arr])=>arr.map(x=>({...x,section,kind:'reference'})))];
+    const findItem=id=>allItems().find(x=>(x.lessonId||x.id)===id);
+    function renderTraining(term=''){ const q=term.trim().toLowerCase(); const found=training.filter(x=>!q||[x.title,x.summary,x.foundation,x.skill,x.area,...(x.planTags||[])].join(' ').toLowerCase().includes(q)).slice(0,100); document.getElementById('trainingResults').innerHTML=found.length?found.map(card).join(''):'<section class="card"><p class="subtitle">Nothing matched that search.</p></section>'; }
+    function renderStatic(){document.querySelectorAll('[data-static-section]').forEach(el=>{el.innerHTML=(staticItems[el.dataset.staticSection]||[]).map(card).join('')});}
+    function renderPersonal(term=''){const q=term.trim().toLowerCase(),el=document.getElementById('lockerPersonalResults'); if(!q){el.classList.remove('show');el.innerHTML='';return;} const found=notebookItems().filter(x=>[x.title,x.text,x.meta].join(' ').toLowerCase().includes(q)).slice(0,20); el.classList.add('show'); el.innerHTML=`<section class="card"><div class="label">Your Notes</div><h3>${found.length?`${found.length} note${found.length===1?'':'s'} found`:'No notes found'}</h3>${found.length?`<div class="locker-grid">${found.map(card).join('')}</div>`:'<p class="subtitle">TIP did not find that phrase in your golf notes yet.</p>'}</section>`;}
+    document.addEventListener('click',e=>{const btn=e.target.closest('[data-open-locker]');if(!btn)return;const item=findItem(btn.dataset.openLocker);if(item){e.preventDefault();openItem(item);}});
+    document.querySelectorAll('[data-locker-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-locker-tab]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.locker-panel').forEach(p=>p.classList.toggle('active',p.id===`locker-${btn.dataset.lockerTab}`));scrollTo({top:0,behavior:'smooth'});});
+    document.getElementById('lockerSearch').addEventListener('input',e=>{document.querySelector('[data-locker-tab="training"]').click();renderTraining(e.target.value);renderPersonal(e.target.value);});
+    renderTraining();renderStatic();
+  })();
+  </script>
+  <script src="./pwa-register.js"></script>
+</body>
+</html>

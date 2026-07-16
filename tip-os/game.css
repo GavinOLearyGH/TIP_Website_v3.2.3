@@ -1,0 +1,1083 @@
+:root{
+  --bg:#fbfaf4;--bg2:#f4efe2;--paper:#ffffff;--cream:#fffaf0;
+  --ink:#122218;--muted:#6d776f;--muted2:#929a93;
+  --green:#006b3b;--green2:#0b4b31;--green3:#e8f2eb;
+  --gold:#c9a646;--gold2:#9f7921;--gold3:#fff2c8;
+  --line:#e4dece;--line2:#d2c8ad;--danger:#cf5f48;--blue:#4b86bd;
+  --shadow:0 18px 42px rgba(35,42,34,.10);--shadow2:0 8px 22px rgba(35,42,34,.08);
+}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100svh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:
+radial-gradient(circle at 50% -12%,rgba(0,107,59,.11),transparent 34%),
+linear-gradient(180deg,#fff,#fbfaf4 42%,#f6f1e7);color:var(--ink)}
+button,input,textarea,select{font:inherit}.app-shell{max-width:500px;margin:0 auto;min-height:100svh;padding-bottom:118px;position:relative}.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:11px 12px;background:rgba(255,255,255,.88);border-bottom:1px solid rgba(201,166,70,.22);backdrop-filter:blur(18px);box-shadow:0 8px 24px rgba(18,34,24,.05)}.brand-lockup{display:flex;justify-content:center;align-items:center;gap:9px}.brand-logo{width:30px;height:30px;object-fit:contain}.brand-kicker,.label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold2);font-weight:950}.brand-lockup h1{font-size:15px;line-height:1;margin:1px 0 0;text-align:left;color:var(--ink);font-weight:950}.top-action{width:40px;height:40px;border-radius:15px;border:1px solid var(--line);background:#fff;color:var(--green);font-weight:950;box-shadow:var(--shadow2)}.main{padding:16px}.view{display:none;animation:rise .25s ease-out}.view.active{display:block}@keyframes rise{from{opacity:.65;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow2);margin-bottom:14px}.hero-card{min-height:235px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fffaf0 46%,#edf6ef 100%);border:1px solid rgba(201,166,70,.34);box-shadow:0 22px 54px rgba(0,107,59,.11)}.hero-card:before{content:"";position:absolute;inset:0;background:url('./springhaven_scorecard.png') center/cover;opacity:.055;filter:contrast(.9) saturate(.2)}.hero-card:after{content:"";position:absolute;right:-38px;top:-48px;width:166px;height:166px;border-radius:50%;background:rgba(0,107,59,.08)}.hero-card>*{position:relative;z-index:1}.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hero-logo{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,107,59,.14))}.title{font-size:31px;line-height:1.02;margin:5px 0;color:var(--ink);font-weight:950;letter-spacing:-.03em}.title.small-title{font-size:24px}.subtitle{color:var(--muted);line-height:1.45;margin:6px 0 0}.small{font-size:12px;color:var(--muted)}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.row{display:flex;gap:12px;align-items:center}.btn{width:100%;border:0;border-radius:18px;padding:15px 16px;background:linear-gradient(180deg,#0f8e52,#006b3b);color:#fff;font-weight:950;letter-spacing:.01em;box-shadow:0 14px 28px rgba(0,107,59,.22)}.btn.gold{background:linear-gradient(180deg,#e8ca64,#b88d28);color:#16140b}.btn.secondary{background:#fff;border:1px solid var(--line);box-shadow:none;color:var(--green)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--green)}.pill-row{display:flex;flex-wrap:wrap;gap:8px}.pill,.choice{border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);padding:10px 12px;font-weight:850}.choice.active,.pill.active{border-color:rgba(0,107,59,.55);background:var(--green3);color:var(--green2)}.goal-choice{border-radius:18px;flex:1 1 45%;text-align:left}.goal-choice small{display:block;color:var(--muted);font-weight:700;margin-top:3px}.meter{height:11px;background:#ebe6d8;border-radius:999px;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px;min-width:2%}.meter.big{height:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.input{display:block}.input span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold2);font-weight:950;margin:0 0 6px}input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;color:var(--ink);box-shadow:inset 0 1px 0 rgba(0,0,0,.02)}textarea{min-height:84px;resize:vertical}.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.stat{border:1px solid var(--line);background:#fffdf7;border-radius:20px;padding:13px;text-align:center}.stat strong{font-size:24px;display:block;color:var(--ink)}.stat small{text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:10px;font-weight:900}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini-card{border:1px solid var(--line);background:#fff;border-radius:22px;padding:15px;color:var(--ink);text-align:left;box-shadow:var(--shadow2)}.mini-card strong{display:block;font-size:26px}.mini-card span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:950}.bag-grid{display:grid;gap:10px}.bag-card{background:#fffdf7;border:1px solid var(--line);border-radius:20px;padding:14px}.bag-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:9px}.bag-head strong{font-size:18px}.bag-head small{display:block;color:var(--muted);margin-top:3px}.bag-lv{color:var(--gold2);font-weight:950}.balance-card{position:relative;display:grid;grid-template-columns:116px 1fr;gap:13px;align-items:center;background:linear-gradient(135deg,#fff,#f7fbf7)}.balance-orb{width:112px;height:112px;border-radius:34px;display:grid;place-items:center;background:conic-gradient(var(--green) 0 25%, var(--gold) 0 50%, #4a8db8 0 75%, #bb7b40 0 100%);padding:9px;box-shadow:0 12px 28px rgba(0,107,59,.13)}.balance-orb div{width:86px;height:86px;border-radius:26px;background:#fff;display:grid;place-items:center;text-align:center;font-weight:950;color:var(--green2);box-shadow:inset 0 0 0 1px var(--line)}.mission-list{display:grid;gap:10px}.mission-card{width:100%;border:1px solid var(--line);background:#fffdf7;border-radius:22px;padding:13px;color:var(--ink);text-align:left;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:flex-start}.mission-card.done{opacity:.62}.check{width:28px;height:28px;border-radius:10px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;color:#fff;font-weight:950}.done .check{background:var(--green);border-color:var(--green);color:#fff}.mission-card h3{margin:2px 0 3px;font-size:18px}.mission-meta{color:var(--muted);font-size:13px}.tag{display:inline-flex;border:1px solid rgba(201,166,70,.38);background:#fff9e9;color:var(--gold2);border-radius:999px;padding:5px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:950}.how-btn{align-self:center;border:1px solid rgba(0,107,59,.28);background:var(--green3);color:var(--green2);border-radius:999px;padding:7px 10px;font-weight:950;font-size:12px}.rx-row,.round-row{width:100%;color:var(--ink);text-align:left;border:1px solid var(--line);background:#fffdf7;border-radius:18px;padding:13px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}.rx-row.selected{border-color:rgba(201,166,70,.70);background:#fff7dd}.rx-row small,.round-row small{display:block;color:var(--muted);margin-top:4px}.status{border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 8px;font-size:10px;text-transform:uppercase;font-weight:950}.status.complete{background:var(--green3);color:var(--green2);border-color:rgba(0,107,59,.25)}.status.active,.status.open{background:var(--gold3);color:var(--gold2);border-color:rgba(201,166,70,.38)}.caddy{border-left:4px solid var(--gold);font-size:15px;line-height:1.55;background:#fffdf7}.rx-code{font-size:11px;border:1px solid rgba(201,166,70,.40);background:var(--gold3);color:var(--gold2);border-radius:999px;padding:6px 9px;font-weight:950;white-space:nowrap}.bottom-nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(468px,calc(100% - 24px));min-height:78px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 16px 48px rgba(18,34,24,.16);backdrop-filter:blur(18px)}.bottom-nav button{border:0;background:transparent;color:#707970;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;font-weight:950}.bottom-nav button span{font-size:21px;line-height:1}.bottom-nav button small{font-size:10px}.bottom-nav button.active{background:var(--green3);box-shadow:inset 0 0 0 1px rgba(0,107,59,.12);color:var(--green)}.bottom-nav .nav-tip span{width:35px;height:35px;border-radius:15px;display:grid;place-items:center;background:#fff;border:1px solid rgba(201,166,70,.42);box-shadow:0 8px 20px rgba(201,166,70,.18)}.bottom-nav .nav-tip img{width:28px;height:28px;object-fit:contain}.toast{position:fixed;left:50%;bottom:108px;transform:translateX(-50%) translateY(20px);max-width:92%;padding:11px 14px;border-radius:999px;background:#122218;border:1px solid rgba(201,166,70,.5);color:#fff;opacity:0;pointer-events:none;transition:.22s;z-index:60;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}dialog{border:0;padding:0;background:transparent}.mission-dialog{width:min(460px,calc(100% - 28px));color:var(--ink)}.mission-dialog::backdrop{background:rgba(18,34,24,.36);backdrop-filter:blur(5px)}.modal-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);margin-bottom:10px}.modal-card h2{margin:4px 0;font-size:25px}.modal-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.modal-section strong{display:block;color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}.steps{margin:8px 0 0;padding-left:19px;color:var(--ink);line-height:1.5}.steps li{margin-bottom:6px}.splash-body{display:grid;place-items:center;padding:20px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfaf4)}.splash-screen{width:min(430px,100%);text-align:center;background:#fff;border:1px solid var(--line);border-radius:32px;padding:34px 22px;box-shadow:var(--shadow)}.splash-logo{width:118px;height:118px;object-fit:contain}.splash-kicker{color:var(--gold2);font-weight:950;text-transform:uppercase;letter-spacing:.16em}.splash-screen h1{font-size:38px;line-height:1;margin:4px 0;color:var(--ink)}.splash-screen p{color:var(--muted);line-height:1.45}.splash-btn{display:inline-block;text-decoration:none;margin-top:12px}.profile-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.profile-line:last-child{border-bottom:0}.hurt-groups{display:grid;gap:12px;margin-top:10px}.hurt-group{border:1px solid var(--line);background:#fffdf7;border-radius:20px;padding:12px}.hurt-title{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold2);font-weight:950;margin-bottom:8px}.round-stats{grid-template-columns:repeat(5,1fr)}.round-stats .stat{padding:10px 6px}.round-stats .stat strong{font-size:20px}.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.badge-tile{border:1px solid var(--line);background:#fffdf7;border-radius:18px;padding:12px;text-align:center;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px}.badge-tile span{font-size:24px}.badge-tile strong{font-size:13px}.badge-tile small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:900}.badge-tile.earned{border-color:rgba(201,166,70,.55);background:#fff8df}.badge-tile.locked{opacity:.55}.home-mission-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-top:16px}.hero-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--green2);font-size:12px;font-weight:950;box-shadow:var(--shadow2)}.hero-stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hero-stat span{background:rgba(0,107,59,.08);color:var(--green2);border:1px solid rgba(0,107,59,.12);border-radius:999px;padding:6px 9px;font-size:12px;font-weight:900}.header-note{font-size:12px;color:var(--muted);font-weight:850}.screen-title-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;color:var(--green2);font-size:12px;font-weight:950}
+@media(max-width:420px){.round-stats{grid-template-columns:repeat(5,1fr);gap:6px}.round-stats .stat small{font-size:9px}.round-stats .stat strong{font-size:18px}.hero-logo{width:68px;height:68px}.bottom-nav{bottom:8px}.title{font-size:29px}}
+@media(max-width:360px){.title{font-size:26px}.form-grid,.stat-grid,.mini-grid{grid-template-columns:1fr}.balance-card{grid-template-columns:1fr}.hero-card{min-height:210px}.round-stats{grid-template-columns:repeat(5,1fr)}}
+
+/* Genesis v1.3 refinements: cleaner passport hero, last-round spacing, and safer TIPrX result labels */
+.passport-card{
+  min-height:190px;
+  padding:18px 18px 16px;
+  display:grid;
+  grid-template-columns:1fr 86px;
+  grid-template-rows:auto 1fr auto;
+  column-gap:14px;
+  background:linear-gradient(135deg,#fffdf7 0%,#fffaf0 52%,#edf6ef 100%);
+}
+.passport-card:before{opacity:.035;background-size:120%;background-position:center 18%;}
+.passport-card:after{right:-44px;top:-48px;width:160px;height:160px;background:rgba(0,107,59,.07)}
+.passport-copy{grid-column:1;grid-row:1 / span 2;align-self:start;max-width:100%}
+.passport-logo{grid-column:2;grid-row:1;width:82px;height:82px;justify-self:end;align-self:start;margin-top:2px}
+.passport-progress{grid-column:1 / -1;grid-row:3;margin-top:18px}
+.passport-card .title{font-size:30px;max-width:360px;margin-top:8px;line-height:1.05}
+.passport-card .hero-stat{margin-top:14px;gap:8px}
+.progress-label{align-items:center;margin-bottom:7px}
+.progress-label .label{margin:0}
+.last-round-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:20px 22px}
+.last-round-card h3{margin:6px 0 2px;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.last-score{font-size:35px;line-height:1;font-weight:950;color:var(--ink);min-width:58px;text-align:right}
+@media(max-width:420px){.passport-card{grid-template-columns:1fr 70px;min-height:180px}.passport-logo{width:66px;height:66px}.passport-card .title{font-size:27px}.last-score{font-size:31px}}
+
+/* Genesis v1.5 — IrishPar.co visual alignment: white, green, black only */
+:root{
+  --bg:#ffffff;
+  --bg2:#ffffff;
+  --paper:#ffffff;
+  --cream:#ffffff;
+  --ink:#050b07;
+  --muted:#5f6a63;
+  --muted2:#8b948e;
+  --green:#006b3b;
+  --green2:#004c2c;
+  --green3:#eef8f2;
+  --gold:#006b3b;
+  --gold2:#006b3b;
+  --gold3:#eef8f2;
+  --line:#d9dedb;
+  --line2:#b8c2bc;
+  --danger:#0a0a0a;
+  --blue:#006b3b;
+  --shadow:0 16px 40px rgba(0,0,0,.08);
+  --shadow2:0 8px 24px rgba(0,0,0,.055);
+}
+html{background:#ffffff;}
+body{
+  background:#ffffff;
+  color:var(--ink);
+  letter-spacing:.01em;
+}
+.app-shell{
+  background:#ffffff;
+}
+.topbar{
+  top:0;
+  margin:0 auto;
+  max-width:500px;
+  padding:16px 16px 14px;
+  background:#ffffff;
+  border-bottom:1px solid #d7ddd9;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.top-action{
+  width:46px;
+  height:46px;
+  border-radius:23px;
+  background:#ffffff;
+  border:1.4px solid var(--green);
+  color:var(--green);
+  box-shadow:none;
+  font-size:18px;
+}
+.brand-lockup{
+  gap:11px;
+}
+.brand-logo{
+  width:34px;
+  height:34px;
+}
+.brand-kicker,.label{
+  color:var(--green);
+  letter-spacing:.28em;
+  font-weight:800;
+}
+.brand-lockup h1{
+  color:var(--ink);
+  font-weight:850;
+  font-size:16px;
+}
+.main{
+  padding:18px 18px 22px;
+}
+.card{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:0;
+  box-shadow:none;
+  padding:22px 20px;
+  margin-bottom:16px;
+}
+.card + .card,
+.card + .mini-grid,
+.mini-grid + .card{
+  margin-top:12px;
+}
+.hero-card,
+.passport-card{
+  min-height:245px;
+  border-radius:0;
+  border:1px solid #d7ddd9;
+  background:#ffffff;
+  box-shadow:none;
+  position:relative;
+}
+.hero-card:before,
+.passport-card:before{
+  opacity:.018;
+  filter:grayscale(1) contrast(1.25);
+}
+.hero-card:after,
+.passport-card:after{
+  content:none;
+}
+.passport-card{
+  display:grid;
+  grid-template-columns:1fr 92px;
+  grid-template-rows:auto 1fr auto;
+  padding:24px 20px 20px;
+}
+.passport-copy{
+  align-self:start;
+}
+.passport-logo{
+  width:88px;
+  height:88px;
+  filter:none;
+}
+.title{
+  font-size:32px;
+  line-height:1.05;
+  font-weight:820;
+  letter-spacing:-.035em;
+  color:var(--ink);
+}
+.passport-card .title{
+  font-size:31px;
+  margin-top:10px;
+}
+.title.small-title{
+  font-size:25px;
+}
+.subtitle{
+  color:var(--muted);
+  font-weight:450;
+}
+.hero-stat{
+  gap:10px;
+  margin-top:18px;
+}
+.hero-stat span,
+.pill,
+.choice,
+.screen-title-pill,
+.hero-chip,
+.tag,
+.status,
+.rx-code{
+  background:#ffffff;
+  border:1.2px solid var(--green);
+  color:var(--ink);
+  border-radius:999px;
+  box-shadow:none;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-size:10px;
+}
+.hero-stat span,
+.hero-chip{
+  color:var(--green);
+  font-weight:800;
+}
+.choice.active,
+.pill.active,
+.status.active,
+.status.open,
+.status.complete{
+  background:var(--green);
+  color:#ffffff;
+  border-color:var(--green);
+}
+.btn{
+  border-radius:999px;
+  border:1.4px solid var(--green);
+  background:var(--green);
+  color:#ffffff;
+  box-shadow:none;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:12px;
+  font-weight:850;
+}
+.btn.gold{
+  background:var(--green);
+  color:#ffffff;
+}
+.btn.secondary,
+.btn.ghost{
+  background:#ffffff;
+  color:var(--green);
+  border:1.4px solid var(--green);
+}
+.meter{
+  background:#e8eeea;
+  height:8px;
+}
+.meter.big{
+  height:10px;
+}
+.meter span{
+  background:var(--green);
+}
+.progress-label{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+}
+.stat,
+.mini-card,
+.bag-card,
+.hurt-group,
+.mission-card,
+.rx-row,
+.round-row,
+.badge-tile{
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:0;
+  box-shadow:none;
+}
+.stat strong,
+.mini-card strong,
+.last-score{
+  color:var(--ink);
+}
+.stat small,
+.mini-card span{
+  color:var(--muted);
+  letter-spacing:.22em;
+}
+.last-round-card{
+  border-radius:0;
+  padding:22px 20px;
+}
+.last-round-card h3{
+  color:var(--ink);
+  font-weight:850;
+}
+.balance-card{
+  grid-template-columns:1fr;
+  background:#ffffff;
+}
+.balance-orb{
+  width:108px;
+  height:108px;
+  border-radius:0;
+  background:#ffffff;
+  border:1.5px solid var(--green);
+  box-shadow:none;
+  padding:0;
+}
+.balance-orb div{
+  width:100%;
+  height:100%;
+  border-radius:0;
+  border:0;
+  box-shadow:none;
+  color:var(--green);
+  background:#ffffff;
+}
+.bag-card{
+  padding:16px;
+}
+.bag-lv{
+  color:var(--green);
+}
+.mission-card{
+  grid-template-columns:36px 1fr auto;
+  border-left:4px solid var(--green);
+}
+.check{
+  border-radius:0;
+  border:1.3px solid var(--green);
+}
+.done .check{
+  background:var(--green);
+  border-color:var(--green);
+}
+.how-btn{
+  border-radius:999px;
+  background:#ffffff;
+  color:var(--green);
+  border:1.3px solid var(--green);
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  font-size:10px;
+}
+.caddy{
+  border-left:3px solid var(--green);
+  background:#ffffff;
+}
+input,textarea,select{
+  border:1px solid var(--line2);
+  background:#ffffff;
+  border-radius:0;
+  box-shadow:none;
+}
+.bottom-nav{
+  bottom:14px;
+  min-height:76px;
+  border-radius:999px;
+  border:1.2px solid var(--green);
+  background:#ffffff;
+  box-shadow:0 12px 28px rgba(0,0,0,.10);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-nav button{
+  color:#161c18;
+  border-radius:999px;
+  font-weight:800;
+}
+.bottom-nav button span{
+  color:var(--green);
+}
+.bottom-nav button small{
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:8.5px;
+}
+.bottom-nav button.active{
+  background:var(--green);
+  color:#ffffff;
+  box-shadow:none;
+}
+.bottom-nav button.active span,
+.bottom-nav button.active small{
+  color:#ffffff;
+}
+.bottom-nav .nav-tip span{
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  border:1.2px solid var(--green);
+  box-shadow:none;
+}
+.bottom-nav .nav-tip img{
+  width:28px;
+  height:28px;
+}
+.bottom-nav button.active.nav-tip span{
+  background:#ffffff;
+}
+.bottom-nav button.active.nav-tip img{
+  filter:none;
+}
+.modal-card{
+  border-radius:0;
+  background:#ffffff;
+  border:1px solid var(--green);
+  box-shadow:0 16px 40px rgba(0,0,0,.12);
+}
+.splash-body{
+  background:#ffffff;
+}
+.splash-screen{
+  border-radius:0;
+  box-shadow:none;
+  border:1px solid var(--line);
+}
+.splash-kicker{
+  color:var(--green);
+  letter-spacing:.28em;
+}
+.toast{
+  background:#050b07;
+  border:1px solid var(--green);
+  color:#ffffff;
+}
+/* Website-style landing page nav support */
+.site-nav a,
+.site-nav button{
+  border:1.3px solid var(--green);
+  color:var(--ink);
+  background:#ffffff;
+  border-radius:999px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+@media(max-width:420px){
+  .topbar{padding:14px 14px 12px;}
+  .main{padding:16px 16px 20px;}
+  .passport-card{grid-template-columns:1fr 76px;min-height:228px;}
+  .passport-logo{width:72px;height:72px;}
+  .passport-card .title{font-size:28px;}
+  .card{padding:20px 18px;}
+}
+
+/* Genesis v1.6 — Home hierarchy + Complete Player Four Foundations */
+.passport-card{
+  margin-bottom:28px;
+}
+.passport-card + .card{
+  margin-top:28px;
+}
+#view-home > .card:nth-of-type(2){
+  padding-top:28px;
+}
+.complete-player-card{
+  padding:24px 22px 22px;
+}
+.complete-player-head{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:18px;
+  align-items:start;
+  margin-bottom:18px;
+}
+.player-rating{
+  min-width:92px;
+  min-height:92px;
+  border:1.4px solid var(--green);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:10px;
+  background:#fff;
+}
+.player-rating strong{
+  display:block;
+  color:var(--green);
+  font-size:30px;
+  line-height:1;
+  font-weight:850;
+}
+.player-rating span{
+  display:block;
+  margin-top:7px;
+  color:var(--ink);
+  font-size:9px;
+  line-height:1.25;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.foundation-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+.foundation-card{
+  width:100%;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  min-height:150px;
+  border:1.2px solid var(--green);
+  background:#fff;
+  padding:11px 9px 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.foundation-top{
+  min-height:42px;
+}
+.foundation-top span{
+  display:block;
+  color:var(--ink);
+  font-size:10px;
+  line-height:1.1;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:850;
+}
+.foundation-top strong{
+  display:block;
+  margin-top:6px;
+  color:var(--green);
+  font-size:13px;
+}
+.foundation-meter{
+  position:relative;
+  height:58px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#fff,#f7faf8);
+  overflow:hidden;
+}
+.foundation-meter i{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  background:var(--green);
+  display:block;
+  min-height:4px;
+}
+.foundation-card small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:750;
+}
+@media(max-width:420px){
+  .passport-card{margin-bottom:26px;}
+  .passport-card + .card{margin-top:26px;}
+  .complete-player-head{grid-template-columns:1fr;}
+  .player-rating{width:100%;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .player-rating span{margin-top:0;text-align:right;}
+  .foundation-grid{grid-template-columns:repeat(2,1fr);}
+  .foundation-card{min-height:128px;}
+  .foundation-meter{height:46px;}
+}
+
+/* Genesis v1.7 — Complete Player + campaign connection refinements */
+:root{
+  --bg:#ffffff;
+  --bg2:#ffffff;
+  --paper:#ffffff;
+  --cream:#ffffff;
+  --ink:#050505;
+  --muted:#4f5b55;
+  --muted2:#7d8781;
+  --green:#007a3d;
+  --green2:#005f31;
+  --green3:#eef7f1;
+  --gold:#007a3d;
+  --gold2:#007a3d;
+  --gold3:#eef7f1;
+  --line:#d9dfdc;
+  --line2:#b9c9c0;
+}
+html, body{background:#fff;color:var(--ink)}
+body{background:#fff!important}
+.card,.hero-card,.stat,.mini-card,.bag-card,.mission-card,.rx-row,.round-row,.hurt-group,.badge-tile{border-radius:0;box-shadow:none;background:#fff}
+.hero-card{background:#fff;border-color:var(--line);box-shadow:none}
+.hero-card:before{opacity:.035;filter:grayscale(1) contrast(.9)}
+.hero-card:after{background:rgba(0,122,61,.045)}
+.btn,.btn.gold{background:var(--green);color:#fff;box-shadow:none;border-radius:999px;text-transform:uppercase;letter-spacing:.14em}
+.meter,.meter.big{background:#eef2f0}.meter span{background:var(--green)}
+.tag,.status.active,.status.open,.rx-code{background:#fff;color:var(--green);border-color:var(--green)}
+.caddy{border-left-color:var(--green);background:#fff}
+.complete-player-card .complete-player-head{grid-template-columns:1fr;margin-bottom:14px}
+.foundation-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 18px}
+.foundation-mini{border:1px solid var(--line);padding:12px 10px;background:#fff;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.foundation-mini span{font-size:10px;line-height:1.1;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:var(--ink)}
+.foundation-mini strong{font-size:14px;color:var(--green);margin-top:4px}
+.foundation-mini small{font-size:10px;color:var(--muted)}
+.mini-meter{height:6px;background:#eef2f0;overflow:hidden;margin:8px 0}
+.mini-meter b{display:block;height:100%;background:var(--green);min-width:3%}
+.player-rating{display:none!important}
+.foundation-grid{margin-top:12px}
+.campaign-stage .status.open{color:var(--muted);border-color:var(--line)}
+.campaign-stage .status.active{color:#fff;background:var(--green);border-color:var(--green)}
+.campaign-stage .status.complete{color:#fff;background:var(--green);border-color:var(--green)}
+.bottom-nav{border-radius:0;box-shadow:none;border-color:var(--line)}
+.bottom-nav .nav-tip span{border-color:var(--green);box-shadow:none}
+@media(max-width:420px){
+  .foundation-summary{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Genesis v1.8 — TIPrX training entry points */
+.training-panel{margin-top:16px}
+.training-actions{display:grid;gap:12px;margin-top:14px}
+.train-card{width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);padding:18px;border-radius:0;box-shadow:none}
+.train-card strong{display:block;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
+.train-card small{display:block;color:var(--muted);font-size:15px;line-height:1.35}
+.time-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.time-row button,.outcome-grid button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:10px 8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.time-row button:hover,.outcome-grid button:hover,.time-row button:focus,.outcome-grid button:focus{background:var(--green);color:#fff}
+.outcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.train-now,.build-game{cursor:default}
+@media(max-width:420px){.time-row{grid-template-columns:repeat(2,1fr)}.outcome-grid{grid-template-columns:1fr}.train-card strong{font-size:20px}}
+
+/* Genesis v1.8.1 — clearer TIPrX entry, search, and mission controls */
+.analysis-card .btn.secondary{
+  margin-top:14px;
+  width:100%;
+  border:1px solid var(--green);
+  background:var(--green);
+  color:#fff;
+  border-radius:999px;
+  padding:13px 16px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.focus-search{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  margin-top:14px;
+}
+.focus-search input{
+  min-height:42px;
+  padding:0 12px;
+  font-size:15px;
+}
+.focus-search button,.tiprx-tools .pill.danger{
+  border:1px solid var(--green);
+  background:#fff;
+  color:var(--green);
+  border-radius:999px;
+  padding:10px 16px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-size:11px;
+}
+.tiprx-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+.tiprx-tools .pill{
+  cursor:pointer;
+}
+.tiprx-tools .pill.danger{
+  border-color:#111;
+  color:#111;
+}
+.tiprx-tools .pill:hover,.focus-search button:hover,.tiprx-tools .pill.danger:hover{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+@media(max-width:420px){.focus-search{grid-template-columns:1fr}.focus-search button{width:100%}}
+
+.foundation-card:hover{box-shadow:0 0 0 2px rgba(0,122,61,.08) inset;}
+.foundation-card:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+
+/* Genesis v1.8.4 refinements */
+.tiprx-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.tiprx-summary div{
+  border:1px solid var(--line);
+  background:#fff;
+  padding:10px;
+  min-height:62px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.tiprx-summary span{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  color:var(--green);
+  font-weight:950;
+  margin-bottom:4px;
+}
+.tiprx-summary strong{
+  font-size:15px;
+  line-height:1.12;
+}
+.tiprx-tools.inline-actions{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tiprx-tools.inline-actions .pill{
+  width:100%;
+  justify-content:center;
+  text-align:center;
+}
+.splash-screen h1{text-transform:none;}
+@media (max-width:420px){
+  .tiprx-summary{grid-template-columns:1fr;}
+  .tiprx-tools.inline-actions{grid-template-columns:1fr;}
+}
+
+/* Genesis 2.0 — TIP Finds His Voice */
+.tip-voice p {
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+.tip-voice p:last-child {
+  margin-bottom: 0;
+}
+
+/* Genesis 2.2 — round context and clickable journey stages */
+.relative-score{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0,112,60,.28);
+  color: var(--green, #00703c);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.campaign-stage{
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.campaign-stage:hover,
+.campaign-stage:focus{
+  border-color: var(--green, #00703c);
+  outline: none;
+}
+.campaign-stage.active{
+  border-left: 4px solid var(--green, #00703c);
+}
+.campaign-stage.complete{
+  background: rgba(0,112,60,.05);
+}
+
+/* TIP OS Genesis 3.0 Alpha additions */
+.os-attr-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.os-attr-card{border:1px solid var(--line,#d8ded6);border-radius:18px;padding:14px;background:#fff}
+.os-attr-head{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.os-attr-head span{font-size:20px}.os-attr-head strong{font-size:16px}.os-attr-head small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--green,#0f3d2e);font-weight:800}
+.os-attr-card p{margin:8px 0 0;color:var(--muted,#5c665f);font-size:13px;line-height:1.35}
+.notebook-entry{border-left:3px solid var(--green,#0f3d2e);padding:12px 0 12px 14px;border-bottom:1px solid var(--line,#d8ded6)}
+.notebook-entry:last-child{border-bottom:none}.notebook-entry strong{display:block;font-size:15px}.notebook-entry small{display:block;color:var(--muted,#5c665f);font-size:12px;margin-top:2px}.notebook-entry p{margin:8px 0 0;line-height:1.4}.notebook-entry blockquote{margin:10px 0 0;padding:8px 10px;background:#f6f8f5;border-radius:10px;color:#15251d;font-size:13px}
+
+
+/* TIP OS Genesis 3.0 Beta — PWA shell and TIP Brain cards */
+.brain-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.brain-card{border:1px solid var(--line);background:#fff;border-radius:0;padding:13px 14px}
+.brain-card span{display:block;color:var(--green);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;margin-bottom:5px}
+.brain-card strong{display:block;color:var(--ink);font-size:15px;line-height:1.25}
+.brain-card small{display:block;color:var(--muted);line-height:1.35;margin-top:5px}
+@media(min-width:520px){.brain-grid{grid-template-columns:repeat(3,1fr)}}
+.bottom-nav button[data-view="progress"].active{background:var(--green3);color:var(--green)}
+
+/* TIP OS v1.1 player actions */
+.os-attr-action { text-align:left; width:100%; cursor:pointer; background:#fff; font:inherit; }
+.os-attr-action em { display:block; margin-top:8px; color:#007a3d; font-style:normal; font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+.os-attr-action:active { transform: translateY(1px); }
+.notebook-section { scroll-margin-top: 90px; }
+
+
+/* TIP OS v1.4.1 — navigation polish */
+/* TIP OS v1.4.2 — remove center TIP label and rebalance oversized shield */
+.bottom-nav{
+  align-items:center;
+}
+.bottom-nav button{
+  position:relative;
+  transition:background .16s ease, color .16s ease, transform .16s ease;
+}
+.bottom-nav button.active{
+  background:var(--green);
+  color:#fff;
+  box-shadow:none;
+}
+.bottom-nav button.active span,
+.bottom-nav button.active small{
+  color:#fff;
+}
+.bottom-nav button[data-view="progress"].active{
+  background:var(--green) !important;
+  color:#fff !important;
+}
+.bottom-nav button[data-view="progress"].active span,
+.bottom-nav button[data-view="progress"].active small{
+  color:#fff !important;
+}
+.bottom-nav .nav-tip{
+  transform:translateY(-5px);
+}
+.bottom-nav .nav-tip span{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1.4px solid var(--green);
+  background:#fff;
+  box-shadow:0 6px 18px rgba(0,107,59,.10);
+}
+.bottom-nav .nav-tip img{
+  width:35px;
+  height:35px;
+}
+.bottom-nav .nav-tip small{
+  margin-top:0;
+  letter-spacing:.16em;
+}
+.bottom-nav button.active.nav-tip{
+  background:transparent;
+  color:var(--green);
+  box-shadow:none;
+}
+.bottom-nav button.active.nav-tip span{
+  background:var(--green);
+  border-color:var(--green);
+  box-shadow:0 10px 24px rgba(0,107,59,.22);
+}
+.bottom-nav button.active.nav-tip small{
+  color:var(--green) !important;
+}
+.bottom-nav button.active.nav-tip img{
+  background:#fff;
+  border-radius:50%;
+  padding:3px;
+}
+.bottom-nav .nav-tip.has-alert::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  right:18px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--green);
+  border:2px solid #fff;
+  box-shadow:0 0 0 1px var(--green);
+}
+.bottom-nav .nav-tip.active.has-alert::after{
+  top:4px;
+  right:16px;
+}
+
+
+/* TIP OS v1.4.2 — center TIP shield without label */
+.bottom-nav .nav-tip{
+  transform:translateY(0);
+}
+.bottom-nav .nav-tip span{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+}
+.bottom-nav .nav-tip img{
+  width:39px;
+  height:39px;
+}
+.bottom-nav .nav-tip small{
+  display:none !important;
+}
+.bottom-nav button.nav-tip{
+  gap:0;
+}
+.bottom-nav .nav-tip.has-alert::after{
+  top:7px;
+  right:17px;
+}
+.bottom-nav .nav-tip.active.has-alert::after{
+  top:7px;
+  right:17px;
+}
+
+/* TIP OS v1.4.3 notebook composer */
+.notebook-composer{margin:14px 0 16px}
+.golfer-note-form{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px}
+.note-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.notebook-list{margin-top:8px}
+.notebook-entry.golfer-note{border-left-color:var(--gold,#c9a646);background:rgba(201,166,70,.06);padding-left:14px}
+.notebook-entry.golfer-note strong:before{content:'✎ ';color:var(--green,#006b3b)}
+
+/* TIP OS v1.7 PMA — Living Player */
+.living-player-card{background:linear-gradient(135deg,#fff,#f8fbf8);border-color:rgba(0,107,59,.16)}
+.identity-feature{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-top:12px;border:1px solid var(--line);background:#fffdf7;border-radius:22px;padding:14px}
+.identity-feature div{display:grid;place-items:center;text-align:center;border-radius:18px;background:var(--green3);padding:12px;min-height:86px}
+.identity-feature span{font-size:30px}.identity-feature strong{display:block;color:var(--green2)}.identity-feature small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900}.identity-feature p{margin:0;color:var(--muted);line-height:1.45}
+.xp-tree-grid{display:grid;gap:9px;margin-top:10px}.xp-tree{border:1px solid var(--line);background:#fff;border-radius:16px;padding:11px}.xp-tree strong{font-size:13px}.xp-tree small{color:var(--muted);font-weight:900}
+.identity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.identity-tile{border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px;min-height:120px;display:flex;flex-direction:column;gap:5px;justify-content:center}.identity-tile span{font-size:24px}.identity-tile strong{font-size:14px}.identity-tile small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900}.identity-tile.earned{border-color:rgba(0,107,59,.28);background:var(--green3)}.identity-tile.locked{background:#fffdf7}.mini-meter{height:7px;background:#ebe6d8;border-radius:999px;overflow:hidden;margin-top:2px}.mini-meter b{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px;min-width:2%}
+@media(max-width:390px){.identity-feature{grid-template-columns:1fr}.identity-grid{grid-template-columns:1fr}}
+/* TIP OS v1.8 PMA — Living Journeys */
+.journey-recommendation{display:grid;gap:10px;margin:14px 0}.journey-recommendation .brain-card{background:#fffdf7}.campaign-stage.recommended,.campaign-stage.reinforce{border-color:rgba(0,107,59,.48);background:#f4fbf6}.campaign-stage.reinforce{border-color:rgba(201,166,70,.65);background:#fff8df}.status.recommended{background:var(--green3);color:var(--green2);border-color:rgba(0,107,59,.25)}.status.reinforce{background:var(--gold3);color:var(--gold2);border-color:rgba(201,166,70,.38)}.season-engine .choice{font-size:12px}.season-engine .choice.active{background:var(--green3);border-color:rgba(0,107,59,.55);color:var(--green2)}
+
+/* TIP OS v2.0 PMA — unified polish: memory, coach, player, and journeys operate as one product layer. */
+
+
+/* TIP OS v2.1 — Invisible Intelligence */
+.passport-simple{min-height:170px}
+.passport-simple .title{font-size:34px}
+.tip-recommendation-compact{padding:16px 18px}
+.tip-recommendation-compact .title{margin-top:6px}
+.home-quick-stats{margin-bottom:14px}
+.hidden-depth{padding:0;overflow:hidden}
+.hidden-depth>summary{list-style:none;cursor:pointer;padding:17px 18px;font-weight:950;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+.hidden-depth>summary::-webkit-details-marker{display:none}
+.hidden-depth>summary:after{content:'+';font-size:22px;color:var(--green)}
+.hidden-depth[open]>summary:after{content:'−'}
+.hidden-depth[open]>summary{border-bottom:1px solid var(--line)}
+.hidden-depth>summary~*{margin:14px 18px 18px}
+.hidden-depth .card{box-shadow:none;border:0;padding:0;margin:14px 0;background:transparent}
+.tip-conversation-card .coach-why{margin-top:12px}
+.journey-hero{background:linear-gradient(135deg,#fff,#edf6ef)}
+.bottom-nav button[data-view="history"] span{font-size:24px}
+
+/* TIP OS v2.1.1 — Less, Better */
+.tip-page-intro{padding:2px 2px 14px;margin-bottom:0}
+.tip-page-intro .title{margin-top:5px}
+.training-actions{display:grid;gap:12px}
+.training-actions .train-card{margin:0;min-width:0;overflow:hidden}
+.hidden-depth>summary~*{max-width:calc(100% - 36px);width:auto;box-sizing:border-box}
+.hidden-depth .round-row,.hidden-depth .campaign-stage,.hidden-depth .rx-row{width:calc(100% - 36px);max-width:calc(100% - 36px);margin-left:18px;margin-right:18px;min-width:0;box-sizing:border-box}
+.hidden-depth .round-row>span,.hidden-depth .campaign-stage>span,.hidden-depth .rx-row>span{min-width:0;overflow-wrap:anywhere}
+.hidden-depth .round-row>strong,.hidden-depth .campaign-stage>.status,.hidden-depth .rx-row>.status{flex:0 0 auto}
+.inline-depth{margin-top:14px;border-top:1px solid var(--line);padding-top:2px}
+.inline-depth>summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:900;color:var(--green)}
+.inline-depth>summary::-webkit-details-marker{display:none}
+.inline-depth>summary:after{content:' +';float:right}
+.inline-depth[open]>summary:after{content:' −'}
+.complete-player-eight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.complete-player-item{min-width:0;border:1px solid var(--green);background:#fff;padding:11px;text-align:left;color:var(--ink);display:grid;gap:4px}
+.complete-player-item>span{font-size:18px}.complete-player-item>strong{font-size:13px}.complete-player-item>small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+@media (min-width:430px){.complete-player-eight{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* TIP OS v2.1.2 — Human Language */
+.plan-choice-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.plan-choice-row .btn{
+  min-height:46px;
+  padding:12px 10px;
+}
+.plan-choice-row .plan-remove{
+  color:#6e3429;
+  border-color:rgba(110,52,41,.24);
+}
+@media (max-width:360px){
+  .plan-choice-row{grid-template-columns:1fr;}
+}
+
+/* TIP OS v2.1.3 — session review and Journey notebook */
+.session-list{display:grid;gap:12px}
+.session-card{padding:0;overflow:hidden;margin-bottom:0}
+.session-card>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:12px}
+.session-card>summary::-webkit-details-marker{display:none}
+.session-card>summary:after{content:'+';grid-column:3;color:var(--green);font-size:22px;font-weight:800}
+.session-card[open]>summary:after{content:'−'}
+.session-card[open]>summary{border-bottom:1px solid var(--line)}
+.session-card>summary strong{display:block;font-size:17px;color:var(--ink)}
+.session-card>summary small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+.session-icon{font-size:24px;text-align:center}
+.session-card-body{padding:18px;min-width:0}
+.session-label{margin:14px 0 8px}
+.session-choice-row{margin-bottom:4px}
+.session-card .save-session{margin-top:14px}
+@media(max-width:390px){
+  .session-card>summary{grid-template-columns:32px minmax(0,1fr) auto;padding:14px}
+  .session-card-body{padding:14px}
+}
+
+/* TIP OS v2.1.5 — three-part activity summary */
+.three-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
+.three-stats .mini-card{min-width:0;padding:12px 8px;}
+.three-stats .mini-card strong{font-size:22px;}
+.three-stats .mini-card span{font-size:9px;line-height:1.25;}
+@media (max-width:360px){
+  .three-stats{gap:7px;}
+  .three-stats .mini-card{padding:10px 5px;}
+  .three-stats .mini-card strong{font-size:20px;}
+  .three-stats .mini-card span{font-size:8px;letter-spacing:.07em;}
+}
+
+/* TIP OS v2.2 — One Golfer: conversation over dashboard */
+.tip-page-intro.card{padding:18px;margin-bottom:14px}
+.tip-page-intro.card .subtitle{max-width:36rem}
+.tip-knows-list{display:grid;gap:0}
+.tip-knows-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tip-knows-row span{color:var(--muted)}
+.tip-knows-row strong{text-align:right;color:var(--ink)}
+.menu-actions{display:grid;gap:8px;margin-top:12px}
+.menu-link{width:100%;display:flex;justify-content:space-between;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:13px 14px;font-weight:850;text-align:left}
+.menu-link span{color:var(--green);font-size:20px;line-height:1}
+.danger-link{color:#8b3429}
+.season-settings{padding:0}
+.utility-menu .profile-line strong{text-align:right}
+
+/* TIP OS v2.2.1 — Coherent Experience */
+.story-head{align-items:flex-start;margin-bottom:14px}.story-head .subtitle{margin-top:4px}.story-note-btn{flex:0 0 auto;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:9px 12px;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.08em}.story-card .golfer-note-form{margin:14px 0 18px;padding-top:14px;border-top:1px solid var(--line)}
+.locker-shell{padding-bottom:32px}.locker-back{text-decoration:none;display:grid;place-items:center}.locker-mark{display:grid;place-items:center;font-size:10px}.locker-intro .title{font-size:29px}.locker-search{margin-top:18px}.locker-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px;position:sticky;top:63px;z-index:12;background:rgba(255,255,255,.95);padding:8px 0;backdrop-filter:blur(12px)}.locker-tabs button{border:1px solid var(--line);background:#fff;color:var(--green2);border-radius:999px;padding:10px 6px;font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.05em}.locker-tabs button.active{background:var(--green);border-color:var(--green);color:#fff}.locker-panel{display:none}.locker-panel.active{display:block}.locker-section-head{margin-bottom:12px}.locker-grid{display:grid;gap:10px}.locker-item{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-radius:20px;padding:15px}.locker-item h3{margin:3px 0 5px;font-size:18px}.locker-item p{margin:0;color:var(--muted);line-height:1.4;font-size:13px}.locker-meta{font-size:9px;text-transform:uppercase;letter-spacing:.11em;color:var(--green);font-weight:950}.locker-ask{flex:0 0 auto;align-self:center;max-width:112px;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:9px 10px;font-size:9px;font-weight:950;text-transform:uppercase;letter-spacing:.06em}@media(max-width:390px){.locker-tabs{grid-template-columns:repeat(2,1fr)}.locker-item{display:block}.locker-ask{margin-top:12px;max-width:none;width:100%}}
+/* TIP OS v2.2.2 — Locker handoff and story completion */
+.locker-context-card{border-left:3px solid var(--green)}
+.locker-context-meta{display:inline-flex;margin:8px 0 2px;padding:5px 8px;border:1px solid rgba(0,107,59,.22);border-radius:999px;color:var(--green);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.locker-context-how{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.locker-context-how strong{display:block;margin-bottom:5px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--green)}
+.locker-context-how p{margin:0;color:var(--muted);line-height:1.45}
+.locker-context-actions,.locker-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:420px){.locker-context-actions,.locker-detail-actions{grid-template-columns:1fr}}
+.locker-dialog{width:min(460px,calc(100% - 28px))}
+.locker-detail h2{margin:4px 0 8px;font-size:25px}
+.locker-item{cursor:pointer}
+.notebook-entry:first-child{animation:rise .25s ease-out}
+
+
+/* TIP OS v2.2.3 — Personal Golf */
+.member-card{position:relative;overflow:hidden;min-height:245px;padding:22px;color:#fff;background:linear-gradient(145deg,#063b27 0%,#087047 58%,#04291d 100%);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 54px rgba(0,67,41,.22)}
+.member-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 34%,rgba(255,255,255,.04) 63%,transparent);pointer-events:none}
+.member-watermark{position:absolute;right:-18px;bottom:-38px;font-size:142px;font-weight:1000;letter-spacing:-.12em;color:rgba(255,255,255,.045);line-height:1}
+.member-card-top,.member-card-main,.member-card-grid{position:relative;z-index:1}
+.member-card-top{display:flex;justify-content:space-between;align-items:flex-start}.member-brand{font-size:10px;letter-spacing:.28em;font-weight:950}.member-type{margin-top:5px;font-size:13px;letter-spacing:.18em;font-weight:850;color:#bce4cf}.member-shield{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.member-card-main{margin:26px 0 20px}.member-card-main h2{margin:0;font-size:32px;line-height:1;color:#fff;letter-spacing:-.035em}.member-card-main p{margin:7px 0 0;color:#d8efe3;font-weight:800}
+.member-card-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.24);padding-top:14px;gap:12px 20px}.member-card-grid span{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:#bce4cf;font-weight:900}.member-card-grid strong{display:block;margin-top:3px;color:#fff;font-size:12px}
+.member-card-compact{min-height:220px}
+.complete-player-card .title{font-size:23px}.complete-player-card .subtitle{max-width:32rem}
+.studio-choice-grid{display:grid;gap:10px;margin-bottom:14px}.studio-choice{border:1px solid var(--line);border-radius:18px;padding:13px;background:#fff}.studio-links{background:#f7fbf8}.studio-links .btn{display:block;text-align:center;text-decoration:none;margin-top:9px}.studio-links .btn.ghost{box-shadow:none}
+.locker-personal-results{display:none;margin-bottom:14px}.locker-personal-results.show{display:block}.locker-source-title{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.locker-source-title strong{font-size:13px}.locker-note-item{border-left:3px solid var(--green)}
+@media(max-width:390px){.member-card{padding:18px}.member-card-main h2{font-size:28px}.member-card-grid{gap:10px 12px}}
+
+/* TIP OS v2.2.5 — Curriculum v1 */
+.lesson-card .lesson-summary{font-size:15px;line-height:1.55}.lesson-pills{margin:12px 0 2px}.lesson-more{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#fffdf7;overflow:hidden}.lesson-more summary{cursor:pointer;padding:13px 14px;font-weight:900;color:var(--green)}.lesson-adjust-grid{display:grid;gap:12px;padding:0 14px 14px}.lesson-adjust-grid>div{border-top:1px solid var(--line);padding-top:12px}.lesson-adjust-grid strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold2)}.lesson-safety{background:#fff8ef;border-radius:16px;padding:12px}.warning-list li::marker{color:#b26832}.related-lessons{display:flex;flex-wrap:wrap;gap:7px}.locker-item small{display:block;margin-top:8px;color:var(--muted);font-weight:750}.locker-dialog .lesson-card{margin-bottom:10px}.member-card-grid{grid-template-columns:1fr 1fr}
+
+/* TIP OS v2.2.6 — canonical player-facing plan brief */
+.plan-brief{display:grid;gap:0;border-top:1px solid var(--line,#d8ded9);margin-top:14px}
+.plan-brief-row{padding:14px 0;border-bottom:1px solid var(--line,#d8ded9)}
+.plan-brief-row:last-child{border-bottom:0;padding-bottom:2px}
+.plan-brief-label{font-size:11px;line-height:1;text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:var(--green,#187c43);margin-bottom:7px}
+.plan-brief-row p{margin:0;font-size:15px;line-height:1.45;color:var(--ink,#111)}
+.coach-why-compact .coach-why{margin:0}
+@media (max-width:520px){.plan-brief-row{padding:12px 0}.plan-brief-row p{font-size:14px}}
+
+/* v2.2.7 — chosen plans and honest progress */
+.complete-player-item em{display:block;margin-top:7px;color:var(--muted);font-size:.68rem;font-style:normal;line-height:1.3}
+.round-received{padding-bottom:28px}
+.round-received-insight{margin-top:18px;padding:18px;border:1px solid var(--line);background:var(--soft)}
+.round-received-insight span{display:block;color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.round-received-insight strong{display:block;margin-top:7px;font-size:1.15rem}
+.round-received-insight p{margin-top:8px;color:var(--muted);line-height:1.55}
+.round-received-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(max-width:560px){.round-received-actions{grid-template-columns:1fr}}
+
+/* v2.2.8 — long-term player development and shared notebook composer */
+.complete-player-item.development-card .development-rank{font-size:.92rem;color:var(--ink);font-weight:800;margin-top:.2rem}.complete-player-item .evidence-strip{font-size:.65rem;letter-spacing:.04em;color:var(--muted);line-height:1.5;margin-top:.55rem}.notebook-composer.compact{display:inline-flex;justify-content:flex-end}.story-head>.notebook-composer{margin-left:auto}.story-head>.notebook-composer .golfer-note-form{position:absolute;left:0;right:0;margin-top:4.5rem;background:var(--paper);z-index:2;padding:1rem;border:1px solid var(--line)}.story-card{position:relative}.notebook-composer [hidden]{display:none!important}
+
+/* TIP OS v2.3.1 — one canonical lesson detail surface */
+.tip-lesson-dialog{padding:0;max-height:min(92dvh,920px);overflow:auto;overscroll-behavior:contain}
+.tip-lesson-dialog #tipLessonContent{min-width:0}
+.tip-lesson-dialog .tip-lesson-close{position:sticky;bottom:0;width:100%;margin-top:12px;z-index:3}
+
+/* TIP OS v2.3.1 — confidence and flow */
+.plan-time-card h3{margin:.35rem 0 .7rem;font-size:1.12rem}.plan-time-row button.active{background:var(--green);color:#fff}.trust-list{display:grid;gap:.7rem;margin:1rem 0}.trust-list>div{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}.trust-list span{color:var(--muted)}.trust-list strong{text-align:right}.transfer-check{margin:1rem 0;padding:1rem;border:1px solid var(--green);background:#f8fbf8}.transfer-check h3{margin:.35rem 0}.transfer-check p{margin:.4rem 0 .8rem}.development-card .evidence-strip{font-size:.7rem;line-height:1.45}
+
+/* TIP OS v2.3.4 — Coach Conversation */
+.coach-conversation-actions{gap:12px}
+.more-conversations{margin-top:12px;border-top:1px solid var(--line,#d7ddd8);padding-top:10px}
+.more-conversations summary{cursor:pointer;color:var(--green,#16733b);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;list-style:none}
+.more-conversations summary::-webkit-details-marker{display:none}
+.more-conversations[open] summary{margin-bottom:10px}
+
+/* TIP OS v2.3.5 — Golfer Identity */
+.complete-player-item.development-card{align-content:start}
+.complete-player-item.development-card .development-rank{margin:.15rem 0 .1rem}
+.hidden-depth>summary small{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:0;text-transform:none;text-align:right;line-height:1.25;max-width:58%}
+.tip-knows-list{display:grid;gap:0}
+.tip-knows-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.tip-knows-row span{color:var(--muted);font-size:.86rem}
+.tip-knows-row strong{text-align:right;font-size:.9rem;max-width:58%}

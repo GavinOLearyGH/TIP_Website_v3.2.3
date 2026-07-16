@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Irish Par — TIP OS v2.3.5 PWA</title>
+  <meta name="description" content="The Irish Par TIP OS v2.3.5 PWA — a unified PWA digital caddy operating system for building the player." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <button id="profileBtn" class="top-action" aria-label="Profile">☰</button>
+      <div class="brand-lockup">
+        <img src="./tip-logo.png" alt="The Irish Par" class="brand-logo" />
+        <div>
+          <div class="brand-kicker">The Irish Par</div>
+          <h1 id="screenTitle">Home</h1>
+        </div>
+      </div>
+      <button id="installBtn" class="top-action" aria-label="Install app">⬇</button>
+    </header>
+
+    <main class="main">
+      <section id="view-home" class="view active"></section>
+      <section id="view-play" class="view"></section>
+      <section id="view-tiprx" class="view"></section>
+      <section id="view-history" class="view"></section>
+      <section id="view-progress" class="view"></section>
+      <section id="view-onboard" class="view"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button data-view="home" class="active"><span>⌂</span><small>Home</small></button>
+      <button data-view="play"><span>⛳</span><small>Session</small></button>
+      <button data-view="tiprx" class="nav-tip" aria-label="TIP"><span><img src="./tip-logo.png" alt="TIP" /></span></button>
+      <button data-view="history"><span>◇</span><small>Journey</small></button>
+      <button data-view="progress"><span>◉</span><small>Golfer</small></button>
+    </nav>
+  </div>
+
+  <dialog id="missionDialog" class="mission-dialog">
+    <div id="missionContent"></div>
+    <button class="btn secondary" id="closeMission">Close</button>
+  </dialog>
+
+  <dialog id="profileDialog" class="mission-dialog profile-dialog">
+    <div id="profileContent"></div>
+    <button class="btn secondary" id="closeProfile">Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/tip-intelligence-engine.js"></script>
+  <script src="./data/tip-curriculum-v1.js"></script>
+  <script src="./tip-lesson-ui.js"></script>
+  <script src="./game.js"></script>
+  <script src="./pwa-register.js"></script>
+</body>
+</html>
