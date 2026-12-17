@@ -9,15 +9,15 @@
 | Name | Descriptor | Availability | CTA | Image |
 |---|---|---|---|---|
 | TIPDaily | Daily Challenge | Live | Play Now | Actual virtual Springhaven gameplay (existing) |
-| TIPWars | Golf Strategy Simulation | Playable Preview | Play TIPWars | Earlier authentic How to Play screenshot, labelled |
-| TIPCoach | Tell · Ask · Explore | Product Preview | Explore TIPCoach | Earlier authentic interface screenshot, labelled |
-| TIP7 | Stretch & Strength | Product Preview | Explore TIP7 | Earlier authentic interface screenshot, labelled |
-| TIP9 | Swing & Skill | Product Preview | Explore TIP9 | Earlier authentic interface screenshot, labelled |
+| TIPWars | Golf Strategy Simulation | Playable Preview | Play TIPWars | Actual V1.1 home screenshot, 390 × 844, 17 Dec 2026 |
+| TIPCoach | Tell · Ask · Explore | Product Preview | Explore TIPCoach | Actual V1.1 home screenshot, 390 × 844, 17 Dec 2026 |
+| TIP7 | Stretch & Strength | Product Preview | Explore TIP7 | Actual V1.1 home screenshot, 390 × 844, 17 Dec 2026 |
+| TIP9 | Swing & Skill | Product Preview | Explore TIP9 | Actual V1.1 home screenshot, 390 × 844, 17 Dec 2026 |
 
 All cards use the same Heritage surface, 16px radius, 13px status indicator + explicit text, 28px title (26px mobile), 14px descriptor, 16px description, consistent image height per viewport and 48px CTA; TIPDaily retains filled primary treatment; previews use outline. Content review for TIP7/TIP9 stays separately marked pending, with no claim of professional approval.
 
 ## Results and assessment
-PASS = verified at stated scope. NOT TESTED = requires evidence; never interpreted as pass. N/A = not part of this marketing-only release. Source verification: all 10 card occurrences correct, all 101 anchor hrefs unchanged, original anchor IDs unchanged, all four pages one H1, preview noindex + production canonical identity, old product display spellings removed. Product entry pages reached through public page retrieval; cached content may predate V1.1, independent functional play/readiness is not re-certified. Products remain at existing availability levels. Original crest source hash matches pinned reference. The browser and local execution environment did not start at assessment time; see responsive QA harness and browser evidence if available.
+PASS = verified at stated scope. NOT TESTED = requires evidence; never interpreted as pass. N/A = not part of this marketing-only release. Source verification: all 10 card occurrences correct, all 101 anchor hrefs unchanged, original anchor IDs unchanged, all four pages one H1, preview noindex + production canonical identity, old product display spellings removed. All five launch destinations returned HTTP 200 during the Chromium run ([run 50166063142](https://github.com/GavinOLearyGH/TIP_Website_v3.2.3/actions/runs/50166063142)); four current V1.1 product entry screens rendered with canonical header and descriptors. Current entry reachability verified; gameplay and professional content are not re-certified. Products remain at existing availability levels. Original crest source hash matches pinned reference. GitHub Chromium runner successfully measured 28/32 page/viewport combinations; one desktop link width failure affected all four desktop routes. The CSS fix and actual product screenshots were committed for a final rerun.
 
 | ID | Result | Evidence / exception |
 |---|---|---|
@@ -26,14 +26,14 @@ PASS = verified at stated scope. NOT TESTED = requires evidence; never interpret
 | A3 | PASS (source) | Semantic Heritage tokens, no new marks. |
 | A4 | NOT TESTED | Source 16px body, 14px secondary, 13px labels, Georgia/Inter-system; rendered legibility pending. |
 | A5 | PASS (source) | Shared card/button/pill rules; existing marketing hierarchy. Rendered comparison pending. |
-| A6 | NOT TESTED | Earlier genuine snapshots labelled; refresh with V1.1 captures and visual/rights review outstanding. Existing Studio illustration accurately labelled. |
+| A6 | NOT TESTED | Actual current V1.1 captures reviewed visually, obtained read-only from the four public product entry pages on 17 Dec 2026; Daily gameplay and Studio illustration retained. Rights/credit subject to owner review. |
 | A7 | PASS (source) | Concise grounded copy; content-review status separate. |
 | A8 | PASS (source) | 101 hrefs preserved; meaningful pillar navigation and no forced adoption. |
-| B1 | NOT TESTED | All eight viewport sizes included in QA harness; measured results required. |
+| B1 | NOT TESTED | All eight sizes exercised in first Chromium run, 28/32 passing, desktop nav target fix pending final run. |
 | B2 | NOT TESTED | Responsive CSS and in-flow menu; test overlap, safe areas, physical devices. |
 | B3 | NOT TESTED | 48px rules applied to primary buttons, menu, header links; validate rendered targets. |
 | B4 | NOT TESTED | Critical CTA visibility, sticky header and scrolling need rendering. |
-| B5 | NOT TESTED | Approved tokens, actual-surface contrast and formal audit pending. |
+| B5 | NOT TESTED | Calculated Heritage pairs: white/green 5.72:1, white/deep 12.15:1, sage/paper 5.98:1, preview status 5.97:1, live status 5.17:1, control border 3.77:1. Full rendered contrast audit pending. |
 | B6 | NOT TESTED | Keyboard Escape/focus return implemented, interactive verification pending. |
 | B7 | NOT TESTED | 200% zoom and real reflow/manual verification needed. |
 | B8 | PASS (source) | Explicit status text, not colour alone. |
@@ -58,7 +58,7 @@ PASS = verified at stated scope. NOT TESTED = requires evidence; never interpret
 | E1 | N/A | Marketing header exemption; desktop 79px and mobile 69px source geometry retained as minimum. |
 | E2 | NOT TESTED | 16px mobile gutter, 48px main targets; verify measured responsive/zoom outcomes. |
 | E3 | PASS (source) | Master crest unchanged; correct canonical name/descriptor; Heritage. |
-| E4 | NOT TESTED | Exact pinned ICO/PNG/Apple files vendored; HTTP/MIME and rendering still need verification. |
+| E4 | NOT TESTED | Exact pinned ICO/PNG/Apple files vendored, binary headers confirm 16/32/48, 32/48, 180; HTTP/MIME and installed display pending. |
 | E5 | PASS (source) | Canonical descriptions, titles, theme and absolute sharing image; asset HTTP read pending. |
 | E6 | N/A | No new website PWA; no app cache/install edits. |
 | E7 | N/A | Marketing navigation already serves discovery, no app grid required. |
@@ -82,9 +82,9 @@ Pinned TIPCoach identity reference, commit 587f2550afe3dc3eea30d06462a52290d7c76
 Social sharing uses the unchanged crest square (summary card), absolute preview URL and canonical production URL. Future approved production packaging must switch social image URL to the production asset and remove preview-only robots restriction. No change to production SEO or deployment structure now.
 
 ## Exceptions / gate
-- Browser visual evidence and refreshed V1.1 screenshots: outstanding. Prior screenshots retained and marked; do not mistake for current interface. Manual review and product confirmation required.
+- Current V1.1 product captures obtained and used, actual desktop/mobile and individual card captures will be generated by final QA run. Independent physical-device and accessibility review required.
 - Marketing header remains distinct, with original full crest in a white light field on the hero (no recolouring). Source min row 78px + divider at desktop and 68px + divider mobile.
 - Physical devices, assistive technology, full AA assessment, actual mail/Instagram delivery, social share preview and independent product gameplay not tested; no live release until applicable checks completed and reviewed.
-- Rollback: revert only V4.3 preview changes to parent commit. Cache-busted CSS/JS at v=4.3.0. No production deployment or cPanel package.
+- Rollback: revert only V4.3 preview changes to parent commit. Cache-busted CSS/JS at v=4.3.1. No production deployment or cPanel package.
 
 **Decision:** Preview testing only; conditional, not production-ready. Approver of outstanding exceptions: Gavin O’Leary to review and resolve before production.

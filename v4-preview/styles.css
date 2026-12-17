@@ -318,3 +318,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 .product-shot{position:relative}.visual-label{max-width:calc(100% - 26px);line-height:1.35}
+
+/* Browser QA: ensure even short desktop navigation labels meet the 48px target. */
+.header nav a,.footer-grid nav a{min-width:48px;justify-content:center}.header nav a:not(.btn){text-align:center}@media(max-width:900px){.header nav a:not(.btn){justify-content:flex-start;text-align:left}}

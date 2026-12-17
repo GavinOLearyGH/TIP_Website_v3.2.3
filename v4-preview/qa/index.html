@@ -16,6 +16,6 @@ for(const [w,h] of widths){
  const expected={home:5,games:2,tipos:3,studio:0}[route];const sizes=win.innerWidth===w&&win.innerHeight===h,overflow=root.scrollWidth<=root.clientWidth+1,correct=cards.length===expected,pass=sizes&&overflow&&correct&&undersized.length===0;
  out.className='test '+(pass?'pass':'fail');out.textContent=(pass?'PASS':'CHECK')+' · actual '+win.innerWidth+' × '+win.innerHeight+' · width '+root.clientWidth+'/'+root.scrollWidth+' · header '+Math.round(header.getBoundingClientRect().height)+'px · '+cards.length+' product cards · '+(undersized.length?'small targets: '+undersized.join(', '):'visible main targets ≥48px');
  }catch(e){out.className='test fail';out.textContent='NOT TESTED · '+e.message}});
- box.append(head,out,f);document.getElementById('frames').append(box);f.src=routes[route]+'?qa=4.3.0';
+ box.append(head,out,f);document.getElementById('frames').append(box);f.src=routes[route]+'?qa=4.3.1';
 }
 </script></body></html>
