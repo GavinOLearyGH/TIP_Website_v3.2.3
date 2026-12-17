@@ -233,3 +233,88 @@
 .studio-feature-art{position:relative;height:auto;min-height:clamp(280px,29vw,360px);align-self:stretch}
 .studio-feature-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 @media(max-width:760px){.studio-feature-art{min-height:0;aspect-ratio:4/3}}
+
+/* TIP Design System 1.1.0 — Heritage marketing theme. Existing aliases retained. */
+:root {
+ --tip-brand-green:#08763D;--tip-brand-deep:#073E28;--tip-brand-forest:#062C20;
+ --tip-brand-cream:#F5F2E9;--tip-brand-paper:#FFFFFF;--tip-brand-soft:#EEF5F0;--tip-brand-line:#D1D9D3;
+ --tip-ink:#101713;--tip-sage:#5B665F;--tip-border-control:#79877D;
+ --tip-bg:var(--tip-brand-paper);--tip-surface:var(--tip-brand-paper);--tip-surface-raised:var(--tip-brand-soft);
+ --tip-text:var(--tip-ink);--tip-muted:var(--tip-sage);--tip-border-subtle:var(--tip-brand-line);
+ --tip-action-primary:var(--tip-brand-green);--tip-action-text:#fff;--tip-action-hover:var(--tip-brand-deep);
+ --tip-success:#08763D;--tip-warning:#80500D;--tip-focus:#08763D;
+ --tip-font-display:Georgia,"Times New Roman",serif;
+ --tip-font-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --tip-radius-sm:4px;--tip-radius-md:8px;--tip-radius-lg:16px;--tip-radius-xl:24px;--tip-radius-pill:999px;
+ --tip-touch-target:48px;--tip-space-1:4px;--tip-space-2:8px;--tip-space-3:12px;--tip-space-4:16px;--tip-space-6:24px;--tip-space-8:32px;
+ --green:var(--tip-brand-green);--deep:var(--tip-brand-deep);--forest:var(--tip-brand-forest);
+ --cream:var(--tip-brand-cream);--paper:var(--tip-brand-paper);--line:var(--tip-brand-line);--soft:var(--tip-brand-soft);
+ --ink:var(--tip-text);--muted:var(--tip-muted);--max:1220px;
+}
+body{font-family:var(--tip-font-body)}
+.master-promise{font-family:var(--tip-font-body)}
+.hero-crest{filter:none;background:var(--paper);padding:8px;border-radius:var(--tip-radius-md)}
+.header{padding-top:env(safe-area-inset-top,0px)}
+.navrow{height:auto;min-height:78px;gap:24px}
+.brand,.header nav a,.footer-grid nav a{min-height:var(--tip-touch-target)}
+.header nav a,.footer-grid nav a{display:inline-flex;align-items:center}
+.header nav{gap:20px}
+.btn,.nav-play{min-height:var(--tip-touch-target);min-width:var(--tip-touch-target);padding:12px 16px;font-size:16px;border-radius:var(--tip-radius-md);text-align:center;overflow-wrap:anywhere}
+.btn:hover{transform:none}
+.text-link,.dimension-grid .dimension-link{min-height:var(--tip-touch-target);min-width:var(--tip-touch-target);font-size:14px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
+.master-hero a:focus-visible,.page-intro a:focus-visible,.story a:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--deep)}
+.game-card,.studio-feature,.studio-visual,.community-card,.event-card,.service-detail,.related-link,.dimension-grid>div,.tgn-banner,.round-grid a{border-radius:var(--tip-radius-lg)}
+.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.portfolio-grid{gap:24px}
+.game-content,.portfolio-card .game-content{padding:24px;gap:12px}
+.game-content h3,.portfolio-card .game-content h3{font-size:28px;line-height:1.15;letter-spacing:-.04em}
+.game-content .product-tag,.portfolio-card .product-tag{color:var(--deep);font-size:14px;font-weight:700;line-height:1.4;margin-top:-8px;overflow-wrap:anywhere}
+.game-content p,.portfolio-card .product-description{font-size:16px;line-height:1.5}
+.game-content .product-note,.note{font-size:14px;line-height:1.45;color:var(--muted)}
+.availability{min-height:30px;padding:5px 12px;gap:8px;max-width:100%;font-size:13px;font-weight:700;line-height:18px;letter-spacing:0;border-radius:var(--tip-radius-pill);text-transform:none}
+.availability>span{width:8px;height:8px;flex:0 0 8px}
+.availability.preview{color:#80500D;background:#F7EFDD;border-color:#E5D7B8}
+.availability.live{color:var(--tip-success);background:var(--tip-brand-soft)}
+.card-actions,.portfolio-actions{margin-top:auto;padding-top:8px;gap:12px;max-width:100%}
+.game-visual,.product-shot{height:280px}
+.product-shot,.wars-visual{align-items:flex-start}
+.product-shot img,.wars-visual img{width:auto;max-width:100%;height:auto;min-height:0;object-fit:contain;max-height:none}
+.product-shot img{max-width:min(100%,380px)}
+.wars-visual img{max-width:min(100%,340px)}
+.visual-label{font-size:12px}
+.mode-list span,.news-topics span{font-size:13px;border-radius:var(--tip-radius-sm)}
+.eyebrow,.pillar-kicker{font-size:13px}
+.feature-list{line-height:1.55}
+.wrap{width:min(var(--max),calc(100% - 64px))}
+@media(max-width:1100px) and (min-width:901px){.header nav{gap:16px}.navrow{gap:16px}}
+@media(max-width:1000px) and (min-width:761px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-content,.portfolio-card .game-content{padding:16px}}
+@media(max-width:900px){
+ .navrow{min-height:68px;height:auto;gap:12px;flex-wrap:wrap;padding:8px 0}
+ .brand{gap:8px;font-size:12px}.brand img{width:39px;height:39px}.brand small{font-size:9px;letter-spacing:.06em}
+ .menu-toggle{display:flex;gap:8px;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 12px;border:1px solid var(--tip-border-control);background:var(--paper);border-radius:var(--tip-radius-md);font:700 14px var(--tip-font-body);color:var(--deep)}
+ .header nav{display:none;position:static;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:0;max-height:calc(100dvh - 90px);overflow:auto}
+ .header nav.open{display:flex}
+ .header nav a:not(.btn){padding:8px;border-bottom:1px solid var(--line)}
+ .nav-play{margin-top:8px}
+ .header:has(nav.open){position:relative}
+}
+@media(max-width:767px){.wrap{width:calc(100% - 32px)}}
+@media(max-width:760px){
+ .games-grid,.portfolio-grid{grid-template-columns:1fr;gap:16px}
+ .game-content,.portfolio-card .game-content{padding:16px;gap:12px}
+ .game-visual,.product-shot{height:clamp(216px,68vw,280px)}
+ .game-content h3,.portfolio-card .game-content h3{font-size:26px}
+ .brand{white-space:normal}
+ .game-content p,.portfolio-card .product-description{font-size:16px}
+ .page-intro h1{font-size:clamp(2.75rem,12vw,4.6rem);overflow-wrap:break-word}
+ .section-head h2,h2{overflow-wrap:break-word}
+ .master-hero h1{overflow-wrap:break-word}
+ .dimension-grid .dimension-link{min-height:48px}
+ .studio-feature-copy{padding:24px}
+}
+@media(max-width:360px){.brand small{display:none}.brand{letter-spacing:.12em}.navrow{gap:8px}.master-hero h1{font-size:2.75rem}.dimension-grid strong{font-size:22px}.community-card{padding:16px;gap:12px}}
+@media(max-height:420px) and (max-width:900px){.header{position:relative}.header nav.open{max-height:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.product-shot{position:relative}.visual-label{max-width:calc(100% - 26px);line-height:1.35}

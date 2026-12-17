@@ -1,0 +1,66 @@
+// Preview-only, non-mutating Chromium verification for TIP Design System 1.1.0.
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+const origin='http://127.0.0.1:8765/v4-preview/';
+const viewports=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
+const routes={home:'',games:'games/',studio:'studio/',tipos:'tipos/'};
+const products={
+ TIPDaily:['Daily Challenge','Live','Play Now','https://www.theirishpar.com/DailyChallenge/'],
+ TIPWars:['Golf Strategy Simulation','Playable Preview','Play TIPWars','https://gavinolearygh.github.io/TIPWars/'],
+ TIPCoach:['Tell · Ask · Explore','Product Preview','Explore TIPCoach','https://gavinolearygh.github.io/TIPOS_V3.0/#/home'],
+ TIP7:['Stretch & Strength','Product Preview','Explore TIP7','https://gavinolearygh.github.io/TIP7_v0.1/'],
+ TIP9:['Swing & Skill','Product Preview','Explore TIP9','https://gavinolearygh.github.io/TIP9_v0.1/']
+};
+await fs.mkdir('qa-artifacts',{recursive:true});
+const browser=await chromium.launch({headless:true});
+const report=[];let failed=0;
+for(const [width,height] of viewports){
+ for(const [route,path] of Object.entries(routes)){
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+  try{
+   await page.goto(origin+path,{waitUntil:'load'});
+   await page.evaluate(async()=>{await document.fonts.ready;for(const i of document.images){i.loading='eager';try{await i.decode()}catch{}}});
+   const result=await page.evaluate(({products,route})=>{
+    const checks={};const root=document.documentElement;
+    checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
+    checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
+    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars'],tipos:['TIPCoach','TIP7','TIP9'],studio:[]}[route];
+    const cards=[...document.querySelectorAll('[data-product]')];
+    checks.cards=cards.length===expected.length&&cards.every((c,i)=>{
+     const n=c.dataset.product,[d,s,a,h]=products[n];return expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
+    });
+    checks.targets=[...document.querySelectorAll('.btn,.menu-toggle,.header nav a,.brand')].filter(a=>a.getClientRects().length).every(a=>{const b=a.getBoundingClientRect();return b.width>=47.5&&b.height>=47.5});
+    checks.internalAnchors=[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    checks.availabilityGeometry=cards.every(c=>{const b=c.querySelector('.availability').getBoundingClientRect();return b.height>=29.5&&b.width<=c.getBoundingClientRect().width});
+    return {checks,width:innerWidth,height:innerHeight,header:document.querySelector('.header').getBoundingClientRect().height,scrollWidth:root.scrollWidth,clientWidth:root.clientWidth,cardCount:cards.length};
+   },{products,route});
+   if(width<=900){
+    const button=page.locator('.menu-toggle');await button.click();
+    result.checks.menuOpened=await button.getAttribute('aria-expanded')==='true'&&await page.locator('#navigation').isVisible();
+    await page.keyboard.press('Escape');
+    result.checks.menuEscape=await button.getAttribute('aria-expanded')==='false'&&await button.evaluate(el=>el===document.activeElement);
+   }else result.checks.desktopNavigation=await page.locator('#navigation').isVisible();
+   if(route==='home'&&(width===390&&height===844||width===1363)){
+    await page.screenshot({path:'qa-artifacts/home-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'});
+    if(width===1363)for(const name of Object.keys(products))await page.locator('[data-product="'+name+'"]').screenshot({path:'qa-artifacts/card-'+name+'.png',animations:'disabled'});
+   }
+   result.checks.noConsoleOrLocalNetworkErrors=errors.length===0;
+   const pass=Object.values(result.checks).every(Boolean);if(!pass)failed++;
+   report.push({route,...result,errors,result:pass?'PASS':'CHECK'});
+   console.log(JSON.stringify(report.at(-1)));
+  }catch(e){failed++;report.push({route,width,height,result:'NOT TESTED',error:e.message});console.error(e.message)}
+  await page.close();
+ }
+}
+// Verify external destination reachability with read-only GETs, no game actions or data writes.
+const external=[];
+for(const [name,[,,,url]] of Object.entries(products)){
+ try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily'&&status>=200&&status<400)await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.png',animations:'disabled'});await page.close()}
+ catch(e){external.push({name,url,result:'NOT TESTED',error:e.message})}
+}
+console.log('EXTERNAL '+JSON.stringify(external));
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({designVersion:'1.1.0',report,external},null,2));
+await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed)process.exitCode=1;
