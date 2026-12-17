@@ -26,6 +26,9 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tip-website-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/v4-preview/ >/dev/null && break; sleep 1; done
           node v4-preview/qa/check.mjs
+      - name: Verify published Pages routes and identity assets
+        if: always()
+        run: node v4-preview/qa/verify-pages.mjs
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
