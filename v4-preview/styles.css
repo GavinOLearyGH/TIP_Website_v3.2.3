@@ -169,3 +169,62 @@
 .feature-list li::before{content:none}
 .feature-list li::marker{color:var(--green)}
 .feature-list li strong{display:inline}
+
+
+/* V4.2 — portfolio showcase on the existing heritage website theme */
+.availability {
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;line-height:1.35;letter-spacing:.025em;text-transform:none;
+  color:#80500d;background:#f7efdd;border:1px solid #e5d7b8;
+  border-radius:999px;padding:5px 10px;
+}
+.availability>span{flex:0 0 7px;background:#80500d}
+.availability.live{background:#eef5f0;border-color:#c5dfcd;color:#08763d}
+.availability.live>span{background:#08763d}
+.home-studio{background:var(--cream);padding:50px 0}
+.studio-feature{display:grid;grid-template-columns:1fr 1.08fr;align-items:stretch;
+  min-width:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.studio-feature-art{min-width:0;background:var(--deep);display:flex;align-items:center;justify-content:center;
+  height:clamp(280px,29vw,360px)}
+.studio-feature-art img{width:100%;height:100%;object-fit:contain}
+.studio-feature-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  min-width:0;padding:clamp(28px,5vw,64px)}
+.studio-feature-copy .eyebrow{margin-bottom:15px}
+.studio-feature-copy h2{font-size:clamp(2.6rem,5vw,4.35rem)}
+.studio-feature-copy .studio-feature-lead{color:var(--ink);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;margin:18px 0 9px}
+.studio-feature-copy p:not(.eyebrow):not(.studio-feature-lead){font-size:16px;max-width:460px}
+.studio-feature-copy .btn{margin-top:23px}
+.portfolio-intro{max-width:470px}
+.portfolio-intro .text-link{margin-top:5px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.portfolio-card{min-width:0;scroll-margin-top:95px}
+.product-shot{height:300px;background:#0c1914;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.product-shot img{width:100%;height:auto;max-width:380px;object-fit:contain}
+.portfolio-card .game-content{gap:10px}
+.portfolio-card .game-content h3{font-size:28px}
+.portfolio-card .product-tag{color:var(--deep);font-size:14px;font-weight:700;line-height:1.4}
+.portfolio-card .product-description{font-size:15px;margin-top:3px}
+.portfolio-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:13px;width:100%}
+.portfolio-card .product-note{color:var(--muted);font-size:13px;line-height:1.4}
+.portfolio-details .feature-list{margin:3px 0 0;font-size:14px;flex:1}
+.wars-visual{background:#181b1e}
+.wars-visual img{width:min(100%,340px);height:auto}
+@media(max-width:1000px) and (min-width:761px){
+ .portfolio-grid{gap:14px}
+ .portfolio-card .game-content{padding:19px}
+ .product-shot{height:235px}
+}
+@media(max-width:760px){
+ .home-studio{padding:33px 0}
+ .studio-feature{grid-template-columns:1fr}
+ .studio-feature-art{height:auto;aspect-ratio:4/3}
+ .studio-feature-art img{height:100%;width:100%;object-fit:contain}
+ .studio-feature-copy{padding:24px}
+ .studio-feature-copy h2{font-size:clamp(2.5rem,9vw,3.6rem)}
+ .studio-feature-copy .studio-feature-lead{margin-top:13px}
+ .portfolio-grid{grid-template-columns:1fr;gap:17px}
+ .product-shot{height:clamp(220px,69vw,305px)}
+ .portfolio-card .game-content{padding:21px}
+ .portfolio-card{scroll-margin-top:76px}
+ .portfolio-card .game-content h3{font-size:27px}
+}
