@@ -10,3 +10,162 @@
 .studio-visual img{width:100%;height:auto;object-fit:contain}
 .studio-visual figcaption{position:static}
 .wars-visual img{width:min(100%,300px)}
+
+/* V4.1 — master brand and dedicated pillar pages */
+.header nav a[aria-current="page"],.footer-grid nav a[aria-current="page"]{color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.master-hero{background:var(--deep);color:white;text-align:center;padding:51px 0 57px}
+.master-hero-inner{display:flex;flex-direction:column;align-items:center;max-width:1110px}
+.hero-crest{width:90px;height:90px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:20px}
+.master-hero h1{font:500 clamp(3rem,6.6vw,6.1rem)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.06em;color:#fff}
+.master-hero h1 em{color:#b8d9bc;font-weight:500}
+.master-promise{font:500 clamp(1.12rem,2vw,1.48rem)/1.45 Arial,Helvetica,sans-serif;color:#e6f0e8;margin-top:22px;max-width:760px}
+.master-description{font-size:16px;color:#c9dfcf;margin-top:8px}
+.master-actions{justify-content:center;margin-top:25px;gap:22px}
+.home-games .section-head>div:last-child{max-width:470px;align-self:end}
+.home-games .section-head>div:last-child p{font-size:17px}
+.home-games .section-head .text-link{margin-top:5px}
+.home-discovery{background:var(--cream);padding-top:55px;padding-bottom:55px}
+.discovery-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.discovery-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:white}
+.discovery-art{height:245px;display:flex;align-items:center;justify-content:center;background:var(--deep);overflow:hidden}
+.discovery-art img{width:100%;height:100%;object-fit:contain}
+.development-art{flex-direction:column;gap:20px;background:#d9e7d6;color:var(--deep)}
+.wordmark-row{display:flex;align-items:center;gap:clamp(14px,3vw,42px);font:800 clamp(2.85rem,5vw,4.7rem)/1 Arial,sans-serif;letter-spacing:-.07em}
+.wordmark-row span+span{border-left:1px solid #a8bca9;padding-left:clamp(14px,3vw,42px)}
+.wordmark-row em{font:italic 500 1.18em/.9 Georgia,serif;margin-left:.06em}
+.development-art-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-align:center;line-height:1.45;padding:0 14px}
+.discovery-copy{padding:27px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.discovery-copy .eyebrow{margin-bottom:11px}
+.discovery-copy h2{font-size:clamp(2.1rem,4vw,3.05rem)}
+.discovery-copy p:not(.eyebrow){margin:14px 0 22px;font-size:15px}
+.discovery-copy .btn{margin-top:auto}
+.page-intro{background:var(--deep);color:white;padding:67px 0 70px}
+.intro-grid{display:grid;grid-template-columns:1fr .78fr;align-items:center;gap:64px}
+.page-intro .eyebrow{color:#c5dfcc;margin-bottom:18px}
+.page-intro h1{font:500 clamp(3.4rem,6.3vw,5.35rem)/1 Georgia,'Times New Roman',serif;letter-spacing:-.06em}
+.intro-copy p{font-size:18px;color:#e1ede4;max-width:510px;line-height:1.55}
+.intro-copy .actions{margin-top:22px}
+.game-details-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:25px;align-items:stretch}
+.feature-panel{border-top:1px solid var(--line);padding:26px 6px 0;min-width:0}
+.feature-panel h3{font-size:24px;margin-bottom:12px}
+.feature-panel p{font-size:15px;margin-bottom:16px}
+.round-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.round-grid a{display:flex;flex-direction:column;gap:5px;min-height:100px;justify-content:center;border:1px solid var(--line);border-radius:4px;padding:13px 15px;text-decoration:none;background:var(--soft)}
+.round-grid a:hover{border-color:var(--green);background:#e0ece3}
+.round-grid strong{color:var(--deep);font-size:15px}
+.round-grid span{color:var(--muted);font-size:13px}
+.feature-list{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:14px}
+.feature-list li{display:flex;align-items:baseline;gap:9px}
+.feature-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);display:block;flex:0 0 6px;transform:translateY(-1px)}
+.feature-list li strong{display:contents}
+.community-section{background:var(--soft)}
+.community-feature{display:grid;grid-template-columns:.7fr 1.3fr;align-items:center;gap:52px}
+.tgn-banner{height:100%;min-height:245px;border-radius:6px;background:#073e28;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+.tgn-monogram{font-size:clamp(4.4rem,9vw,7.8rem);font-weight:800;line-height:1;letter-spacing:-.075em}
+.tgn-full{font-size:12px;letter-spacing:.22em;font-weight:700;color:#c5dfcc;margin-top:15px}
+.community-feature .lead{margin:15px 0}
+.news-topics{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.news-topics span{background:white;border:1px solid var(--line);border-radius:3px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--deep)}
+.event-grid,.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.event-card{border:1px solid var(--line);background:white;border-radius:6px;padding:27px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.event-card p{font-size:15px;flex:1}
+.event-card .btn{margin-top:5px}
+.related-section{background:var(--cream);padding:38px 0 44px;border-top:1px solid #dedfd4}
+.related-section h2{font-size:26px;letter-spacing:-.035em;margin-bottom:18px}
+.related-link{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:22px;border:1px solid #d6d9cc;border-radius:4px;text-decoration:none;background:#fff;min-width:0}
+.related-link strong{font:500 29px/1.1 Georgia,serif;letter-spacing:-.045em}
+.related-link>span:not(.pillar-kicker):not(.pillar-link){color:var(--muted);font-size:14px}
+.related-link:hover .pillar-link{text-decoration:underline}
+.related-link .pillar-link{margin-top:6px}
+.page-studio .studio-copy .lead{margin-top:18px}
+.service-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.service-detail{border:1px solid var(--line);border-radius:5px;padding:30px}
+.service-detail h3{font:500 29px/1.1 Georgia,serif;letter-spacing:-.045em;margin-bottom:11px}
+.service-detail p{font-size:15px}
+.service-detail .feature-list{border-top:1px solid var(--line);padding-top:15px;margin-bottom:0}
+.process-section{background:var(--cream)}
+.process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.process-grid>div{border-top:2px solid var(--green);padding-top:17px}
+.process-grid h3{font-size:21px;margin-bottom:10px}
+.process-grid p{font-size:15px}
+.studio-enquiry{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #cdd2c6;margin-top:35px;padding-top:25px}
+.studio-enquiry h3{font-size:23px;margin-bottom:5px}
+.studio-enquiry p{font-size:15px}
+.dimension-section{background:var(--cream);padding:48px 0 51px}
+.dimension-section .section-head{margin-bottom:24px}
+.dimension-section h2{font-size:clamp(2rem,4vw,3.25rem)}
+.dimension-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dimension-grid>div{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #d6d9cc;border-radius:4px;padding:20px}
+.dimension-grid strong{font:500 27px/1.1 Georgia,serif;letter-spacing:-.04em;color:var(--deep)}
+.dimension-grid span{color:var(--muted);font-size:14px;line-height:1.4;flex:1}
+.dimension-link{color:var(--green);font-size:13px;font-weight:700;text-decoration:none;min-height:34px;display:flex;align-items:center}
+.dimension-link:hover{text-decoration:underline}
+.product-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-detail{border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.product-detail .development-visual{height:220px}
+.product-detail-copy{padding:25px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1}
+.product-detail-copy h3{font-size:24px;line-height:1.17}
+.product-detail-copy p{font-size:15px}
+.product-detail-copy .feature-list{flex:1;margin:3px 0 12px}
+.product-detail-copy .btn{margin-top:auto}
+.philosophy-section{background:var(--soft)}
+.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:52px}
+.philosophy-grid p:not(.eyebrow){margin-bottom:14px}
+.philosophy-grid p:not(.lead):not(.eyebrow){font-size:15px}
+@media(max-width:1000px){
+  .intro-grid{gap:32px}
+  .community-feature{gap:30px}
+  .product-detail-copy{padding:20px}
+}
+@media(max-width:760px){
+  .master-hero{padding:31px 0 38px}
+  .hero-crest{width:74px;height:74px;margin-bottom:15px}
+  .master-hero h1{font-size:clamp(3.15rem,11.7vw,4.65rem);line-height:1.03;max-width:630px}
+  .master-promise{font-size:15px;line-height:1.5;margin-top:18px;max-width:330px}
+  .master-description{font-size:14px;max-width:320px}
+  .master-actions{gap:8px 14px;margin-top:22px}
+  .home-games .section-head>div:last-child{margin-top:13px}
+  .home-games .section-head>div:last-child p{font-size:15px}
+  .discovery-grid,.intro-grid,.game-details-grid,.community-feature,.event-grid,.related-grid,.service-detail-grid,.process-grid,.product-detail-grid,.philosophy-grid{grid-template-columns:1fr;gap:16px}
+  .home-discovery{padding:39px 0}
+  .discovery-art{height:190px}
+  .discovery-copy{padding:21px}
+  .discovery-copy h2{font-size:35px}
+  .page-intro{padding:35px 0 37px}
+  .page-intro h1{font-size:clamp(3.45rem,12vw,4.6rem)}
+  .page-intro .eyebrow{margin-bottom:10px}
+  .intro-copy p{font-size:16px}
+  .intro-copy .actions{margin-top:17px;gap:10px 15px}
+  .game-details-grid{margin-top:20px;gap:24px}
+  .feature-panel{padding:21px 0 0}
+  .round-grid a{min-height:88px;padding:12px}
+  .tgn-banner{min-height:180px}
+  .community-feature{gap:27px}
+  .event-card,.service-detail,.related-link{padding:21px}
+  .related-section{padding:29px 0}
+  .related-section h2{font-size:25px}
+  .process-grid{gap:24px}
+  .studio-enquiry{display:block;margin-top:27px}
+  .studio-enquiry .actions{margin-top:16px}
+  .dimension-section{padding:37px 0}
+  .dimension-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .dimension-grid>div{padding:15px}
+  .dimension-grid strong{font-size:24px}
+  .dimension-grid span{font-size:13px}
+  .dimension-grid .dimension-link{min-height:29px}
+  .product-detail .development-visual{height:185px}
+  .product-detail-copy{padding:21px}
+  .philosophy-grid{gap:18px}
+}
+@media(max-width:360px){
+  .master-hero h1{font-size:3rem}
+  .master-actions{flex-direction:column;gap:4px}
+  .dimension-grid>div{padding:13px}
+  .round-grid a{padding:9px 10px}
+}
+/* Keep list labels and sentences on the same line flow. */
+.feature-list{list-style:disc;padding-left:18px}
+.feature-list li{display:list-item}
+.feature-list li::before{content:none}
+.feature-list li::marker{color:var(--green)}
+.feature-list li strong{display:inline}
