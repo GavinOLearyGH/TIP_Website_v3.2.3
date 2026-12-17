@@ -58,7 +58,7 @@ for(const [width,height] of viewports){
 // Verify external destination reachability with read-only GETs, no game actions or data writes.
 const external=[];
 for(const [name,[,,,url]] of Object.entries(products)){
- try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily'&&status>=200&&status<400)await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.png',animations:'disabled'});await page.close()}
+ try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily'&&status>=200&&status<400){const body=(await page.locator('body').innerText()).slice(0,1200);const header=(await page.locator('header').first().innerText().catch(()=>''));const image=await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.jpg',type:'jpeg',quality:70,animations:'disabled'});console.log('PRODUCT_REFERENCE '+JSON.stringify({name,title,header,body:body.slice(0,500),length:image.length}));console.log('PRODUCT_JPEG '+name+' '+image.toString('base64'));}await page.close()}
  catch(e){external.push({name,url,result:'NOT TESTED',error:e.message})}
 }
 console.log('EXTERNAL '+JSON.stringify(external));
