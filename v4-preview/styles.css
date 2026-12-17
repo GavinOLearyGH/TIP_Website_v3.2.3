@@ -228,3 +228,8 @@
  .portfolio-card{scroll-margin-top:76px}
  .portfolio-card .game-content h3{font-size:27px}
 }
+
+/* V4.2.1 — keep artwork flush with the full Studio feature height. */
+.studio-feature-art{position:relative;height:auto;min-height:clamp(280px,29vw,360px);align-self:stretch}
+.studio-feature-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.studio-feature-art{min-height:0;aspect-ratio:4/3}}
