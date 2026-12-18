@@ -1,0 +1,35 @@
+name: TIPCore Phase 4 website validation
+on:
+  push:
+    branches: [phase4-tipcore]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node v4-preview/qa/tipcore-registry.mjs
+      - name: Install browser test runner
+        run: |
+          cd v4-preview/qa
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Verify the website preview
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tip-website-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/v4-preview/ >/dev/null && break; sleep 1; done
+          node v4-preview/qa/check.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tip-website-v11-browser-evidence
+          path: qa-artifacts/
+          retention-days: 30

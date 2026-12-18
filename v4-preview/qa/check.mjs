@@ -7,6 +7,7 @@ const routes={home:'',games:'games/',studio:'studio/',tipos:'tipos/'};
 const products={
  TIPDaily:['Daily Challenge','Live','Play Now','https://www.theirishpar.com/DailyChallenge/'],
  TIPWars:['Golf Strategy Simulation','Playable Preview','Play TIPWars','https://gavinolearygh.github.io/TIPWars/'],
+ TIPDots:['The Card Table','Playable Preview','Play TIPDots','https://gavinolearygh.github.io/TIPDots/'],
  TIPCoach:['Tell · Ask · Explore','Product Preview','Explore TIPCoach','https://gavinolearygh.github.io/TIPOS_V3.0/#/home'],
  TIP7:['Stretch & Strength','Product Preview','Explore TIP7','https://gavinolearygh.github.io/TIP7_v0.1/'],
  TIP9:['Swing & Skill','Product Preview','Explore TIP9','https://gavinolearygh.github.io/TIP9_v0.1/']
@@ -27,7 +28,7 @@ for(const [width,height] of viewports){
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
     checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
-    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars'],tipos:['TIPCoach','TIP7','TIP9'],studio:[]}[route];
+    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars','TIPDots'],tipos:['TIPCoach','TIP7','TIP9'],studio:[]}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
     checks.cards=cards.length===expected.length&&cards.every((c,i)=>{
      const n=c.dataset.product,[d,s,a,h]=products[n];return expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
