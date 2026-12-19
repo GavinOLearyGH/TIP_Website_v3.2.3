@@ -4,10 +4,12 @@ import fs from 'node:fs/promises';
 const origin='http://127.0.0.1:8765/v4-preview/';
 const viewports=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
 const routes={home:'',games:'games/',studio:'studio/',tipos:'tipos/'};
+const clubhouse='https://gavinolearygh.github.io/TIPClubhouse/';
 const products={
  TIPDaily:['Daily Challenge','Live','Play Now','https://www.theirishpar.com/DailyChallenge/'],
  TIPWars:['Golf Strategy Simulation','Playable Preview','Play TIPWars','https://gavinolearygh.github.io/TIPWars/'],
  TIPDots:['The Card Table','Playable Preview','Play TIPDots','https://gavinolearygh.github.io/TIPDots/'],
+ TIPStudio:['Build the Bag','Product Preview','Explore TIPStudio','https://gavinolearygh.github.io/TIPStudio/'],
  TIPCoach:['Tell · Ask · Explore','Product Preview','Explore TIPCoach','https://gavinolearygh.github.io/TIPOS_V3.0/#/home'],
  TIP7:['Stretch & Strength','Product Preview','Explore TIP7','https://gavinolearygh.github.io/TIP7_v0.1/'],
  TIP9:['Swing & Skill','Product Preview','Explore TIP9','https://gavinolearygh.github.io/TIP9_v0.1/']
@@ -23,21 +25,22 @@ for(const [width,height] of viewports){
   try{
    await page.goto(origin+path,{waitUntil:'load'});
    await page.evaluate(async()=>{await document.fonts.ready;for(const i of document.images){i.loading='eager';try{await i.decode()}catch{}}});
-   const result=await page.evaluate(({products,route})=>{
+   const result=await page.evaluate(({products,route,clubhouse})=>{
     const checks={};const root=document.documentElement;
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
-    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
-    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars','TIPDots'],tipos:['TIPCoach','TIP7','TIP9'],studio:[]}[route];
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.4.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
+    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars','TIPDots'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio']}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
     checks.cards=cards.length===expected.length&&cards.every((c,i)=>{
-     const n=c.dataset.product,[d,s,a,h]=products[n];return expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
+     const n=c.dataset.product,[d,s,a,h]=products[n];return c.querySelector('img')?.src.includes('v44.webp')&& expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
     });
+    checks.clubhouse=[...document.querySelectorAll('.header nav a,footer nav a')].filter(a=>a.href===clubhouse).length===2&&(route!=='home'||document.querySelector('.master-actions a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse img')?.naturalWidth>0);
     checks.targets=[...document.querySelectorAll('.btn,.menu-toggle,.header nav a,.brand')].filter(a=>a.getClientRects().length).every(a=>{const b=a.getBoundingClientRect();return b.width>=47.5&&b.height>=47.5});
     checks.internalAnchors=[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
     checks.availabilityGeometry=cards.every(c=>{const b=c.querySelector('.availability').getBoundingClientRect();return b.height>=29.5&&b.width<=c.getBoundingClientRect().width});
     return {checks,width:innerWidth,height:innerHeight,header:document.querySelector('.header').getBoundingClientRect().height,scrollWidth:root.scrollWidth,clientWidth:root.clientWidth,cardCount:cards.length};
-   },{products,route});
+   },{products,route,clubhouse});
    if(width<=900){
     const button=page.locator('.menu-toggle');await button.click();
     result.checks.menuOpened=await button.getAttribute('aria-expanded')==='true'&&await page.locator('#navigation').isVisible();
@@ -58,10 +61,10 @@ for(const [width,height] of viewports){
 }
 // Verify external destination reachability with read-only GETs, no game actions or data writes.
 const external=[];
-for(const [name,[,,,url]] of Object.entries(products)){
+for(const [name,[,,,url]] of [...Object.entries(products),['TIPClubhouse',['','','',clubhouse]]]){
  try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily'&&status>=200&&status<400){const body=(await page.locator('body').innerText()).slice(0,1200);const header=(await page.locator('header').first().innerText().catch(()=>''));const image=await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.jpg',type:'jpeg',quality:70,animations:'disabled'});console.log('PRODUCT_REFERENCE '+JSON.stringify({name,title,header,body:body.slice(0,500),length:image.length}));}await page.close()}
  catch(e){external.push({name,url,result:'NOT TESTED',error:e.message})}
 }
-const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
-await fs.writeFile('qa-artifacts/results.json',JSON.stringify({designVersion:'1.1.0',report,external,linkAudit},null,2));
+const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(href!==clubhouse&&!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.4.0',designVersion:'1.1.0',report,external,linkAudit},null,2));
 await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed)process.exitCode=1;

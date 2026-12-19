@@ -322,5 +322,39 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 /* Browser QA: ensure even short desktop navigation labels meet the 48px target. */
 .header nav a,.footer-grid nav a{min-width:48px;justify-content:center}.header nav a:not(.btn){text-align:center}@media(max-width:900px){.header nav a:not(.btn){justify-content:flex-start;text-align:left}}
 
-/* TIPDots: preview listing, intentionally text-first until an approved game capture is available. */
-.dots-card{grid-column:1/-1}.dots-card .game-content{width:100%}.dots-card .card-actions{margin-top:4px}
+/* V4.4 — seven product previews and a separate Clubhouse entry point. */
+.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dots-card{grid-column:auto}
+.game-visual,.product-shot{height:280px}
+.daily-visual{background:#42694c}
+.daily-visual img{object-fit:cover;object-position:center}
+.wars-visual,.dots-visual,.product-shot,.clubhouse-shot{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wars-visual{background:#181b1e}
+.dots-visual{background:#073e28}
+.product-shot{background:#0f1d18}
+.wars-visual img,.dots-visual img,.product-shot img,.clubhouse-shot img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;box-shadow:none}
+.dots-visual img{object-fit:contain}
+.studio-digital{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);margin-top:24px}
+.studio-shot{background:var(--cream);height:290px}
+.studio-digital .game-content{justify-content:center;min-width:0}
+.studio-digital .card-actions{margin-top:4px}
+.studio-app-section{padding-block:48px;background:var(--paper)}
+.studio-app-section .studio-digital{margin-top:0}
+.clubhouse-section{background:var(--cream)}
+.clubhouse-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:40px}
+.clubhouse-copy .lead{max-width:510px;margin:20px 0}
+.clubhouse-copy .actions{margin-top:16px}
+.clubhouse-shot{height:400px;background:var(--cream);border:1px solid var(--line);border-radius:var(--tip-radius-lg)}
+.journey-section{background:var(--cream)}
+.journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:16px}
+.nav-clubhouse{color:var(--green);gap:5px;white-space:nowrap}
+@media(min-width:901px) and (max-width:1100px){.header nav{gap:12px;font-size:13px}.navrow{gap:12px}.nav-play{padding-inline:12px}}
+@media(min-width:761px) and (max-width:1000px){.games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dots-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dots-card .game-visual{height:100%;min-height:280px;max-height:320px}}
+@media(max-width:760px){
+ .games-grid,.studio-digital,.clubhouse-feature,.journey-grid{grid-template-columns:1fr}
+ .game-visual,.product-shot{height:clamp(225px,68vw,280px)}
+ .studio-shot{height:270px}
+ .clubhouse-feature{gap:24px}
+ .clubhouse-shot{height:345px}
+ .studio-app-section{padding-block:32px}
+}
