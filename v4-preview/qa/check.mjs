@@ -51,6 +51,7 @@ for(const [width,height] of viewports){
     }
     if(route==='partners'){
      checks.partnerContent=['opportunities','showcase','process','enquire'].every(id=>document.getElementById(id))&&document.querySelectorAll('.partner-offer').length===3;
+     const aerial=document.querySelector('.partner-hero-art img').getBoundingClientRect();checks.partnerHeroAspect=Math.abs(aerial.width/aerial.height-2)<0.06;
      checks.authenticDemo=document.querySelector('.partner-demo-copy a.btn').href===products.TIPLinks[3]&&document.querySelectorAll('.partner-demo img').length===2;
      checks.enquiry=document.querySelector('#enquire .btn').href.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry');
     }
