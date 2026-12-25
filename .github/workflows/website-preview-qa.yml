@@ -1,4 +1,4 @@
-name: Website V4.6 preview QA
+name: Website V4.7 preview QA
 on:
   push:
     paths:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,10 +36,13 @@ jobs:
       - name: Verify published Pages routes and identity assets
         if: github.ref == 'refs/heads/main'
         run: node v4-preview/qa/verify-pages.mjs
+      - name: Verify public partner demonstrations on Pages
+        if: github.ref == 'refs/heads/main'
+        run: node v4-preview/qa/partner-public.mjs
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tip-website-v46-browser-evidence
+          name: tip-website-v47-browser-evidence
           path: qa-artifacts/
           retention-days: 30

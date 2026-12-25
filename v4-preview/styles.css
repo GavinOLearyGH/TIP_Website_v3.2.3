@@ -606,3 +606,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .page-home .pillar-grid{padding-block:3px}
  .page-home .pillar,.page-home .pillar:first-child,.page-home .pillar:nth-child(3){padding-block:9px;min-height:60px}
 }
+
+/* V4.7 · public partnership showcase. Keep the Heritage marketing shell. */
+.showcase-hero h1 em{color:#bfd8c2;font-weight:inherit}
+.showcase-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.showcase-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d6d9ce;border-radius:10px;overflow:hidden;min-width:0}
+.showcase-card-image{height:clamp(210px,24vw,330px);background:#193e2d;overflow:hidden}
+.showcase-card-image img{width:100%;height:100%;object-fit:contain;display:block}
+.showcase-card-image.course-image img{object-fit:cover}
+.showcase-card-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(18px,3vw,28px);flex:1}
+.showcase-card-copy h3{font-size:clamp(1.9rem,3vw,2.65rem);line-height:1.08;margin:0}
+.showcase-card-copy p{margin:0;line-height:1.55}
+.showcase-card-copy .fine{font-size:13px;color:#57645e;margin-bottom:4px}
+.showcase-card-copy .btn{margin-top:auto}
+.showcase-scope{background:#f3f1e7}
+.showcase-formats{gap:14px}
+.showcase-proof-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
+.showcase-proof-grid figure{margin:0;background:#193e2d;border-radius:10px;overflow:hidden}
+.showcase-proof-grid img{width:100%;height:clamp(180px,26vw,320px);display:block;object-fit:contain}
+.showcase-proof-grid h2{margin:9px 0;font-size:clamp(2.2rem,4vw,3.5rem)}
+.showcase-proof-grid p{margin-bottom:14px}
+@media(max-width:760px){.showcase-cards,.showcase-proof-grid{grid-template-columns:1fr;gap:14px}.showcase-card-image{height:210px}.showcase-card-copy .btn{width:100%}.showcase-proof-grid img{height:180px}.showcase-hero .partner-hero-copy h1{font-size:clamp(2.5rem,10vw,3.6rem)}}
