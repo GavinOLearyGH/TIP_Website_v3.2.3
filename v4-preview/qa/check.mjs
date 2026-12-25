@@ -20,6 +20,9 @@ const products={
 // header and document height/scroll offset must not change when the menu opens.
 async function scrolledMenuChecks(page){
  const button=page.locator('.menu-toggle'),nav=page.locator('#navigation');
+ // Locator.click() scrolls a sticky element's normal-flow location into view.
+ // Use viewport coordinates for the already-visible header, like a real tap.
+ const tap=async locator=>{const b=await locator.boundingBox();if(!b)throw Error('Header control missing');await page.mouse.click(b.x+b.width/2,b.y+b.height/2);};
  const geometry=()=>page.evaluate(()=>{
   const header=document.querySelector('.header').getBoundingClientRect();
   const menu=document.querySelector('#navigation').getBoundingClientRect();
@@ -29,7 +32,7 @@ async function scrolledMenuChecks(page){
  });
  await page.evaluate(()=>window.scrollTo({top:Math.min(900,document.documentElement.scrollHeight-innerHeight-10),behavior:'instant'}));
  const before=await geometry();
- await button.click();
+ await tap(button);
  const opened=await geometry();
  const samePosition=g=>Math.abs(g.y-before.y)<=1&&Math.abs(g.docHeight-before.docHeight)<=1&&Math.abs(g.headerHeight-before.headerHeight)<=1;
  const anchored=before.y>100&&Math.abs(before.headerTop)<=1&&await button.getAttribute('aria-expanded')==='true'&&await nav.isVisible()&&Math.abs(opened.navTop-opened.headerBottom)<=2&&opened.navBottom<=opened.viewport+1&&opened.firstTop>=opened.navTop-1&&opened.firstBottom<=opened.navBottom+1&&samePosition(opened);
@@ -38,17 +41,17 @@ async function scrolledMenuChecks(page){
  const reachable=bottom.lastTop>=bottom.navTop-1&&bottom.lastBottom<=bottom.navBottom+1&&samePosition(bottom);
  await page.keyboard.press('Escape');
  const escape=await button.getAttribute('aria-expanded')==='false'&&await button.evaluate(el=>el===document.activeElement)&&samePosition(await geometry());
- await button.click();
+ await tap(button);
  const reopened=await geometry();
  const reset=await nav.evaluate(el=>el.scrollTop===0)&&samePosition(reopened);
- await button.click();
+ await tap(button);
  const closed=await button.getAttribute('aria-expanded')==='false'&&samePosition(await geometry());
- await button.click();
- const switcher=page.locator('.tip-app-header__menu');await switcher.click();
+ await tap(button);
+ const switcher=page.locator('.tip-app-header__menu');await tap(switcher);
  const exclusive=await button.getAttribute('aria-expanded')==='false'&&await switcher.getAttribute('aria-expanded')==='true'&&samePosition(await geometry());
  await page.keyboard.press('Escape');
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
- return {scrolledMenuAnchored:anchored,scrolledMenuLastLinkReachable:reachable,scrolledMenuEscape:escape,scrolledMenuReopen:reset,scrolledMenuToggleClose:closed,scrolledMenuProductSwitcher:exclusive};
+ const result={scrolledMenuAnchored:anchored,scrolledMenuLastLinkReachable:reachable,scrolledMenuEscape:escape,scrolledMenuReopen:reset,scrolledMenuToggleClose:closed,scrolledMenuProductSwitcher:exclusive};if(!Object.values(result).every(Boolean))console.log("SCROLLED MENU DIAGNOSTIC "+JSON.stringify({url:page.url(),before,opened,bottom,reopened,result}));return result;
 }
 await fs.mkdir('qa-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
