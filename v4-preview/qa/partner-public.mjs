@@ -12,7 +12,8 @@ try{
  const p=await ctx.newPage(),errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  const assertReady=async (dataset,expected)=>{
-  await p.waitForFunction(({dataset,expected})=>[expected,'error'].includes(document.documentElement.dataset[dataset]),{dataset,expected},{timeout:120000});
+  const attr='data-'+dataset.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+  await p.locator('html['+attr+'="'+expected+'"],html['+attr+'="error"]').waitFor({state:'attached',timeout:120000});
   assert.equal(await p.evaluate(k=>document.documentElement.dataset[k],dataset),expected,await p.locator('body').innerText());
  };
  const noDev=async()=>assert.equal(await p.locator('a[href]').evaluateAll(a=>a.filter(x=>x.getClientRects().length&&/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships|estate-back-nine/.test(x.href)).length),0);
@@ -43,7 +44,7 @@ try{
  assert.equal(await p.locator('#export-plan').isVisible(),false);assert.equal(await p.locator('.routing-study').isVisible(),false);
  assert.ok(await p.locator('#map').isVisible());
  await p.screenshot({path:'qa-artifacts/public-course-map.png',fullPage:true});
- await p.locator('#aerial').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='aerial',{},{timeout:120000});
+ await p.locator('#aerial').click();await p.locator('#stage[data-view="aerial"]').waitFor({state:'visible',timeout:120000});
  assert.ok(await p.locator('#world').isVisible());
  await p.waitForTimeout(1200);await p.screenshot({path:'qa-artifacts/public-course-aerial.png',fullPage:true});
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
