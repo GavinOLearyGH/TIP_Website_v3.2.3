@@ -4,7 +4,7 @@ import {mountProductHeader} from './vendor/tipcore-0.4.0/components/product-menu
 
 const menu=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#navigation');
-const media=window.matchMedia('(max-width:1100px)');
+const media=window.matchMedia('(max-width:1200px)');
 function closeMenu(returnFocus=false){
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
  if(returnFocus&&media.matches)menu.focus();
@@ -22,6 +22,8 @@ const shared=mountProductHeader(detached,{currentId:registry.brand.homeId,regist
 const root=document.querySelector('#product-switcher');
 const toggle=shared.header.querySelector('.tip-app-header__menu');
 const panel=shared.header.querySelector('.tip-product-nav');
+// The shared grid control remains unchanged; the marketing wrapper labels it on small screens.
+const productLabel=document.createElement('span');productLabel.className='switcher-label';productLabel.textContent='Products';productLabel.setAttribute('aria-hidden','true');toggle.append(productLabel);
 const clubhouse=document.createElement('a');
 clubhouse.className='tip-product-nav__link tip-switcher-home';
 clubhouse.href='https://gavinolearygh.github.io/TIPClubhouse/';
