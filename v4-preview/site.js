@@ -4,12 +4,18 @@ import {mountProductHeader} from './vendor/tipcore-0.4.0/components/product-menu
 
 const menu=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#navigation');
+const header=document.querySelector('.header');
+// Measure the actual sticky header, including safe-area and wrapped branding.
+function updateHeaderHeight(){header.style.setProperty('--website-header-height',header.getBoundingClientRect().height+'px')}
+updateHeaderHeight();
+if('ResizeObserver' in window)new ResizeObserver(updateHeaderHeight).observe(header);
+window.addEventListener('resize',updateHeaderHeight);
 const media=window.matchMedia('(max-width:1200px)');
 function closeMenu(returnFocus=false){
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
  if(returnFocus&&media.matches)menu.focus();
 }
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));if(open)shared.close()});
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));if(open){shared.close();updateHeaderHeight();nav.scrollTop=0}});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){e.preventDefault();closeMenu(true)}});
 media.addEventListener('change',()=>{closeMenu();shared.close()});

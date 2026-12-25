@@ -16,6 +16,40 @@ const products={
  TIP7:['Stretch & Strength','Product Preview','Explore TIP7','https://gavinolearygh.github.io/TIP7_v0.1/'],
  TIP9:['Swing & Skill','Product Preview','Explore TIP9','https://gavinolearygh.github.io/TIP9_v0.1/']
 };
+// Reproduce the reported issue away from the top of each page. The sticky
+// header and document height/scroll offset must not change when the menu opens.
+async function scrolledMenuChecks(page){
+ const button=page.locator('.menu-toggle'),nav=page.locator('#navigation');
+ const geometry=()=>page.evaluate(()=>{
+  const header=document.querySelector('.header').getBoundingClientRect();
+  const menu=document.querySelector('#navigation').getBoundingClientRect();
+  const first=document.querySelector('#navigation a').getBoundingClientRect();
+  const last=document.querySelector('#navigation .nav-play').getBoundingClientRect();
+  return {y:scrollY,docHeight:document.documentElement.scrollHeight,headerTop:header.top,headerBottom:header.bottom,headerHeight:header.height,navTop:menu.top,navBottom:menu.bottom,firstTop:first.top,firstBottom:first.bottom,lastTop:last.top,lastBottom:last.bottom,viewport:innerHeight};
+ });
+ await page.evaluate(()=>window.scrollTo({top:Math.min(900,document.documentElement.scrollHeight-innerHeight-10),behavior:'instant'}));
+ const before=await geometry();
+ await button.click();
+ const opened=await geometry();
+ const samePosition=g=>Math.abs(g.y-before.y)<=1&&Math.abs(g.docHeight-before.docHeight)<=1&&Math.abs(g.headerHeight-before.headerHeight)<=1;
+ const anchored=before.y>100&&Math.abs(before.headerTop)<=1&&await button.getAttribute('aria-expanded')==='true'&&await nav.isVisible()&&Math.abs(opened.navTop-opened.headerBottom)<=2&&opened.navBottom<=opened.viewport+1&&opened.firstTop>=opened.navTop-1&&opened.firstBottom<=opened.navBottom+1&&samePosition(opened);
+ await nav.evaluate(el=>{el.scrollTop=el.scrollHeight});
+ const bottom=await geometry();
+ const reachable=bottom.lastTop>=bottom.navTop-1&&bottom.lastBottom<=bottom.navBottom+1&&samePosition(bottom);
+ await page.keyboard.press('Escape');
+ const escape=await button.getAttribute('aria-expanded')==='false'&&await button.evaluate(el=>el===document.activeElement)&&samePosition(await geometry());
+ await button.click();
+ const reopened=await geometry();
+ const reset=await nav.evaluate(el=>el.scrollTop===0)&&samePosition(reopened);
+ await button.click();
+ const closed=await button.getAttribute('aria-expanded')==='false'&&samePosition(await geometry());
+ await button.click();
+ const switcher=page.locator('.tip-app-header__menu');await switcher.click();
+ const exclusive=await button.getAttribute('aria-expanded')==='false'&&await switcher.getAttribute('aria-expanded')==='true'&&samePosition(await geometry());
+ await page.keyboard.press('Escape');
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ return {scrolledMenuAnchored:anchored,scrolledMenuLastLinkReachable:reachable,scrolledMenuEscape:escape,scrolledMenuReopen:reset,scrolledMenuToggleClose:closed,scrolledMenuProductSwitcher:exclusive};
+}
 await fs.mkdir('qa-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
 const report=[];let failed=0;
@@ -31,7 +65,7 @@ for(const [width,height] of viewports){
     const checks={};const root=document.documentElement;
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
-    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.7.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.7.1'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
     const expected={home:Object.keys(products),golf:['TIPLinks','TIPDaily Springhaven'],games:['TIPWars','TIPDots','TIPPuzzle'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio'],partners:[],showcase:[]}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
     checks.brand=document.querySelector('meta[name="tipcore-brand-version"]').content==='0.4.0'&&document.querySelector('meta[name="tipcore-registry-version"]').content==='2.0.0'&&[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.textContent.trim()==='TIPTraining').length===2&&!/\bTIPOS\b/.test(document.body.innerText)&&![...document.querySelectorAll('[alt],[aria-label],meta[name="description"],meta[property="og:title"],meta[name="twitter:title"]')].some(e=>/\bTIPOS\b/.test(e.alt||e.getAttribute('aria-label')||e.content||''));
@@ -42,7 +76,7 @@ for(const [width,height] of viewports){
     checks.targets=[...document.querySelectorAll('.btn,.menu-toggle,#navigation a,.brand,.tip-app-header__menu')].filter(a=>a.getClientRects().length).every(a=>{const b=a.getBoundingClientRect();return b.width>=47.5&&b.height>=47.5});
     checks.internalAnchors=[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
     checks.availabilityGeometry=cards.every(c=>{const b=c.querySelector('.availability').getBoundingClientRect();return b.height>=29.5&&b.width<=c.getBoundingClientRect().width});
-    checks.partnerNav=document.querySelector('#navigation .nav-partners')?.href.endsWith('/golf/partnerships/')&&[...document.querySelectorAll('footer nav a')].some(a=>a.href.endsWith('/golf/partnerships/'));
+    checks.partnerNav=document.querySelector('#navigation .nav-partners')?.href.endsWith('/golf/partnerships/')&&document.querySelector('#navigation .nav-partners').textContent.trim()==='TIPPartnerships'&&[...document.querySelectorAll('footer nav a')].some(a=>a.href.endsWith('/golf/partnerships/')&&a.textContent.trim()==='TIPPartnerships');
     if(route==='home'){
      checks.noFutureBag=!document.querySelector('main').innerText.includes('My Bag');
      const quick=document.querySelector('.quick-play a');checks.quickPlay=quick.href==='https://www.theirishpar.com/DailyChallenge/';
@@ -63,6 +97,7 @@ for(const [width,height] of viewports){
     result.checks.menuOpened=await button.getAttribute('aria-expanded')==='true'&&await page.locator('#navigation').isVisible();
     await page.keyboard.press('Escape');
     result.checks.menuEscape=await button.getAttribute('aria-expanded')==='false'&&await button.evaluate(el=>el===document.activeElement);
+    Object.assign(result.checks,await scrolledMenuChecks(page));
    }else result.checks.desktopNavigation=await page.locator('#navigation').isVisible();
    const switcher=page.locator('.tip-app-header__menu');const panel=page.locator('.tip-product-nav');
    if(width<=1200)result.checks.mobileMenuLabels=await page.locator('.menu-toggle .menu-word').isVisible()&&await switcher.locator('.switcher-label').isVisible();
@@ -132,18 +167,19 @@ const projectionPass=await projectedRow.getAttribute('href')==='https://gavinole
 console.log('PAGES PROJECTION: '+(projectionPass?'PASS':'FAIL'));if(!projectionPass)failed++;
 await projectionContext.close();
 const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(!process.env.TIP_BRAND_ISOLATED&&href!==clubhouse&&!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
-await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.7.0',designVersion:'1.1.0',report,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.7.1',designVersion:'1.1.0',report,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
 await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed||linkAudit.some(x=>x.result==='CHECK'||x.result==='NOT TESTED'))process.exitCode=1;
 
 if(process.env.TIP_TEST_WEBKIT==='1'){
  const safari=await webkit.launch({headless:true});
  for(const route of ['','golf/partnerships/','golf/partnerships/showcase/'])for(const [width,height] of [[320,568],[390,844],[1363,936],[667,375]]){
-  const page=await safari.newPage({viewport:{width,height}});
+  const page=await safari.newPage({viewport:{width,height},reducedMotion:'reduce'});
   await page.goto(origin+route);
+  const scrolled=width<=1200?await scrolledMenuChecks(page):{};const scrolledPass=Object.values(scrolled).every(Boolean);
   const toggle=page.locator('.tip-app-header__menu');await toggle.click();
   const pass=await page.locator('.tip-product-nav a[data-tip-external]').count()===9&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('.tip-product-nav').getBoundingClientRect().bottom<=innerHeight+1);
   await page.keyboard.press('Escape');const focus=await toggle.evaluate(el=>el===document.activeElement&&el.getAttribute('aria-expanded')==='false');
-  console.log('WEBKIT '+(route||'home')+' '+width+'x'+height+' '+(pass&&focus?'PASS':'FAIL'));if(!pass||!focus)process.exitCode=1;await page.close();
+  console.log('WEBKIT '+(route||'home')+' '+width+'x'+height+' '+(pass&&focus&&scrolledPass?'PASS':'FAIL')+' '+JSON.stringify(scrolled));if(!pass||!focus||!scrolledPass)process.exitCode=1;await page.close();
  }
  await safari.close();
 }

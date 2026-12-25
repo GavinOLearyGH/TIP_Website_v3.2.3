@@ -297,7 +297,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .header nav.open{display:flex}
  .header nav a:not(.btn){padding:8px;border-bottom:1px solid var(--line)}
  .nav-play{margin-top:8px}
- .header:has(nav.open){position:relative}
 }
 @media(max-width:767px){.wrap{width:calc(100% - 32px)}}
 @media(max-width:760px){
@@ -314,7 +313,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .studio-feature-copy{padding:24px}
 }
 @media(max-width:360px){.brand small{display:none}.brand{letter-spacing:.12em}.navrow{gap:8px}.master-hero h1{font-size:2.75rem}.dimension-grid strong{font-size:22px}.community-card{padding:16px;gap:12px}}
-@media(max-height:420px) and (max-width:900px){.header{position:relative}.header nav.open{max-height:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 .product-shot{position:relative}.visual-label{max-width:calc(100% - 26px);line-height:1.35}
@@ -404,11 +402,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .header .brand img{width:39px;height:39px;flex:none}
  .header .brand small{font-size:9px;letter-spacing:.04em}
  .menu-toggle{display:flex;gap:8px;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 10px;border:1px solid var(--tip-border-control);background:var(--paper);border-radius:var(--tip-radius-md);font:700 14px var(--tip-font-body);color:var(--deep)}
- .header #navigation{display:none;position:static;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:0;max-height:calc(100dvh - 90px);overflow:auto;order:3;}
+ /* V4.7.1: overlay beneath the sticky header; only the menu scrolls. */
+ .header #navigation{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-basis:auto;flex-direction:column;align-items:stretch;gap:0;padding:0 max(16px,calc((100% - var(--max))/2)) 16px;background:var(--paper);border:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #062c201a;max-height:calc(100vh - var(--website-header-height,80px));max-height:calc(100dvh - var(--website-header-height,80px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;z-index:11}
+ .header #navigation>a{flex:0 0 auto}
+ .header .tip-product-nav{max-height:calc(100vh - var(--website-header-height,80px));max-height:calc(100dvh - var(--website-header-height,80px) - env(safe-area-inset-bottom,0px))}
  .header #navigation.open{display:flex}
  .header #navigation a:not(.btn){padding:8px;border-bottom:1px solid var(--line);justify-content:flex-start;text-align:left}
  .website-product-switcher{order:2}
- .header:has(#navigation.open){position:relative}
  .nav-play{margin-top:8px}
  .pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pillar{padding:20px;border-bottom:1px solid #d8d9cc}
@@ -424,7 +424,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 }
 @media(max-width:400px){.menu-word{display:none}.header .brand small{font-size:8px}.header .navrow{gap:6px}}
 @media(max-width:360px){.header .brand small{display:none}.header .brand{letter-spacing:.09em}.header .tip-product-nav{width:calc(100% - 24px);right:12px;padding:8px}.clubhouse-shot{height:420px}}
-@media(max-height:420px){.header{position:relative}.header .tip-product-nav{max-height:calc(100dvh - 84px)}}
+@media(max-height:420px) and (min-width:1201px){.header{position:relative}.header .tip-product-nav{max-height:calc(100dvh - 84px)}}
 
 /* V4.6 — The Visitor & Partnership Experience.
    Refine Heritage marketing surfaces only; TIPCore and product UIs stay pinned. */
@@ -597,7 +597,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .page-home .game-card .game-content{padding:10px}
  .page-home .game-card .btn{padding-inline:8px}
 }
-@media(max-height:420px) and (max-width:1200px){.header #navigation.open{max-height:calc(100dvh - 80px);overflow:auto}}
 @media(max-width:360px){
  .page-home .master-hero{padding:16px 0 18px}
  .page-home .hero-crest{width:46px;height:46px;margin-bottom:8px;padding:5px}
