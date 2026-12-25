@@ -358,3 +358,70 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .clubhouse-shot{height:345px}
  .studio-app-section{padding-block:32px}
 }
+
+/* V4.5 — four pillars, Heritage marketing header with the shared TIPCore switcher. */
+:root{--tip-font-ui:var(--tip-font-body);--tip-layout-app:560px}
+.pillar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pillar{padding-inline:20px}
+.pillar strong{font-size:clamp(1.6rem,2.3vw,2.2rem)}
+.golf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-golf{background:var(--paper)}
+.home-games{background:var(--cream)}
+.links-visual{background:#314b30}
+.links-visual img{object-fit:contain}
+.puzzle-visual{background:var(--cream)}
+.puzzle-visual img{object-fit:contain}
+.partnership-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;border:1px solid var(--line);border-radius:var(--tip-radius-lg);overflow:hidden;margin-top:24px;background:var(--paper)}
+.partnership-art{min-height:240px;background:#364e40;display:grid;place-items:center}
+.partnership-art img{width:100%;height:100%;object-fit:cover}
+.partnership-copy{padding:clamp(20px,3.5vw,36px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.partnership-copy .eyebrow{margin:0}
+.partnership-copy h3{font-family:var(--tip-font-display);font-weight:500;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em}
+.partnership-copy p{font-size:16px}
+.partner-audiences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.partnership-section{background:var(--cream)}
+.golf-modes{margin-top:24px}
+.golf-crosslink{margin-top:20px}
+.related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clubhouse-shot{height:560px}
+.website-product-switcher{flex:0 0 auto;align-self:center}
+.website-product-switcher:empty{display:none}
+.header .tip-product-nav{position:absolute;right:max(16px,calc((100% - var(--max))/2));top:100%;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;z-index:12;display:grid;align-items:stretch;gap:4px;padding:12px 16px 16px;border:1px solid var(--tip-border-subtle);border-radius:0 0 12px 12px;box-shadow:0 16px 32px #062c2020}
+.header .tip-product-nav h2,.header .tip-product-nav h3{font-family:var(--tip-font-body);letter-spacing:0}
+.header .tip-product-nav h2{font-size:1.125rem;line-height:1.3;font-weight:700}
+.header .tip-product-nav h3{font-size:.8125rem;line-height:1.4}
+.header .tip-product-nav .tip-product-nav__link{display:flex;min-height:48px;padding:8px 10px;justify-content:space-between;text-align:left;border:1px solid var(--tip-border-subtle)}
+.header .tip-product-nav .tip-product-nav__link:hover{border-color:var(--tip-action-primary)}
+.header .tip-product-nav .tip-product-nav__link small{font-size:.75rem}
+.header .tip-product-nav .tip-product-nav__status{font-size:.75rem}
+.header .tip-product-nav .tip-switcher-home{border-color:var(--tip-action-primary);background:var(--soft)}
+.header .navrow{gap:14px}
+.header #navigation{margin-left:auto;gap:14px}
+@media(min-width:1101px){.header #navigation{font-size:13px;gap:12px}.nav-play{padding-inline:12px}.header .brand{flex:none}}
+@media(max-width:1100px){
+ .navrow{min-height:68px;height:auto;gap:8px;flex-wrap:wrap;padding:8px 0}
+ .header .brand{margin-right:auto;min-width:0;gap:8px;font-size:12px;white-space:normal}
+ .header .brand img{width:39px;height:39px;flex:none}
+ .header .brand small{font-size:9px;letter-spacing:.04em}
+ .menu-toggle{display:flex;gap:8px;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:8px 10px;border:1px solid var(--tip-border-control);background:var(--paper);border-radius:var(--tip-radius-md);font:700 14px var(--tip-font-body);color:var(--deep)}
+ .header #navigation{display:none;position:static;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:0 0 8px;border:0;max-height:calc(100dvh - 90px);overflow:auto;order:3;}
+ .header #navigation.open{display:flex}
+ .header #navigation a:not(.btn){padding:8px;border-bottom:1px solid var(--line);justify-content:flex-start;text-align:left}
+ .website-product-switcher{order:2}
+ .header:has(#navigation.open){position:relative}
+ .nav-play{margin-top:8px}
+ .pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pillar{padding:20px;border-bottom:1px solid #d8d9cc}
+ .pillar:nth-child(2){border-right:0}.pillar:nth-child(3){padding-left:0;border-bottom:0}.pillar:nth-child(4){border:0}
+}
+@media(max-width:760px){
+ .pillar-grid,.golf-grid,.related-grid,.partner-audiences,.partnership-feature{grid-template-columns:1fr}
+ .pillar,.pillar:first-child,.pillar:nth-child(3){padding:20px 0;border-right:0;border-bottom:1px solid #d8d9cc}
+ .pillar:last-child{border:0}
+ .golf-grid{gap:16px}
+ .partnership-art{min-height:0;aspect-ratio:1.8}
+ .clubhouse-shot{height:460px}
+}
+@media(max-width:400px){.menu-word{display:none}.header .brand small{font-size:8px}.header .navrow{gap:6px}}
+@media(max-width:360px){.header .brand small{display:none}.header .brand{letter-spacing:.09em}.header .tip-product-nav{width:calc(100% - 24px);right:12px;padding:8px}.clubhouse-shot{height:420px}}
+@media(max-height:420px){.header{position:relative}.header .tip-product-nav{max-height:calc(100dvh - 84px)}}

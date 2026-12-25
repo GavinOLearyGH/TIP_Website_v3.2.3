@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073E28">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Play TIPDaily — Daily Challenge, explore TIPWars — Golf Strategy Simulation and TIPDots — The Card Table, discover Special Events and follow TIP Golf News.">
-<title>TIP Games | Play the Game.</title>
+<meta name="description" content="Play TIPWars, TIPDots and TIPPuzzle — strategy, card-table golf and golf logic puzzles.">
+<title>TIPGames | Play the Game.</title>
 <link rel="canonical" href="https://www.theirishpar.com/games/">
 <meta name="tip-design-system" content="1.1.0">
-<meta name="tip-website-version" content="4.4.1">
-<meta name="tipcore-brand-version" content="0.1.5">
+<meta name="tip-website-version" content="4.5.0">
+<meta name="tipcore-brand-version" content="0.4.0">
+<meta name="tipcore-registry-version" content="2.0.0">
 <link rel="icon" href="../identity/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../identity/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../identity/favicon-48.png">
@@ -18,96 +19,59 @@
 <meta name="apple-mobile-web-app-title" content="The Irish Par">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Irish Par">
-<meta property="og:title" content="TIP Games | Play the Game.">
-<meta property="og:description" content="Play TIPDaily — Daily Challenge, explore TIPWars — Golf Strategy Simulation and TIPDots — The Card Table, discover Special Events and follow TIP Golf News.">
+<meta property="og:title" content="TIPGames | Play the Game.">
+<meta property="og:description" content="Play TIPWars, TIPDots and TIPPuzzle — strategy, card-table golf and golf logic puzzles.">
 <meta property="og:url" content="https://www.theirishpar.com/games/">
 <meta property="og:image" content="https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/identity/master-crest.png">
 <meta property="og:image:alt" content="Original The Irish Par crest">
 <meta property="og:image:width" content="500">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TIP Games | Play the Game.">
-<meta name="twitter:description" content="Play TIPDaily — Daily Challenge, explore TIPWars — Golf Strategy Simulation and TIPDots — The Card Table, discover Special Events and follow TIP Golf News.">
+<meta name="twitter:title" content="TIPGames | Play the Game.">
+<meta name="twitter:description" content="Play TIPWars, TIPDots and TIPPuzzle — strategy, card-table golf and golf logic puzzles.">
 <meta name="twitter:image" content="https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/identity/master-crest.png">
-<link rel="stylesheet" href="../styles.css?v=4.4.0">
-<noscript><style>@media(max-width:900px){.header nav{display:flex;position:static;padding:0 0 12px;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;border:0}.navrow{height:auto;flex-wrap:wrap;padding-block:10px}.menu-toggle{display:none}.header nav a:not(.btn){border:0;padding:7px 0}.header{position:static}}</style></noscript>
+<link rel="stylesheet" href="../vendor/tipcore-0.4.0/components/app-header/tip-shell-v1.1.css">
+<link rel="stylesheet" href="../vendor/tipcore-0.4.0/components/product-menu/menu.css">
+<link rel="stylesheet" href="../styles.css?v=4.5.0">
+<noscript><style>@media(max-width:1100px){.header nav{display:flex;position:static;padding:0 0 12px;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;border:0}.navrow{height:auto;flex-wrap:wrap;padding-block:10px}.menu-toggle{display:none}.header nav a:not(.btn){border:0;padding:7px 0}.header{position:static}}</style></noscript>
 </head>
 <body data-tip-theme="heritage" class="page-games">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" id="top">
   <div class="wrap navrow">
     <a class="brand" href="../" aria-label="The Irish Par home"><img src="../../assets/tip-logo.png" alt="" width="48" height="48"><span>THE IRISH PAR<small>GOLF. BEYOND THE COURSE.</small></span></a>
-    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Website menu"><span class="menu-word">Menu</span> <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="../games/" aria-current="page">TIP Games</a><a href="../studio/">TIP Studio</a><a href="../tipos/">TIP Training</a><a href="../#story">Our Story</a><a class="nav-clubhouse" href="https://gavinolearygh.github.io/TIPClubhouse/">TIPClubhouse <span aria-hidden="true">↗</span></a><a class="btn btn-green nav-play" href="https://www.theirishpar.com/DailyChallenge/" aria-label="Play TIPDaily now">Play Now <span aria-hidden="true">↗</span></a>
+      <a href="../golf/">TIPGolf</a><a href="../games/" aria-current="page">TIPGames</a><a href="../studio/">TIPStudio</a><a href="../tipos/">TIPTraining</a><a href="../#story">Our Story</a><a class="nav-clubhouse" href="https://gavinolearygh.github.io/TIPClubhouse/">TIPClubhouse <span aria-hidden="true">↗</span></a><a class="btn btn-green nav-play" href="https://www.theirishpar.com/DailyChallenge/" aria-label="Play TIPDaily Springhaven now">Play Now <span aria-hidden="true">↗</span></a>
     </nav>
+    <div class="website-product-switcher" id="product-switcher"></div>
   </div>
 </header>
 <main id="main">
-
-<section class="page-intro"><div class="wrap intro-grid">
-    <div><p class="eyebrow">TIP Games</p><h1>Play the Game.</h1></div>
-    <div class="intro-copy"><p>A new way to experience golf, wherever you are. Take on the course, build a virtual golfer, compete and share your achievements.</p><div class="actions"><a class="btn btn-light" href="https://www.theirishpar.com/DailyChallenge/">Play today <span aria-hidden="true">↗</span></a><a class="text-link light" href="#play">Explore the games <span aria-hidden="true">→</span></a></div></div>
-    </div></section>
-<section class="section games" id="play"><div class="wrap">
-  <div class="section-head"><div><h2>Choose your game.</h2></div><p>Three different golf experiences. Play a daily challenge at Springhaven, manage a virtual golfer through a campaign or take on the card table.</p></div>
-  <div class="games-grid">
-      <article class="game-card daily-card" data-product="TIPDaily">
-        <div class="game-visual daily-visual"><img src="../media/tipdaily-hole6-v44.webp" width="1119" height="565" alt="Actual TIPDaily Springhaven Hole 6 practice tee view from the game preview" loading="lazy"></div>
-        <div class="game-content"><span class="availability live"><span aria-hidden="true"></span> Live</span><h3>TIPDaily</h3><p class="product-tag">Daily Challenge</p><p>Play Springhaven with rotating pins and shared daily conditions. Take one shot, play a short round or finish all 18 holes. Compare your result, then practise at your own pace.</p>
-          <div class="mode-list" aria-label="Round options"><span>Play 1</span><span>Play 3</span><span>Play 9</span><span>Play 18</span></div>
-          <div class="card-actions"><a class="btn btn-green" href="https://www.theirishpar.com/DailyChallenge/" aria-label="Play TIPDaily now">Play Now <span aria-hidden="true">↗</span></a><span class="note">Made for mobile play</span></div>
-        </div>
-      </article>
-      <article class="game-card wars-card" data-product="TIPWars">
+<section class="page-intro"><div class="wrap intro-grid"><div><p class="eyebrow">TIPGames</p><h1>Play the Game.</h1></div><div class="intro-copy"><p>Golf-inspired strategy, card-table competition and logic puzzles. Three different ways to play, wherever you are.</p><div class="actions"><a class="btn btn-light" href="#play">Choose your game</a><a class="text-link light" href="https://gavinolearygh.github.io/TIPClubhouse/">Open TIPClubhouse <span aria-hidden="true">↗</span></a></div></div></div></section>
+<section class="section games" id="play"><div class="wrap"><div class="section-head"><div><p class="eyebrow">TIPGames</p><h2>Choose your game.</h2></div><div><p>Play against TIP, develop a virtual golfer or put your logic to the test. All three games are playable previews.</p></div></div><div class="games-grid"><article class="game-card wars-card" data-product="TIPWars">
         <div class="game-visual wars-visual"><img src="../media/tipwars-v44.webp" width="560" height="655" alt="Actual TIPWars home screen with Classic campaign and Weekly Challenge" loading="lazy"></div>
         <div class="game-content"><span class="availability preview"><span aria-hidden="true"></span> Playable Preview</span><h3>TIPWars</h3><p class="product-tag">Golf Strategy Simulation</p><p>Prepare a virtual golfer for a 36-hole championship over 30 virtual days. Play Classic Mode or take on the Weekly Challenge with the same starting conditions as other players.</p>
           <div class="card-actions"><a class="btn btn-outline" href="https://gavinolearygh.github.io/TIPWars/">Play TIPWars <span aria-hidden="true">↗</span></a></div>
         </div>
-      </article>
-      <article class="game-card dots-card" data-product="TIPDots">
+      </article><article class="game-card dots-card" data-product="TIPDots">
         <div class="game-visual dots-visual"><img src="../media/tipdots-v44.webp" width="560" height="760" alt="Actual TIPDots solo card table with both hands and the draw and active piles" loading="lazy"></div>
         <div class="game-content"><span class="availability preview"><span aria-hidden="true"></span> Playable Preview</span><h3>TIPDots</h3><p class="product-tag">The Card Table</p><p>Trouble is opportunity. Draw, swap and reveal cards against TIP in a quick one-hole game or a longer match.</p>
           <div class="card-actions"><a class="btn btn-outline" href="https://gavinolearygh.github.io/TIPDots/">Play TIPDots <span aria-hidden="true">↗</span></a></div>
         </div>
-      </article>
-    </div>
-  <div class="game-details-grid">
-    <div class="feature-panel">
-      <h3>Make every day count.</h3><p>TIPDaily — Daily Challenge offers four ways to play, all from the live game hub.</p>
-      <div class="round-grid">
-        <a href="https://www.theirishpar.com/DailyChallenge/#hole-in-one"><strong>Play 1</strong><span>One shot. Closest to the pin.</span></a>
-        <a href="https://www.theirishpar.com/DailyChallenge/#three-holes"><strong>Play 3</strong><span>A three-hole challenge.</span></a>
-        <a href="https://www.theirishpar.com/DailyChallenge/#play-nine-card"><strong>Play 9</strong><span>The front nine.</span></a>
-        <a href="https://www.theirishpar.com/DailyChallenge/#play-eighteen-card"><strong>Play 18</strong><span>The full Springhaven round.</span></a>
-      </div>
-      <a class="text-link" href="https://www.theirishpar.com/DailyChallenge/#leaderboards">View the live leaderboards <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="feature-panel">
+      </article><article class="game-card" data-product="TIPPuzzle">
+  <div class="game-visual puzzle-visual"><img src="../media/tippuzzle-v45.webp" width="560" height="895" alt="Actual Bunker Blueprint puzzle showing the playable grid" loading="lazy"></div>
+  <div class="game-content"><span class="availability preview"><span aria-hidden="true"></span> Playable Preview</span><h3>TIPPuzzle</h3><p class="product-tag">Golf Logic Puzzles</p><p>Put your golf logic to the test with Bunker Blueprint. Try the daily easy, medium or hard challenge.</p><div class="card-actions"><a class="btn btn-outline" href="https://gavinolearygh.github.io/TIPPuzzle/">Play TIPPuzzle <span aria-hidden="true">↗</span></a></div></div>
+ </article></div></div></section>
+<section class="section community-section"><div class="wrap"><div class="game-details-grid"><div class="feature-panel">
       <h3>Every choice matters.</h3><p>In TIPWars, you decide how your golfer develops and prepares for tournament day.</p>
       <ul class="feature-list"><li>Choose practice and development activities.</li><li>Balance resources, energy and recovery.</li><li>Build long-term ability and competitive readiness.</li><li>Explore different strategies across campaigns.</li></ul>
       <a class="text-link" href="https://gavinolearygh.github.io/TIPWars/">Open the playable preview <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-</div></section>
-<section class="section community-section" id="tgn"><div class="wrap community-feature">
-  <div class="tgn-banner"><span class="tgn-monogram">TGN</span><span class="tgn-full">TIP GOLF NEWS</span></div>
-  <div><p class="eyebrow">TIP Golf News</p><h2>The stories behind the game.</h2><p class="lead">Follow the TIPDaily community as the game unfolds. See recent scoring achievements, Game Totals and Pin Watch.</p>
-    <div class="news-topics"><span>Recent highlights</span><span>Pin Watch</span><span>Game Totals</span></div>
-    <div class="actions"><a class="btn btn-green" href="https://www.theirishpar.com/DailyChallenge/#tgn">Read the live TGN feed <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.theirishpar.com/DailyChallenge/#leaderboards">Today's leaders <span aria-hidden="true">↗</span></a></div>
-  </div>
-</div></section>
-<section class="section events-section" id="events"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Special Events</p><h2>Bring golfers together.</h2></div><p>From seasonal tournaments to one-day signature-hole contests, special challenges create new ways to engage a golf community.</p></div>
-  <div class="event-grid">
-    <article class="event-card"><h3>Find an event</h3><p>Explore available challenges and tournament activity through the TIPDaily hub.</p><a class="btn btn-green" href="https://www.theirishpar.com/DailyChallenge/">View available events <span aria-hidden="true">↗</span></a></article>
-    <article class="event-card"><h3>Host an event</h3><p>Talk to The Irish Par about a branded golf challenge for your club, charity, society or organisation.</p><a class="btn btn-outline" href="mailto:theirishpar@gmail.com?subject=TIP%20Games%20Event%20Enquiry">Discuss an event <span aria-hidden="true">↗</span></a></article>
-  </div>
-</div></section>
-<section class="related-section"><div class="wrap"><h2>Explore The Irish Par</h2><div class="related-grid"><a class="related-link" href="../studio/"><span class="pillar-kicker">TIP Studio</span><strong>Build the Bag.</strong><span>Explore precision equipment and personal craftsmanship.</span><span class="pillar-link">Explore TIP Studio →</span></a><a class="related-link" href="../tipos/"><span class="pillar-kicker">TIP Training</span><strong>Build the Player.</strong><span>Find practical tools for purposeful golf development.</span><span class="pillar-link">Explore TIPTraining →</span></a></div></div></section>
-
+    </div><div class="feature-panel"><h3>A different challenge every day.</h3><p>Try Bunker Blueprint, the daily golf logic puzzle with easy, medium and hard levels.</p><a class="text-link" href="https://gavinolearygh.github.io/TIPPuzzle/">Play TIPPuzzle <span aria-hidden="true">↗</span></a></div></div></div></section>
+<section class="section events-section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">TIPGolf</p><h2>Looking for virtual golf?</h2></div><p>Springhaven, course partnerships, events and golf news now sit within TIPGolf.</p></div><div class="event-grid"><article class="event-card" id="events"><h3>Special Events</h3><p>Explore virtual golf challenges and event enquiries.</p><a class="btn btn-outline" href="../golf/#events">Explore events <span aria-hidden="true">→</span></a></article><article class="event-card" id="tgn"><h3>TIP Golf News</h3><p>Follow scoring highlights and Pin Watch from Springhaven.</p><a class="btn btn-outline" href="../golf/#tgn">Explore TGN <span aria-hidden="true">→</span></a></article></div><div class="actions golf-crosslink"><a class="btn btn-green" href="../golf/">Explore TIPGolf <span aria-hidden="true">→</span></a><a class="text-link" href="https://www.theirishpar.com/DailyChallenge/">Play TIPDaily Springhaven <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="related-section"><div class="wrap"><h2>Explore The Irish Par</h2><div class="related-grid"><a class="related-link" href="../golf/"><span class="pillar-kicker">TIPGolf</span><strong>Play the Course.</strong><span>Play virtual golf and explore course partnerships.</span><span class="pillar-link">Explore TIPGolf →</span></a><a class="related-link" href="../studio/"><span class="pillar-kicker">TIPStudio</span><strong>Build the Bag.</strong><span>Understand equipment and discover personal craftsmanship.</span><span class="pillar-link">Explore TIPStudio →</span></a><a class="related-link" href="../tipos/"><span class="pillar-kicker">TIPTraining</span><strong>Build the Player.</strong><span>Find practical tools for purposeful golf development.</span><span class="pillar-link">Explore TIPTraining →</span></a></div></div></section>
 </main>
-<footer><div class="wrap footer-grid"><a class="brand footer-brand" href="../" aria-label="The Irish Par home"><img src="../../assets/tip-logo.png" alt="" width="48" height="48"><span>THE IRISH PAR<small>GOLF. BEYOND THE COURSE.</small></span></a><nav aria-label="Footer navigation"><a href="../games/" aria-current="page">TIP Games</a><a href="../studio/">TIP Studio</a><a href="../tipos/">TIP Training</a><a href="https://gavinolearygh.github.io/TIPClubhouse/">TIPClubhouse</a><a href="../#contact">Contact</a></nav><p>© 2026 The Irish Par</p></div></footer>
-<script src="../site.js?v=4.4.0" defer></script>
+<footer><div class="wrap footer-grid"><a class="brand footer-brand" href="../" aria-label="The Irish Par home"><img src="../../assets/tip-logo.png" alt="" width="48" height="48"><span>THE IRISH PAR<small>GOLF. BEYOND THE COURSE.</small></span></a><nav aria-label="Footer navigation"><a href="../golf/">TIPGolf</a><a href="../games/" aria-current="page">TIPGames</a><a href="../studio/">TIPStudio</a><a href="../tipos/">TIPTraining</a><a href="https://gavinolearygh.github.io/TIPClubhouse/">TIPClubhouse</a><a href="../#contact">Contact</a></nav><p>© 2026 The Irish Par</p></div></footer>
+<script type="module" src="../site.js?v=4.5.0"></script>
 </body>
 </html>

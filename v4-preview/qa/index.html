@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>V4.4 · V1.1 responsive QA</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>V4.5 · V1.1 responsive QA</title>
 <style>body{margin:0;background:#eef5f0;color:#073e28;font:16px/1.5 system-ui,sans-serif;padding:16px}h1{font-size:24px;margin:0 0 8px}h2{font-size:16px;margin:0 0 8px}a{color:#08763d}iframe{display:block;border:1px solid #79877d;background:#fff;flex:none}section{margin:24px 0;overflow:auto;padding-bottom:8px}.test{font-size:14px;margin:8px 0}.pass{color:#08763d}.fail{color:#982c22}button,select{min-height:48px;font:inherit}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:48px}</style></head><body>
-<h1>V4.4 · Design System 1.1.0 responsive QA</h1><p><a href="../">Open the preview</a>. Select a route to check its actual same-origin page at all eight required viewport sizes. Results are measured by this browser; inspect visually and exercise the navigation as well. A passing geometry check is not a complete accessibility audit.</p>
-<nav aria-label="Choose page"><a href="?page=home">Homepage</a><a href="?page=games">TIP Games</a><a href="?page=studio">TIP Studio</a><a href="?page=tipos">TIP Training</a><a href="v4.4-release.md">V4.4 release scope</a></nav>
+<h1>V4.5 · Design System 1.1.0 responsive QA</h1><p><a href="../">Open the preview</a>. Select a route to check its actual same-origin page at all eight required viewport sizes. Results are measured by this browser; inspect visually and exercise the navigation as well. A passing geometry check is not a complete accessibility audit.</p>
+<nav aria-label="Choose page"><a href="?page=home">Homepage</a><a href="?page=golf">TIPGolf</a><a href="?page=games">TIPGames</a><a href="?page=studio">TIPStudio</a><a href="?page=tipos">TIPTraining</a><a href="v4.5-release.md">V4.5 release scope</a></nav>
 <div id="frames"></div><script>
-const routes={home:'../',games:'../games/',studio:'../studio/',tipos:'../tipos/'};
+const routes={home:'../',golf:'../golf/',games:'../games/',studio:'../studio/',tipos:'../tipos/'};
 const requested=new URLSearchParams(location.search).get('page');const route=Object.hasOwn(routes,requested)?requested:'home';
 const widths=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
 for(const [w,h] of widths){
  const box=document.createElement('section'),head=document.createElement('h2'),out=document.createElement('p'),f=document.createElement('iframe');
  head.textContent=route+' · '+w+' × '+h;out.className='test';out.textContent='Loading…';f.title=head.textContent;f.style.width=w+'px';f.style.height=h+'px';f.loading='eager';
  f.addEventListener('load',async()=>{try{const d=f.contentDocument,win=f.contentWindow;await d.fonts.ready;await new Promise(r=>win.requestAnimationFrame(()=>win.requestAnimationFrame(r)));
- const root=d.documentElement,header=d.querySelector('.header');const cards=[...d.querySelectorAll('[data-product]')];const actions=[...d.querySelectorAll('.btn,.menu-toggle,.header nav a,.brand')].filter(a=>a.getClientRects().length);
+ const root=d.documentElement,header=d.querySelector('.header');const cards=[...d.querySelectorAll('[data-product]')];const actions=[...d.querySelectorAll('.btn,.menu-toggle,#navigation a,.brand,.tip-app-header__menu')].filter(a=>a.getClientRects().length);
  const undersized=actions.filter(a=>{const b=a.getBoundingClientRect();return b.height<47.5||b.width<47.5}).map(a=>a.textContent.trim());
- const expected={home:7,games:3,tipos:3,studio:1}[route];const sizes=win.innerWidth===w&&win.innerHeight===h,overflow=root.scrollWidth<=root.clientWidth+1,correct=cards.length===expected,pass=sizes&&overflow&&correct&&undersized.length===0;
+ const expected={home:9,golf:2,games:3,tipos:3,studio:1}[route];const sizes=win.innerWidth===w&&win.innerHeight===h,overflow=root.scrollWidth<=root.clientWidth+1,correct=cards.length===expected,pass=sizes&&overflow&&correct&&undersized.length===0;
  out.className='test '+(pass?'pass':'fail');out.textContent=(pass?'PASS':'CHECK')+' · actual '+win.innerWidth+' × '+win.innerHeight+' · width '+root.clientWidth+'/'+root.scrollWidth+' · header '+Math.round(header.getBoundingClientRect().height)+'px · '+cards.length+' product cards · '+(undersized.length?'small targets: '+undersized.join(', '):'visible main targets ≥48px');
  }catch(e){out.className='test fail';out.textContent='NOT TESTED · '+e.message}});
- box.append(head,out,f);document.getElementById('frames').append(box);f.src=routes[route]+'?qa=4.4.1';
+ box.append(head,out,f);document.getElementById('frames').append(box);f.src=routes[route]+'?qa=4.5.0';
 }
 </script></body></html>

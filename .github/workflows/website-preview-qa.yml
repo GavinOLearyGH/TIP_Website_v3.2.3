@@ -1,4 +1,4 @@
-name: Website V1.1 preview QA
+name: Website V4.5 preview QA
 on:
   push:
     paths:
@@ -18,17 +18,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node v4-preview/qa/brand-015-source.mjs
+      - run: node v4-preview/qa/four-pillar-source.mjs
       - name: Install browser test runner
         run: |
           cd v4-preview/qa
           npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Verify the website preview
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tip-website-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/v4-preview/ >/dev/null && break; sleep 1; done
-          TIP_BRAND_ISOLATED=1 node v4-preview/qa/check.mjs
+          TIP_BRAND_ISOLATED=1 TIP_TEST_WEBKIT=1 node v4-preview/qa/check.mjs
       - name: Verify published Pages routes and identity assets
         if: github.ref == 'refs/heads/main'
         run: node v4-preview/qa/verify-pages.mjs
@@ -36,6 +36,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tip-website-v11-browser-evidence
+          name: tip-website-v45-browser-evidence
           path: qa-artifacts/
           retention-days: 30

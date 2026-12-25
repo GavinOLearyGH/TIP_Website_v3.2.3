@@ -1,11 +1,34 @@
+import {registry} from './vendor/tipcore-0.4.0/registry/products.generated.mjs';
+import {registryForHost} from './vendor/tipcore-0.4.0/registry/preview-routing.mjs';
+import {mountProductHeader} from './vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs';
+
 const menu=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#navigation');
-const media=window.matchMedia('(max-width:900px)');
+const media=window.matchMedia('(max-width:1100px)');
 function closeMenu(returnFocus=false){
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
  if(returnFocus&&media.matches)menu.focus();
 }
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));if(open)shared.close()});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){e.preventDefault();closeMenu(true)}});
-media.addEventListener('change',()=>closeMenu());
+media.addEventListener('change',()=>{closeMenu();shared.close()});
+
+// Use TIPCore's exact shared renderer, without mounting a duplicate application
+// identity in the master-brand marketing header. Page navigation remains separate.
+const detached=document.createElement('div');
+const projected=registryForHost(registry);
+const shared=mountProductHeader(detached,{currentId:registry.brand.homeId,registryData:projected,homeHref:'./'});
+const root=document.querySelector('#product-switcher');
+const toggle=shared.header.querySelector('.tip-app-header__menu');
+const panel=shared.header.querySelector('.tip-product-nav');
+const clubhouse=document.createElement('a');
+clubhouse.className='tip-product-nav__link tip-switcher-home';
+clubhouse.href='https://gavinolearygh.github.io/TIPClubhouse/';
+const labels=document.createElement('span');
+labels.append(document.createTextNode('TIPClubhouse'));
+const descriptor=document.createElement('small');descriptor.textContent='Your everyday golf home';labels.append(descriptor);
+clubhouse.append(labels);const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');clubhouse.append(arrow);
+panel.querySelector('.tip-product-nav__head').after(clubhouse);
+root.append(toggle,panel);
+toggle.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')==='true')closeMenu()});

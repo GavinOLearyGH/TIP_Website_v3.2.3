@@ -1,21 +1,23 @@
 // Preview-only, non-mutating Chromium verification for TIP Design System 1.1.0.
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import fs from 'node:fs/promises';
 const origin='http://127.0.0.1:8765/v4-preview/';
 const viewports=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
-const routes={home:'',games:'games/',studio:'studio/',tipos:'tipos/'};
+const routes={home:'',golf:'golf/',games:'games/',studio:'studio/',tipos:'tipos/'};
 const clubhouse='https://gavinolearygh.github.io/TIPClubhouse/';
 const products={
- TIPDaily:['Daily Challenge','Live','Play Now','https://www.theirishpar.com/DailyChallenge/'],
+ TIPLinks:['Virtual Links Course','Playable Preview','Play TIPLinks','https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/'],
+ 'TIPDaily Springhaven':['Daily Challenge','Live','Play Now','https://www.theirishpar.com/DailyChallenge/'],
  TIPWars:['Golf Strategy Simulation','Playable Preview','Play TIPWars','https://gavinolearygh.github.io/TIPWars/'],
  TIPDots:['The Card Table','Playable Preview','Play TIPDots','https://gavinolearygh.github.io/TIPDots/'],
+ TIPPuzzle:['Golf Logic Puzzles','Playable Preview','Play TIPPuzzle','https://gavinolearygh.github.io/TIPPuzzle/'],
  TIPStudio:['Build the Bag','Product Preview','Explore TIPStudio','https://gavinolearygh.github.io/TIPStudio/'],
- TIPCoach:['Tell · Ask · Explore','Product Preview','Explore TIPCoach','https://gavinolearygh.github.io/TIPOS_V3.0/#/home'],
+ TIPCoach:['Tell · Ask · Explore','Product Preview','Explore TIPCoach','https://gavinolearygh.github.io/TIPOS_V3.0/'],
  TIP7:['Stretch & Strength','Product Preview','Explore TIP7','https://gavinolearygh.github.io/TIP7_v0.1/'],
  TIP9:['Swing & Skill','Product Preview','Explore TIP9','https://gavinolearygh.github.io/TIP9_v0.1/']
 };
 await fs.mkdir('qa-artifacts',{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
 const report=[];let failed=0;
 for(const [width,height] of viewports){
  for(const [route,path] of Object.entries(routes)){
@@ -29,27 +31,37 @@ for(const [width,height] of viewports){
     const checks={};const root=document.documentElement;
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
-    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.4.1'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
-    const expected={home:Object.keys(products),games:['TIPDaily','TIPWars','TIPDots'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio']}[route];
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.5.0'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+(route==='home'?'':route+'/');
+    const expected={home:Object.keys(products),golf:['TIPLinks','TIPDaily Springhaven'],games:['TIPWars','TIPDots','TIPPuzzle'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio']}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
-    checks.brand=document.querySelector('meta[name="tipcore-brand-version"]').content==='0.1.5'&&[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.textContent.trim()==='TIP Training').length===2&&!/\bTIPOS\b/.test(document.body.innerText)&&![...document.querySelectorAll('[alt],[aria-label],meta[name="description"],meta[property="og:title"],meta[name="twitter:title"]')].some(e=>/\bTIPOS\b/.test(e.alt||e.getAttribute('aria-label')||e.content||''));
+    checks.brand=document.querySelector('meta[name="tipcore-brand-version"]').content==='0.4.0'&&document.querySelector('meta[name="tipcore-registry-version"]').content==='2.0.0'&&[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.textContent.trim()==='TIPTraining').length===2&&!/\bTIPOS\b/.test(document.body.innerText)&&![...document.querySelectorAll('[alt],[aria-label],meta[name="description"],meta[property="og:title"],meta[name="twitter:title"]')].some(e=>/\bTIPOS\b/.test(e.alt||e.getAttribute('aria-label')||e.content||''));
     checks.cards=cards.length===expected.length&&cards.every((c,i)=>{
-     const n=c.dataset.product,[d,s,a,h]=products[n];return c.querySelector('img')?.src.includes('v44.webp')&& expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
+     const n=c.dataset.product,[d,s,a,h]=products[n];return c.querySelector('img')?.naturalWidth>0&& expected[i]===n&&c.querySelector('h3').textContent===n&&c.querySelector('.product-tag').textContent===d&&c.querySelector('.availability').textContent.trim()===s&&c.querySelector('.btn').textContent.trim().startsWith(a)&&c.querySelector('.btn').href===h;
     });
-    checks.clubhouse=[...document.querySelectorAll('.header nav a,footer nav a')].filter(a=>a.href===clubhouse).length===2&&(route!=='home'||document.querySelector('.master-actions a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse img')?.naturalWidth>0);
-    checks.targets=[...document.querySelectorAll('.btn,.menu-toggle,.header nav a,.brand')].filter(a=>a.getClientRects().length).every(a=>{const b=a.getBoundingClientRect();return b.width>=47.5&&b.height>=47.5});
+    checks.clubhouse=[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.href===clubhouse).length===2&&(route!=='home'||document.querySelector('.master-actions a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse a[href="'+clubhouse+'"]')&&document.querySelector('#clubhouse img')?.naturalWidth>0);
+    checks.targets=[...document.querySelectorAll('.btn,.menu-toggle,#navigation a,.brand,.tip-app-header__menu')].filter(a=>a.getClientRects().length).every(a=>{const b=a.getBoundingClientRect();return b.width>=47.5&&b.height>=47.5});
     checks.internalAnchors=[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
     checks.availabilityGeometry=cards.every(c=>{const b=c.querySelector('.availability').getBoundingClientRect();return b.height>=29.5&&b.width<=c.getBoundingClientRect().width});
     return {checks,width:innerWidth,height:innerHeight,header:document.querySelector('.header').getBoundingClientRect().height,scrollWidth:root.scrollWidth,clientWidth:root.clientWidth,cardCount:cards.length};
    },{products,route,clubhouse});
-   if(width<=900){
+   if(width<=1100){
     const button=page.locator('.menu-toggle');await button.click();
     result.checks.menuOpened=await button.getAttribute('aria-expanded')==='true'&&await page.locator('#navigation').isVisible();
     await page.keyboard.press('Escape');
     result.checks.menuEscape=await button.getAttribute('aria-expanded')==='false'&&await button.evaluate(el=>el===document.activeElement);
    }else result.checks.desktopNavigation=await page.locator('#navigation').isVisible();
+   const switcher=page.locator('.tip-app-header__menu');const panel=page.locator('.tip-product-nav');
+   await switcher.click();
+   result.checks.switcherOpen=await panel.isVisible()&&await switcher.getAttribute('aria-expanded')==='true';
+   result.checks.switcherGroups=JSON.stringify(await panel.locator('h3').allTextContents())===JSON.stringify(['TIPGolf · Play the Course','TIPGames · Play the Game','TIPStudio · Build the Bag','TIPTraining · Build the Player']);
+   result.checks.switcherRows=await panel.locator('a[data-tip-external]').count()===9&&await panel.locator('.tip-switcher-home').getAttribute('href')===clubhouse;
+   result.checks.switcherDestinations=await panel.locator('a[data-tip-external]').evaluateAll((rows,products)=>rows.every((row,i)=>row.querySelector('span').childNodes[0].textContent===Object.keys(products)[i]&&row.href===Object.values(products)[i][3]&&row.querySelector('.tip-product-nav__status').textContent===Object.values(products)[i][1]),products);
+   result.checks.switcherGeometry=await panel.evaluate(p=>{const b=p.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth+1&&b.top>=0&&b.bottom<=innerHeight+1&&[...p.querySelectorAll('a,button')].every(a=>a.getBoundingClientRect().height>=47.5&&a.getBoundingClientRect().width>=47.5)});
+   await page.keyboard.press('Escape');result.checks.switcherEscape=await switcher.getAttribute('aria-expanded')==='false'&&await switcher.evaluate(el=>el===document.activeElement);
+   await switcher.click();await panel.locator('.tip-product-nav__close').click();
+   result.checks.switcherClose=await switcher.getAttribute('aria-expanded')==='false'&&await switcher.evaluate(el=>el===document.activeElement);
    if(route==='home'&&(width===390&&height===844||width===1363)){
-    await page.screenshot({path:'qa-artifacts/home-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'}); const hero=await page.screenshot({type:'jpeg',quality:50,animations:'disabled'}); console.log('HOME_VIEW '+width+' '+hero.toString('base64'));
+    await page.screenshot({path:'qa-artifacts/home-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'}); await page.screenshot({path:'qa-artifacts/hero-'+width+'x'+height+'.png',animations:'disabled'});
     if(width===1363)for(const name of Object.keys(products))await page.locator('[data-product="'+name+'"]').screenshot({path:'qa-artifacts/card-'+name+'.png',animations:'disabled'});
    }
    result.checks.noConsoleOrLocalNetworkErrors=errors.length===0;
@@ -63,9 +75,33 @@ for(const [width,height] of viewports){
 // Verify external destination reachability with read-only GETs, no game actions or data writes.
 const external=[];
 if(!process.env.TIP_BRAND_ISOLATED)for(const [name,[,,,url]] of [...Object.entries(products),['TIPClubhouse',['','','',clubhouse]]]){
- try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily'&&status>=200&&status<400){const body=(await page.locator('body').innerText()).slice(0,1200);const header=(await page.locator('header').first().innerText().catch(()=>''));const image=await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.jpg',type:'jpeg',quality:70,animations:'disabled'});console.log('PRODUCT_REFERENCE '+JSON.stringify({name,title,header,body:body.slice(0,500),length:image.length}));}await page.close()}
+ try{const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(1000);const title=await page.title();const status=response?.status();external.push({name,url,status,title,result:status>=200&&status<400?'REACHABLE':'CHECK'});if(name!=='TIPDaily Springhaven'&&status>=200&&status<400){const body=(await page.locator('body').innerText()).slice(0,1200);const header=(await page.locator('header').first().innerText().catch(()=>''));const image=await page.screenshot({path:'qa-artifacts/product-reference-'+name+'.jpg',type:'jpeg',quality:70,animations:'disabled'});console.log('PRODUCT_REFERENCE '+JSON.stringify({name,title,header,body:body.slice(0,500),length:image.length}));}await page.close()}
  catch(e){external.push({name,url,result:'NOT TESTED',error:e.message})}
 }
+const projectionContext=await browser.newContext();
+await projectionContext.route('https://gavinolearygh.github.io/TIP_Website_v3.2.3/**',async route=>{
+ const original=new URL(route.request().url());const target='http://127.0.0.1:8765'+original.pathname.replace('/TIP_Website_v3.2.3','')+original.search;const response=await route.fetch({url:target});await route.fulfill({response});
+});
+const projectedPage=await projectionContext.newPage();
+await projectedPage.goto('https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/');
+await projectedPage.locator('.tip-app-header__menu').click();
+const projectedRow=projectedPage.locator('.tip-product-nav a[data-tip-external]').filter({hasText:'TIPDaily Springhaven'});
+const projectionPass=await projectedRow.getAttribute('href')==='https://gavinolearygh.github.io/TIPOS_V3.0/daily-challenge/'&&await projectedRow.locator('.tip-product-nav__status').textContent()==='Playable Preview'&&await projectedPage.locator('[data-product="TIPDaily Springhaven"] .btn').getAttribute('href')==='https://www.theirishpar.com/DailyChallenge/';
+console.log('PAGES PROJECTION: '+(projectionPass?'PASS':'FAIL'));if(!projectionPass)failed++;
+await projectionContext.close();
 const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(!process.env.TIP_BRAND_ISOLATED&&href!==clubhouse&&!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
-await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.4.1',designVersion:'1.1.0',report,external,linkAudit},null,2));
-await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed)process.exitCode=1;
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.5.0',designVersion:'1.1.0',report,projectionPass,external,linkAudit},null,2));
+await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed||linkAudit.some(x=>x.result==='CHECK'||x.result==='NOT TESTED'))process.exitCode=1;
+
+if(process.env.TIP_TEST_WEBKIT==='1'){
+ const safari=await webkit.launch({headless:true});
+ for(const [width,height] of [[320,568],[390,844],[1363,936],[667,375]]){
+  const page=await safari.newPage({viewport:{width,height}});
+  await page.goto(origin);
+  const toggle=page.locator('.tip-app-header__menu');await toggle.click();
+  const pass=await page.locator('.tip-product-nav a[data-tip-external]').count()===9&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('.tip-product-nav').getBoundingClientRect().bottom<=innerHeight+1);
+  await page.keyboard.press('Escape');const focus=await toggle.evaluate(el=>el===document.activeElement&&el.getAttribute('aria-expanded')==='false');
+  console.log('WEBKIT '+width+'x'+height+' '+(pass&&focus?'PASS':'FAIL'));if(!pass||!focus)process.exitCode=1;await page.close();
+ }
+ await safari.close();
+}
