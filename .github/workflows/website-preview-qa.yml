@@ -1,4 +1,4 @@
-name: Website V4.8 preview QA
+name: Website V4.8.1 preview QA
 on:
   push:
     paths:
@@ -43,6 +43,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tip-website-v48-browser-evidence
+          name: tip-website-v481-browser-evidence
           path: qa-artifacts/
           retention-days: 30
