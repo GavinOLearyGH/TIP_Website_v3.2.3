@@ -741,3 +741,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 @media(max-width:760px){
  .studio-tool-grid{grid-template-columns:minmax(0,1fr);gap:12px}
 }
+
+/* V4.9.2 — Text-only homepage digital card. The dedicated Studio page keeps its product imagery. */
+.page-home .home-studio .studio-digital{display:block}
+.page-home .home-studio .studio-digital .game-content{max-width:100%;min-width:0}
+.page-home .home-studio .studio-digital .game-content p{max-width:none}

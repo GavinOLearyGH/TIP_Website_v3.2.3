@@ -19,7 +19,7 @@ const menu=menuModel(projection,'theirishpar');assert.deepEqual(menu.groups.map(
 const pageFiles=['index.html','golf/index.html','golf/partnerships/index.html','golf/partnerships/events/index.html','golf/partnerships/course/index.html','golf/partnerships/showcase/index.html','games/index.html','studio/index.html','tipos/index.html'];
 for(const f of pageFiles){
  const h=read('../'+f);for(const p of names)assert.ok(h.includes('>'+p+'</a>'),f+' missing '+p);
- assert.ok(h.includes('name="tip-website-version" content="4.9.1"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
+ assert.ok(h.includes('name="tip-website-version" content="4.9.2"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
  const canonical=f==='index.html'?'https://www.theirishpar.com/':'https://www.theirishpar.com/'+f.replace('index.html','');assert.ok(h.includes('rel="canonical" href="'+canonical+'"'));
  assert.ok(h.includes('https://www.theirishpar.com/DailyChallenge/'));
  assert.ok(h.includes('class="nav-partners"'));assert.equal([...h.matchAll(/>TIPPartnerships<\/a>/g)].length,2,f+' partnership navigation label');
@@ -36,6 +36,10 @@ assert.ok(h.indexOf('class="home-workshop"')<h.indexOf('data-product="TIPStudio"
 const homeStudio=h.split('id="studio"')[1].split('id="tipos"')[0];
 assert.ok(homeStudio.includes('href="studio/#craft"')&&!homeStudio.includes('href="studio/#enquiry"')&&homeStudio.includes('tipstudio-workshop-v491.webp')&&homeStudio.includes('My Bag'));
 assert.equal([...homeStudio.matchAll(/<a\s/g)].length,2);
+const homeDigital=homeStudio.split('data-product="TIPStudio"')[1].split('</article>')[0];
+assert.ok(!/<img\b|product-shot|studio-shot/.test(homeDigital));
+assert.ok(homeDigital.includes('Product Preview')&&homeDigital.includes('Understand your equipment and manage your clubs with My Bag.')&&homeDigital.includes('https://gavinolearygh.github.io/TIPStudio/'));
+assert.ok(studio.includes('tipstudio-education-v45.webp'),'Dedicated page retains digital screenshot');
 assert.ok(!/studio-digital-heading|Workshop illustration|<figcaption>|class="product-tag"/.test(homeStudio));
 assert.ok(readFileSync(new URL('../media/tipstudio-workshop-v491.webp',import.meta.url)).subarray(8,12).toString()==='WEBP');
 assert.ok(read('../styles.css').includes('.page-home .home-studio{background:var(--deep)'));
@@ -85,7 +89,7 @@ assert.ok(!/community-card|partnership-feature|Special Events|TIP Golf News/.tes
 assert.ok(homepageMain.includes('Engage your golfers. Connect your community.')&&homepageMain.includes('Give your members, players and supporters new ways to enjoy golf through virtual courses, signature-hole challenges and bespoke events.')&&homepageMain.includes('Explore TIPPartnerships'));
 for(const path of ['index.html','golf/index.html'])assert.ok(read('../'+path).includes('tiplinks-hole6-flyover-v48.jpg'));
 assert.ok(read('../golf/index.html').includes('id="events"')&&read('../golf/index.html').includes('id="tgn"'));
-console.log('PASS V4.9.1: preserved V4.8.1 partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
+console.log('PASS V4.9.2: preserved V4.8.1 partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
 
 const showcase=read('../golf/partnerships/showcase/index.html');
 assert.ok(partner.includes('href="showcase/"'));
