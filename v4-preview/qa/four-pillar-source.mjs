@@ -19,7 +19,7 @@ const menu=menuModel(projection,'theirishpar');assert.deepEqual(menu.groups.map(
 const pageFiles=['index.html','golf/index.html','golf/partnerships/index.html','golf/partnerships/events/index.html','golf/partnerships/course/index.html','golf/partnerships/showcase/index.html','games/index.html','studio/index.html','tipos/index.html'];
 for(const f of pageFiles){
  const h=read('../'+f);for(const p of names)assert.ok(h.includes('>'+p+'</a>'),f+' missing '+p);
- assert.ok(h.includes('name="tip-website-version" content="4.9.3"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
+ assert.ok(h.includes('name="tip-website-version" content="4.9.4"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
  const canonical=f==='index.html'?'https://www.theirishpar.com/':'https://www.theirishpar.com/'+f.replace('index.html','');assert.ok(h.includes('rel="canonical" href="'+canonical+'"'));
  assert.ok(h.includes('https://www.theirishpar.com/DailyChallenge/'));
  assert.ok(h.includes('class="nav-partners"'));assert.equal([...h.matchAll(/>TIPPartnerships<\/a>/g)].length,2,f+' partnership navigation label');
@@ -88,13 +88,20 @@ const homepageMain=h.split('<main id="main">')[1].split('</main>')[0];
 const expectedOrder=['golf','partnerships','games','studio','tipos','clubhouse','story','contact'];
 const actualOrder=[...homepageMain.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]).filter(id=>expectedOrder.includes(id));
 assert.deepEqual(actualOrder,expectedOrder);
+const homeClubhouse=homepageMain.split('id="clubhouse"')[1].split('</section>')[0];
+assert.ok(homeClubhouse.includes('Did you touch golf today?')&&homeClubhouse.includes('Play a little. Learn something new. Work on your game. Make golf part of every day, wherever you are.')&&homeClubhouse.includes('Product Preview')&&homeClubhouse.includes('https://gavinolearygh.github.io/TIPClubhouse/')&&homeClubhouse.includes('Open TIPClubhouse'));
+assert.deepEqual([...homeClubhouse.matchAll(/<img src="media\/([^"]+)"/g)].map(m=>m[1]),['tipclubhouse-v45.webp','tipdots-v44.webp','tip7-v44.webp']);
+assert.deepEqual([...homeClubhouse.matchAll(/<figcaption>(.*?)<\/figcaption>/g)].map(m=>m[1]),['Clubhouse','Play','Improve']);
+assert.equal([...homeClubhouse.matchAll(/<a\s/g)].length,1);
+assert.ok(!homeClubhouse.includes('clubhouse-shot'));
+console.log('PASS: everyday golf positioning, three authentic product captures, one existing Clubhouse action and unchanged availability.');
 const golfSection=homepageMain.split('id="golf"')[1].split('id="partnerships"')[0];
 assert.equal([...golfSection.matchAll(/data-product=/g)].length,2);
 assert.ok(!/community-card|partnership-feature|Special Events|TIP Golf News/.test(homepageMain));
 assert.ok(homepageMain.includes('Engage your golfers. Connect your community.')&&homepageMain.includes('Give your members, players and supporters new ways to enjoy golf through virtual courses, signature-hole challenges and bespoke events.')&&homepageMain.includes('Explore TIPPartnerships'));
 for(const path of ['index.html','golf/index.html'])assert.ok(read('../'+path).includes('tiplinks-hole6-flyover-v48.jpg'));
 assert.ok(read('../golf/index.html').includes('id="events"')&&read('../golf/index.html').includes('id="tgn"'));
-console.log('PASS V4.9.3: preserved V4.8.1 partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
+console.log('PASS V4.9.4: preserved V4.8.1 partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
 
 const showcase=read('../golf/partnerships/showcase/index.html');
 assert.ok(partner.includes('href="showcase/"'));
