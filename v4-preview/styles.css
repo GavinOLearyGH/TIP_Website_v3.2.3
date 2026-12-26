@@ -718,34 +718,29 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 }
 @media(max-width:360px){.solutions-hero h1{font-size:2.2rem}.solution-hero-actions .btn{padding-inline:12px;font-size:15px}.solution-card{padding:16px}}
 
-/* V4.9.1 — A flat Workshop feature, with one compact digital destination. */
+/* V4.9.6 — One authentic Workshop photograph and two matching Studio
+   offering cards. The physical service is distinct from the digital preview. */
 .page-home .home-studio{background:var(--deep);color:var(--paper)}
 .home-studio .section-head .eyebrow{color:#b8d9bc}
 .studio-destinations{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,48px)}
-.home-workshop{min-width:0}
 .workshop-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 45%;border-radius:var(--tip-radius-lg)}
-.home-workshop-copy{padding-top:14px;min-width:0}
-.home-workshop-copy h3{font:500 clamp(1.8rem,3vw,2.65rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin-bottom:6px}
-.home-workshop-copy p{color:#e0eee4;font-size:clamp(14px,1.2vw,16px);max-width:56ch;margin-bottom:12px}
-.home-workshop-copy .btn{max-width:100%}
-.home-studio .home-workshop-copy a:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--deep)}
-.home-studio .studio-digital{color:var(--ink);margin:0}
+.page-home .studio-offerings{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:clamp(12px,1.4vw,16px);min-width:0}
+.page-home .home-studio .studio-offering{display:flex;flex-direction:column;margin:0;min-width:0;color:var(--ink)}
+.page-home .home-studio .studio-offering .game-content{justify-content:flex-start;max-width:100%;min-width:0;width:100%}
+.page-home .home-studio .studio-offering .game-content p{max-width:none}
+.page-home .home-studio .studio-offering .card-actions{margin-top:auto;padding-top:4px}
+.page-home .home-studio .availability.service{color:var(--tip-success);background:var(--tip-brand-soft);border-color:#c5dfcd}
+.page-home .home-studio .availability.service>span{background:var(--tip-success)}
 .page-studio .studio-app-section{background:var(--cream)}
 .studio-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 .studio-tool-grid .service-detail{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);min-width:0}
 .studio-tool-grid .text-link{margin-top:auto}
 @media(max-width:900px){
- .studio-destinations{grid-template-columns:minmax(0,1fr);gap:22px}
- .home-workshop-copy{padding-top:12px}
+ .studio-destinations{grid-template-columns:minmax(0,1fr);gap:14px}
 }
 @media(max-width:760px){
  .studio-tool-grid{grid-template-columns:minmax(0,1fr);gap:12px}
 }
-
-/* V4.9.2 — Text-only homepage digital card. The dedicated Studio page keeps its product imagery. */
-.page-home .home-studio .studio-digital{display:block}
-.page-home .home-studio .studio-digital .game-content{max-width:100%;min-width:0}
-.page-home .home-studio .studio-digital .game-content p{max-width:none}
 
 
 /* V4.9.5 — Daily Connection: a single landscape composition of four daily
