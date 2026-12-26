@@ -632,3 +632,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .home-partnership-action{gap:12px}
 }
 @media(max-width:360px){.home-partnership-panel{padding:20px 16px}.home-partnership-action .btn{font-size:14px;padding-inline:12px}}
+
+/* V4.8.2 · Partnership conversion: audience-led copy, benefit-led offers and early actions.
+   Scoped to the partnership landing page; product cards and master homepage are unchanged. */
+.page-partnerships:not(.page-showcase) .partner-hero-copy h1{font-size:clamp(2.8rem,4.6vw,4.8rem);line-height:1.04}
+.page-partnerships:not(.page-showcase) .partner-hero-copy h1 em{color:#bfd8c2;font-weight:inherit}
+.page-partnerships:not(.page-showcase) .partner-hero-copy .actions{align-items:flex-start;flex-direction:column;gap:6px}
+.page-partnerships:not(.page-showcase) .partner-hero-copy .actions .text-link{min-height:48px}
+.page-partnerships:not(.page-showcase) .partner-hero-copy .btn,.page-partnerships:not(.page-showcase) .enquiry-actions .btn{max-width:100%;text-align:center}
+.page-partnerships:not(.page-showcase) .partner-offer .offer-benefit{font-weight:700;color:var(--deep);line-height:1.35}
+.page-partnerships:not(.page-showcase) .partner-offer .offer-fit{line-height:1.4}
+@media(max-width:760px){
+ .page-partnerships:not(.page-showcase) .partner-hero-copy h1{font-size:clamp(2.35rem,8.8vw,3.8rem)}
+ .page-partnerships:not(.page-showcase) .partner-hero-copy .actions{gap:2px}
+ .page-partnerships:not(.page-showcase) .partner-hero-copy .actions .btn{min-height:48px}
+ .page-partnerships:not(.page-showcase) .partner-hero-grid{gap:16px}
+}

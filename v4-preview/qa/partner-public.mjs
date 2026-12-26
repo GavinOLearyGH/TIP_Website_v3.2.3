@@ -17,7 +17,7 @@ try{
   assert.equal(await p.evaluate(k=>document.documentElement.dataset[k],dataset),expected,await p.locator('body').innerText());
  };
  const noDev=async()=>assert.equal(await p.locator('a[href]').evaluateAll(a=>a.filter(x=>x.getClientRects().length&&/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships|estate-back-nine/.test(x.href)).length),0);
- await p.goto(showcase);assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.8.1');
+ await p.goto(showcase);assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.8.2');
  await p.getByRole('link',{name:'Try the event demo'}).click();await assertReady('eventState','ready');
  assert.equal(p.url(),base+'partner-event/public.html');await noDev();
  assert.equal(await p.locator('#remaining').innerText(),'5');

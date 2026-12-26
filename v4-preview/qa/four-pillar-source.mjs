@@ -19,7 +19,7 @@ const menu=menuModel(projection,'theirishpar');assert.deepEqual(menu.groups.map(
 const pageFiles=['index.html','golf/index.html','golf/partnerships/index.html','golf/partnerships/showcase/index.html','games/index.html','studio/index.html','tipos/index.html'];
 for(const f of pageFiles){
  const h=read('../'+f);for(const p of names)assert.ok(h.includes('>'+p+'</a>'),f+' missing '+p);
- assert.ok(h.includes('name="tip-website-version" content="4.8.1"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
+ assert.ok(h.includes('name="tip-website-version" content="4.8.2"'));assert.ok(h.includes('noindex,nofollow'));assert.ok(!/\bTIPOS\b/.test(h));assert.ok(!/commercial-partnership\/|course-development\/|developer tools|TIPDuel|My TIP/.test(h));
  const canonical=f==='index.html'?'https://www.theirishpar.com/':'https://www.theirishpar.com/'+f.replace('index.html','');assert.ok(h.includes('rel="canonical" href="'+canonical+'"'));
  assert.ok(h.includes('https://www.theirishpar.com/DailyChallenge/'));
  assert.ok(h.includes('class="nav-partners"'));assert.equal([...h.matchAll(/>TIPPartnerships<\/a>/g)].length,2,f+' partnership navigation label');
@@ -32,7 +32,17 @@ assert.ok(read('../studio/index.html').includes('My Bag is a future capability.'
 console.log('PASS: pinned TIPCore 0.4.0 and registry 2.0.0; nine product IDs, preview projection, four pillars, canonical URLs, old anchors and contact routes.');
 
 const partner=read('../golf/partnerships/index.html');
-for(const name of ['The Signature Hole','The Event Experience','The Virtual Course','See what a partnership could be.','From idea to experience.','partnership enquiry'])assert.ok(partner.includes(name),name);
+for(const name of ['The Signature Hole','The Event Experience','The Virtual Course','See it. Play it. Imagine it at your club.','From idea to experience.','partnership enquiry'])assert.ok(partner.includes(name),name);
+assert.ok(partner.includes('Your course. Your community. <em>More ways to play.</em>'));
+assert.ok(partner.includes('Give your members, golfers and supporters new ways to experience golf, wherever they are.'));
+for(const benefit of ['Make your most memorable hole playable anywhere.','Give your event another dimension.','Keep your golfers connected beyond the clubhouse.']) assert.ok(partner.includes(benefit));
+const opening=partner.split('<main id="main">')[1].split('id="process"')[0];
+assert.ok(!/permissions|suitability|agreed scope|Choose a starting point for a conversation/.test(opening));
+assert.ok(partner.includes('permissions and practical scope'));
+assert.equal([...partner.matchAll(/href="showcase\/"[^>]*>Experience the Showcase/g)].length,2);
+assert.ok(partner.includes("href=\"#enquire\">Let's discuss your club or event"));
+assert.ok(partner.indexOf('id="opportunities"')<partner.indexOf('id="showcase"')&&partner.indexOf('id="showcase"')<partner.indexOf('id="process"')&&partner.indexOf('id="process"')<partner.indexOf('id="enquire"'));
+console.log('PASS: audience-led headline, three commercial benefits, early showcase and enquiry CTAs, later scope discussion.');
 assert.ok(partner.includes('TIPDailyPlatform/tiplinks-estate-vegetation/'));
 assert.ok(partner.includes('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry'));
 assert.ok(read('../golf/index.html').includes('id="partnerships"'));
@@ -50,7 +60,7 @@ assert.ok(!/community-card|partnership-feature|Special Events|TIP Golf News/.tes
 assert.ok(homepageMain.includes('Engage your golfers. Connect your community.')&&homepageMain.includes('Give your members, players and supporters new ways to enjoy golf through virtual courses, signature-hole challenges and bespoke events.')&&homepageMain.includes('Explore TIPPartnerships'));
 for(const path of ['index.html','golf/index.html'])assert.ok(read('../'+path).includes('tiplinks-hole6-flyover-v48.jpg'));
 assert.ok(read('../golf/index.html').includes('id="events"')&&read('../golf/index.html').includes('id="tgn"'));
-console.log('PASS V4.8.1: partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
+console.log('PASS V4.8.2: preserved V4.8.1 partnership positioning and player-first homepage order, two TIPGolf products, supporting destinations preserved, dedicated TIPPartnerships and current coastal capture.');
 
 const showcase=read('../golf/partnerships/showcase/index.html');
 assert.ok(partner.includes('href="showcase/"'));
