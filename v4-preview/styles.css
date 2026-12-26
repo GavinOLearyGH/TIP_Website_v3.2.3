@@ -748,18 +748,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 .page-home .home-studio .studio-digital .game-content p{max-width:none}
 
 
-/* V4.9.4 — Everyday golf: genuine launcher, play and movement captures.
-   One landscape composition; no simulated features or application changes. */
-.page-home .clubhouse-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vw,12px);padding:clamp(9px,1.5vw,16px);border-radius:var(--tip-radius-lg);background:var(--deep);width:100%;min-width:0}
-.clubhouse-panel{display:flex;min-width:0;flex-direction:column;gap:8px}
-.clubhouse-panel-image{aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:var(--forest);border:1px solid #ffffff32}
-.clubhouse-panel-image img{display:block;width:100%;height:100%;object-fit:contain}
-.clubhouse-panel-launcher{background:var(--cream)}
-.clubhouse-panel-launcher img{object-fit:cover;object-position:top center}
-.clubhouse-panel-play{background:var(--deep)}
-.clubhouse-panel-improve{background:#131f18}
-.clubhouse-panel figcaption{color:var(--paper);font-size:clamp(12px,1.2vw,14px);line-height:1.3;font-weight:700;text-align:center}
+/* V4.9.5 — Daily Connection: a single landscape composition of four daily
+   activities using authentic product captures, not a product menu. */
+.page-home .clubhouse-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);padding:clamp(10px,1.5vw,16px);border-radius:var(--tip-radius-lg);background:var(--deep);width:100%;min-width:0}
+.clubhouse-panel{display:flex;min-width:0;flex-direction:column;gap:7px}
+.clubhouse-panel-image{aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--forest);border:1px solid #ffffff32}
+.clubhouse-panel-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.clubhouse-panel-golf img{object-position:50% 74%}
+.clubhouse-panel-play img{object-position:50% 72%}
+.clubhouse-panel-learn img{object-position:50% 65%}
+.clubhouse-panel-improve img{object-position:50% 57%}
+.clubhouse-panel figcaption{color:var(--paper);font-size:clamp(12px,1.2vw,14px);line-height:1.3;font-weight:700;text-align:center;overflow-wrap:break-word}
 @media(max-width:900px){
  .page-home .clubhouse-feature{grid-template-columns:minmax(0,1fr);gap:20px}
  .page-home .clubhouse-showcase{max-width:560px}
+}
+
+/* Animate only the existing quick-play availability dot, not the badge,
+   other product statuses or any layout geometry. The solid dot never fades. */
+@keyframes tip-live-pulse{
+ 0%{box-shadow:0 0 0 0 rgba(8,118,61,.35)}
+ 60%,100%{box-shadow:0 0 0 6px rgba(8,118,61,0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page-home .quick-play .availability.live>span{animation:tip-live-pulse 3s ease-out infinite}
 }

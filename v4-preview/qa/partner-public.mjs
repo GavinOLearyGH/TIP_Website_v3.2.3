@@ -17,7 +17,7 @@ try{
   assert.equal(await p.evaluate(k=>document.documentElement.dataset[k],dataset),expected,await p.locator('body').innerText());
  };
  const noDev=async()=>assert.equal(await p.locator('a[href]').evaluateAll(a=>a.filter(x=>x.getClientRects().length&&/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships|estate-back-nine/.test(x.href)).length),0);
- await p.goto(web+'golf/partnerships/');assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.9.4');
+ await p.goto(web+'golf/partnerships/');assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.9.5');
  await p.locator('.solution-hero-actions a[href="events/"]').click();assert.ok(p.url().endsWith('/golf/partnerships/events/'));
  await p.getByRole('link',{name:'Try the event demo'}).click();await assertReady('eventState','ready');
  assert.equal(p.url(),base+'partner-event/public.html');await noDev();

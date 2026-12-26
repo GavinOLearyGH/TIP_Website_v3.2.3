@@ -53,6 +53,29 @@ async function scrolledMenuChecks(page){
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  const result={scrolledMenuAnchored:anchored,scrolledMenuLastLinkReachable:reachable,scrolledMenuEscape:escape,scrolledMenuReopen:reset,scrolledMenuToggleClose:closed,scrolledMenuProductSwitcher:exclusive};if(!Object.values(result).every(Boolean))console.log("SCROLLED MENU DIAGNOSTIC "+JSON.stringify({url:page.url(),before,opened,bottom,reopened,result}));return result;
 }
+// Check actual animation behaviour, isolation, timing and reduced-motion fallback.
+async function livePulseChecks(engine){
+ const page=await engine.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+ await page.goto(origin);
+ const normal=await page.evaluate(async()=>{
+  const dot=document.querySelector('.quick-play .availability.live>span'),badge=dot.parentElement;
+  const style=getComputedStyle(dot),other=[...document.querySelectorAll('.availability>span')].filter(d=>d!==dot);
+  const animation=dot.getAnimations().find(a=>a.animationName==='tip-live-pulse');
+  const duration=style.animationDuration,repeat=style.animationIterationCount,color=style.backgroundColor;
+  const before=dot.getBoundingClientRect(),badgeBefore=badge.getBoundingClientRect();
+  if(!animation)return {pass:false,reason:'missing pulse'};
+  animation.pause();await animation.ready;
+  animation.currentTime=0;const start=getComputedStyle(dot).boxShadow;
+  animation.currentTime=1000;const middle=getComputedStyle(dot).boxShadow;
+  animation.currentTime=1900;const end=getComputedStyle(dot).boxShadow;
+  const after=dot.getBoundingClientRect(),badgeAfter=badge.getBoundingClientRect();
+  const stable=(a,b)=>['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<.1);
+  return {duration,repeat,start,middle,end,pass:duration==='3s'&&repeat==='infinite'&&start!==middle&&middle!==end&&stable(before,after)&&stable(badgeBefore,badgeAfter)&&getComputedStyle(dot).opacity==='1'&&getComputedStyle(dot).backgroundColor===color&&other.every(d=>getComputedStyle(d).animationName==='none')};
+ });
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await page.evaluate(()=>{const dot=document.querySelector('.quick-play .availability.live>span');return getComputedStyle(dot).animationName==='none'&&getComputedStyle(dot).opacity==='1'&&dot.getAnimations().length===0});
+ await page.close();return {normal,reduced,pass:normal.pass&&reduced};
+}
 await fs.mkdir('qa-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
 const report=[];let failed=0;
@@ -68,7 +91,7 @@ for(const [width,height] of viewports){
     const checks={};const root=document.documentElement;
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
-    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.9.4'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.9.5'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
     const expected={home:Object.keys(products),golf:['TIPLinks','TIPDaily Springhaven'],games:['TIPWars','TIPDots','TIPPuzzle'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio'],partners:[],partnerEvents:[],partnerCourse:[],showcase:[]}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
     checks.brand=document.querySelector('meta[name="tipcore-brand-version"]').content==='0.4.0'&&document.querySelector('meta[name="tipcore-registry-version"]').content==='2.0.0'&&[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.textContent.trim()==='TIPTraining').length===2&&!/\bTIPOS\b/.test(document.body.innerText)&&![...document.querySelectorAll('[alt],[aria-label],meta[name="description"],meta[property="og:title"],meta[name="twitter:title"]')].some(e=>/\bTIPOS\b/.test(e.alt||e.getAttribute('aria-label')||e.content||''));
@@ -86,7 +109,10 @@ for(const [width,height] of viewports){
     if(route==='home'){
      const club=document.querySelector('#clubhouse'),showcase=club.querySelector('.clubhouse-showcase'),panels=[...showcase.querySelectorAll('.clubhouse-panel')],sb=showcase.getBoundingClientRect(),pb=panels.map(p=>p.getBoundingClientRect());
      checks.clubhouseCopy=club.querySelector('h2').textContent==='Did you touch golf today?'&&club.querySelector('.lead').textContent==='Play a little. Learn something new. Work on your game. Make golf part of every day, wherever you are.'&&club.querySelector('.availability').textContent.trim()==='Product Preview'&&club.querySelectorAll('a').length===1&&club.querySelector('a').href===clubhouse&&club.querySelector('a').textContent.trim().startsWith('Open TIPClubhouse');
-     checks.clubhouseComposition=panels.length===3&&panels.map(p=>p.querySelector('figcaption').textContent).join('|')==='Clubhouse|Play|Improve'&&panels.map(p=>p.querySelector('img').getAttribute('src')).join('|')==='media/tipclubhouse-v45.webp|media/tipdots-v44.webp|media/tip7-v44.webp'&&panels.every(p=>p.querySelector('img').naturalWidth>0&&p.querySelector('img').alt)&&sb.width>sb.height&&sb.left>=0&&sb.right<=innerWidth+1&&pb.every((b,i)=>Math.abs(b.top-pb[0].top)<=1&&Math.abs(b.width-pb[0].width)<=1&&b.left>=sb.left&&b.right<=sb.right&&(i===0||b.left>=pb[i-1].right-1))&&!club.querySelector('.clubhouse-shot');
+     const frames=panels.map(p=>p.querySelector('.clubhouse-panel-image').getBoundingClientRect());
+     checks.clubhouseComposition=panels.length===4&&panels.map(p=>p.querySelector('figcaption').textContent).join('|')==='Play a hole.|Play a game.|Learn something.|Work on your game.'&&panels.map(p=>p.querySelector('img').getAttribute('src')).join('|')==='media/tiplinks-hole6-flyover-v48.jpg|media/tipdots-v44.webp|media/tipstudio-education-v45.webp|media/tip7-v44.webp'&&panels.every(p=>p.querySelector('img').naturalWidth>0&&p.querySelector('img').alt&&!p.querySelector('a,button,.availability'))&&sb.width>sb.height&&sb.left>=0&&sb.right<=innerWidth+1&&pb.every(b=>b.left>=sb.left&&b.right<=sb.right&&b.top>=sb.top&&b.bottom<=sb.bottom&&Math.abs(b.width-pb[0].width)<=1)&&Math.abs(pb[0].top-pb[1].top)<=1&&Math.abs(pb[2].top-pb[3].top)<=1&&pb[2].top>=Math.max(pb[0].bottom,pb[1].bottom)&&Math.abs(pb[0].left-pb[2].left)<=1&&Math.abs(pb[1].left-pb[3].left)<=1&&pb[1].left>=pb[0].right-1&&frames.every(b=>Math.abs(b.width/b.height-16/9)<.035)&&!club.querySelector('.clubhouse-shot');
+     checks.clubhouseCaptions=panels.every(p=>{const c=p.querySelector('figcaption');return c.scrollWidth<=c.clientWidth+1&&getComputedStyle(c).fontSize.replace('px','')>=12});
+     checks.liveReducedMotion=getComputedStyle(document.querySelector('.quick-play .availability.live>span')).animationName==='none';
      const workshop=document.querySelector('#studio .home-workshop'),digital=document.querySelector('#studio [data-product="TIPStudio"]');
      const wb=workshop.getBoundingClientRect(),db=digital.getBoundingClientRect();
      checks.workshopFirst=!!workshop&&!!digital&&(innerWidth<=900?wb.bottom<db.top:wb.right<db.left)&&workshop.querySelector('h3').textContent==='The Workshop.'&&!workshop.querySelector('.availability')&&workshop.querySelector('img').src.endsWith('/media/tipstudio-workshop-v491.webp')&&workshop.querySelector('img').naturalWidth===1536;
@@ -183,7 +209,7 @@ for(const [width,height] of viewports){
   await page.close();
  }
 }
-// V4.9.4 retains all homepage geometry above Clubhouse relative to V4.9.3.
+// V4.9.5 retains all homepage geometry above Clubhouse relative to V4.9.4.
 const baselineComparisons=[];
 if(process.env.TIP_BASELINE_ORIGIN){
  for(const [width,height] of [[320,568],[390,844]]){
@@ -248,7 +274,8 @@ const projectionPass=await projectedRow.getAttribute('href')==='https://gavinole
 console.log('PAGES PROJECTION: '+(projectionPass?'PASS':'FAIL'));if(!projectionPass)failed++;
 await projectionContext.close();
 const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(!process.env.TIP_BRAND_ISOLATED&&href!==clubhouse&&!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
-await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.9.4',designVersion:'1.1.0',report,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
+const livePulse=await livePulseChecks(browser);console.log('LIVE_PULSE CHROMIUM '+JSON.stringify(livePulse));if(!livePulse.pass)process.exitCode=1;
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.9.5',designVersion:'1.1.0',report,livePulse,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
 await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed||linkAudit.some(x=>x.result==='CHECK'||x.result==='NOT TESTED'))process.exitCode=1;
 
 if(process.env.TIP_TEST_WEBKIT==='1'){
@@ -260,10 +287,11 @@ if(process.env.TIP_TEST_WEBKIT==='1'){
   const toggle=page.locator('.tip-app-header__menu');await toggle.click();
   const studioTextOnly=route!==''||await page.evaluate(()=>{const c=document.querySelector('#studio .studio-digital'),b=c.getBoundingClientRect(),d=c.querySelector('.game-content').getBoundingClientRect();return !c.querySelector('img,.product-shot')&&Math.abs(d.width-(b.width-2))<=2&&Math.abs(d.left-b.left)<=2});
   const menuOrder=await page.evaluate(()=>[...document.querySelectorAll('#navigation a')].map(a=>a.textContent.trim().replace(/\s+↗$/,'')).join('|')==='TIPGolf|TIPPartnerships|TIPGames|TIPStudio|TIPTraining|Our Story|TIPClubhouse|Play Now');
-  const clubhouseLayout=route!==''||await page.evaluate(async()=>{const frame=document.querySelector('.clubhouse-showcase'),images=[...frame.querySelectorAll('img')];for(const img of images){img.loading='eager';try{await img.decode()}catch{}}const r=frame.getBoundingClientRect(),panels=[...frame.querySelectorAll('figure')].map(p=>p.getBoundingClientRect());return images.length===3&&images.every(i=>i.naturalWidth>0&&i.alt)&&r.width>r.height&&r.right<=innerWidth+1&&panels.every((p,i)=>Math.abs(p.top-panels[0].top)<=1&&Math.abs(p.width-panels[0].width)<=1&&(i===0||p.left>=panels[i-1].right-1));});
+  const clubhouseLayout=route!==''||await page.evaluate(async()=>{const frame=document.querySelector('.clubhouse-showcase'),images=[...frame.querySelectorAll('img')];for(const img of images){img.loading='eager';try{await img.decode()}catch{}}const r=frame.getBoundingClientRect(),p=[...frame.querySelectorAll('figure')].map(p=>p.getBoundingClientRect());return images.length===4&&images.every(i=>i.naturalWidth>0&&i.alt)&&r.width>r.height&&r.right<=innerWidth+1&&p.every(b=>b.left>=r.left&&b.right<=r.right&&Math.abs(b.width-p[0].width)<=1)&&Math.abs(p[0].top-p[1].top)<=1&&Math.abs(p[2].top-p[3].top)<=1&&p[2].top>=Math.max(p[0].bottom,p[1].bottom)&&Math.abs(p[0].left-p[2].left)<=1&&Math.abs(p[1].left-p[3].left)<=1&&getComputedStyle(document.querySelector('.quick-play .availability.live>span')).animationName==='none';});
   const pass=menuOrder&&studioTextOnly&&clubhouseLayout&&await page.locator('.tip-product-nav a[data-tip-external]').count()===9&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('.tip-product-nav').getBoundingClientRect().bottom<=innerHeight+1);
   await page.keyboard.press('Escape');const focus=await toggle.evaluate(el=>el===document.activeElement&&el.getAttribute('aria-expanded')==='false');
   console.log('WEBKIT '+(route||'home')+' '+width+'x'+height+' '+(pass&&focus&&scrolledPass?'PASS':'FAIL')+' '+JSON.stringify(scrolled));if(!pass||!focus||!scrolledPass)process.exitCode=1;await page.close();
  }
+ const webkitPulse=await livePulseChecks(safari);console.log('LIVE_PULSE WEBKIT '+JSON.stringify(webkitPulse));if(!webkitPulse.pass)process.exitCode=1;
  await safari.close();
 }
