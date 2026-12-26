@@ -3,7 +3,7 @@ import { chromium, webkit } from 'playwright';
 import fs from 'node:fs/promises';
 const origin='http://127.0.0.1:8765/v4-preview/';
 const viewports=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
-const routes={home:'',golf:'golf/',partners:'golf/partnerships/',showcase:'golf/partnerships/showcase/',games:'games/',studio:'studio/',tipos:'tipos/'};
+const routes={home:'',golf:'golf/',partners:'golf/partnerships/',partnerEvents:'golf/partnerships/events/',partnerCourse:'golf/partnerships/course/',showcase:'golf/partnerships/showcase/',games:'games/',studio:'studio/',tipos:'tipos/'};
 const clubhouse='https://gavinolearygh.github.io/TIPClubhouse/';
 const products={
  TIPLinks:['Virtual Links Course','Playable Preview','Play TIPLinks','https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/'],
@@ -68,8 +68,8 @@ for(const [width,height] of viewports){
     const checks={};const root=document.documentElement;
     checks.noOverflow=root.scrollWidth<=root.clientWidth+1;
     checks.images=[...document.images].every(i=>i.complete&&i.naturalWidth>0&&i.hasAttribute('alt'));
-    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.8.2'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
-    const expected={home:Object.keys(products),golf:['TIPLinks','TIPDaily Springhaven'],games:['TIPWars','TIPDots','TIPPuzzle'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio'],partners:[],showcase:[]}[route];
+    checks.metadata=document.querySelector('meta[name="robots"]').content==='noindex,nofollow'&&document.querySelector('meta[name="tip-design-system"]').content==='1.1.0'&&document.querySelector('meta[name="tip-website-version"]').content==='4.8.3'&&document.querySelector('link[rel="canonical"]').href==='https://www.theirishpar.com/'+path;
+    const expected={home:Object.keys(products),golf:['TIPLinks','TIPDaily Springhaven'],games:['TIPWars','TIPDots','TIPPuzzle'],tipos:['TIPCoach','TIP7','TIP9'],studio:['TIPStudio'],partners:[],partnerEvents:[],partnerCourse:[],showcase:[]}[route];
     const cards=[...document.querySelectorAll('[data-product]')];
     checks.brand=document.querySelector('meta[name="tipcore-brand-version"]').content==='0.4.0'&&document.querySelector('meta[name="tipcore-registry-version"]').content==='2.0.0'&&[...document.querySelectorAll('#navigation a,footer nav a')].filter(a=>a.textContent.trim()==='TIPTraining').length===2&&!/\bTIPOS\b/.test(document.body.innerText)&&![...document.querySelectorAll('[alt],[aria-label],meta[name="description"],meta[property="og:title"],meta[name="twitter:title"]')].some(e=>/\bTIPOS\b/.test(e.alt||e.getAttribute('aria-label')||e.content||''));
     checks.cards=cards.length===expected.length&&cards.every((c,i)=>{
@@ -93,21 +93,33 @@ for(const [width,height] of viewports){
     if(route==='home'||route==='golf')checks.currentTIPLinksImage=document.querySelector('[data-product="TIPLinks"] img')?.src.endsWith('/media/tiplinks-hole6-flyover-v48.jpg');
     if(route==='golf')checks.supportingDestinations=['events','tgn','partnerships'].every(id=>document.getElementById(id));
     if(route==='partners'){
-     checks.partnerContent=['opportunities','showcase','process','enquire'].every(id=>document.getElementById(id))&&document.querySelectorAll('.partner-offer').length===3;
-     const aerial=document.querySelector('.partner-hero-art img').getBoundingClientRect();checks.partnerHeroAspect=Math.abs(aerial.width/aerial.height-2)<0.06;
-     checks.authenticDemo=document.querySelector('.partner-demo-copy a.btn').href.endsWith('/golf/partnerships/showcase/')&&document.querySelectorAll('.partner-demo img').length===2;
-     checks.enquiry=document.querySelector('#enquire .btn').href.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry');
-     checks.conversionHeadline=document.querySelector('.partner-hero h1').textContent==='Your course. Your community. More ways to play.';
-     checks.offerBenefits=[...document.querySelectorAll('.partner-offer .offer-benefit')].map(el=>el.textContent).join('|')==='Make your most memorable hole playable anywhere.|Give your event another dimension.|Keep your golfers connected beyond the clubhouse.';
-     const heroShowcase=document.querySelector('.partner-hero-copy a[href="showcase/"]'),heroEnquiry=document.querySelector('.partner-hero-copy a[href="#enquire"]');
-     checks.conversionActions=heroShowcase.textContent.trim().startsWith('Experience the Showcase')&&heroEnquiry.textContent.trim().startsWith("Let's discuss your club or event")&&heroEnquiry.getBoundingClientRect().height>=47.5;
-     if(innerWidth<=430&&innerHeight>=568)checks.primaryCTAInFirstViewport=heroShowcase.getBoundingClientRect().bottom<=innerHeight+1;
-     if(innerWidth>=375&&innerWidth<=430&&innerHeight>=667)checks.enquiryCTAInFirstViewport=heroEnquiry.getBoundingClientRect().bottom<=innerHeight+1;
+     checks.partnerContent=['opportunities','showcase','process','enquire'].every(id=>document.getElementById(id))&&document.querySelectorAll('.solution-card').length===2;
+     checks.conversionHeadline=document.querySelector('.solutions-hero h1').textContent==='Give your golfers more reasons to play.';
+     const solutions=[...document.querySelectorAll('.solution-card')];
+     checks.solutionCards=solutions.map(c=>c.querySelector('h2').textContent).join('|')==='Virtual Golf Events|Your Virtual Golf Course'&&solutions[0].querySelector('.btn').href.endsWith('/golf/partnerships/events/')&&solutions[1].querySelector('.btn').href.endsWith('/golf/partnerships/course/');
+     const heroActions=[...document.querySelectorAll('.solution-hero-actions .btn')];
+     checks.solutionActions=heroActions.length===2&&heroActions[0].href.endsWith('/golf/partnerships/events/')&&heroActions[1].href.endsWith('/golf/partnerships/course/');
+     if(innerWidth<=430&&innerHeight>=568)checks.bothSolutionsInFirstViewport=heroActions.every(a=>a.getBoundingClientRect().bottom<=innerHeight+1);
      checks.scopeLater=!/permissions|suitability|agreed scope/.test(document.querySelector('.partner-hero').innerText+' '+document.getElementById('opportunities').innerText)&&document.getElementById('process').innerText.includes('permissions');
-     checks.proofStatus=document.querySelector('.partner-proof .availability').textContent.trim()==='Live'&&document.querySelector('.partner-demo-copy .availability').textContent.trim()==='Playable Preview';
-
+     checks.proofStatus=[...document.querySelectorAll('.solution-proof-card .availability')].map(a=>a.textContent.trim()).join('|')==='Live|Playable Preview';
+     checks.proofRoutes=document.querySelector('.solution-proof-card a').href==='https://www.theirishpar.com/DailyChallenge/'&&document.querySelectorAll('.solution-proof-card a')[1].href.endsWith('/golf/partnerships/showcase/');
+     checks.enquiry=document.querySelector('#enquire .btn').href.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry&body=');
     }
-    if(route==='showcase'){checks.showcaseCards=document.querySelectorAll('.showcase-card').length===2;checks.publicDemos=[...document.querySelectorAll('.showcase-card .btn')].map(a=>a.href).join('|')==='https://gavinolearygh.github.io/TIPDailyPlatform/partner-event/public.html|https://gavinolearygh.github.io/TIPDailyPlatform/estate-vegetation/public.html';checks.noDeveloperLinks=![...document.querySelectorAll('a[href]')].some(a=>/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships/.test(a.href));checks.enquiry=document.querySelector('#enquire .btn').href.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry');}
+    if(route==='partnerEvents'||route==='partnerCourse'){
+     const event=route==='partnerEvents';
+     checks.solutionContent=['formats','demo','process','enquire'].every(id=>document.getElementById(id))&&document.querySelectorAll('.solution-format-grid article').length===3;
+     const heroCTA=document.querySelector('.solution-hero-actions .btn');checks.enquiryAction=heroCTA.hash==='#enquire';
+     if(innerWidth<=430&&innerHeight>=568)checks.enquiryInFirstViewport=heroCTA.getBoundingClientRect().bottom<=innerHeight+1;
+     checks.solutionHeadline=document.querySelector('h1').textContent===(event?'Bring your golfing community together.':'Bring your own course into the digital world.');
+     const demo=document.querySelector('#demo .solution-evidence-copy .btn');
+     checks.focusedDemo=demo.href==='https://gavinolearygh.github.io/TIPDailyPlatform/'+(event?'partner-event/public.html':'estate-vegetation/public.html')&&document.querySelector('#demo .availability').textContent.trim()==='Playable Preview'&&!!document.querySelector('.solution-evidence-art img')?.naturalWidth;
+     const mail=new URL(document.querySelector('#enquire .btn').href);
+     checks.tailoredEnquiry=mail.protocol==='mailto:'&&mail.pathname==='theirishpar@gmail.com'&&mail.searchParams.get('subject')==='TIPGolf Partnership Enquiry - '+(event?'Virtual Golf Event':'Virtual Course')&&mail.searchParams.get('body').includes(event?'Event date or target period:':'Course location:')&&mail.searchParams.get('body').includes(event?'Intended participants / audience:':'Preferred scope');
+     checks.demoDisclosure=event?document.querySelector('#demo').innerText.includes('Fictional event. No actual donation, prize or live leaderboard.'):document.querySelector('figcaption').textContent.includes('not a partner-course replica')&&document.querySelector('.partner-proof .availability').textContent.trim()==='Live';
+     checks.solutionCrossLinks=!!document.querySelector('#enquire a[href="../'+(event?'course':'events')+'/"]')&&!!document.querySelector('#enquire a[href="../"]');
+     checks.scopeLater=!/permissions|suitability/.test(document.querySelector('.solutions-hero').innerText)&&document.getElementById('process').innerText.includes('permissions');
+    }
+    if(route==='showcase'){checks.solutionReturnLinks=!!document.querySelector('.showcase-card a[href="../events/"]')&&!!document.querySelector('.showcase-card a[href="../course/"]');checks.showcaseCards=document.querySelectorAll('.showcase-card').length===2;checks.publicDemos=[...document.querySelectorAll('.showcase-card .btn')].map(a=>a.href).join('|')==='https://gavinolearygh.github.io/TIPDailyPlatform/partner-event/public.html|https://gavinolearygh.github.io/TIPDailyPlatform/estate-vegetation/public.html';checks.noDeveloperLinks=![...document.querySelectorAll('a[href]')].some(a=>/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships/.test(a.href));checks.enquiry=document.querySelector('#enquire .btn').href.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry');}
     return {checks,width:innerWidth,height:innerHeight,header:document.querySelector('.header').getBoundingClientRect().height,scrollWidth:root.scrollWidth,clientWidth:root.clientWidth,cardCount:cards.length};
    },{products,route,path,clubhouse});
    if(width<=1200){
@@ -128,7 +140,7 @@ for(const [width,height] of viewports){
    await page.keyboard.press('Escape');result.checks.switcherEscape=await switcher.getAttribute('aria-expanded')==='false'&&await switcher.evaluate(el=>el===document.activeElement);
    await switcher.click();await panel.locator('.tip-product-nav__close').click();
    result.checks.switcherClose=await switcher.getAttribute('aria-expanded')==='false'&&await switcher.evaluate(el=>el===document.activeElement);
-   if((route==='home'||route==='partners'||route==='showcase')&&(width===390&&height===844||width===1363)){
+   if((['home','partners','partnerEvents','partnerCourse','showcase'].includes(route))&&(width===390&&height===844||width===1363)){
     await page.screenshot({path:'qa-artifacts/'+route+'-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'}); await page.screenshot({path:'qa-artifacts/'+route+'-hero-'+width+'x'+height+'.png',animations:'disabled'});
     if(route==='partners')await page.locator('#opportunities').screenshot({path:'qa-artifacts/partners-offers-'+width+'x'+height+'.png',animations:'disabled'});
     if(route==='home')await page.locator('#partnerships').screenshot({path:'qa-artifacts/home-partnerships-'+width+'x'+height+'.png',animations:'disabled'});
@@ -142,7 +154,7 @@ for(const [width,height] of viewports){
   await page.close();
  }
 }
-// Check homepage geometry is unchanged from the approved V4.8.1 commit.
+// Check homepage geometry is unchanged from the approved V4.8.2 commit.
 const baselineComparisons=[];
 if(process.env.TIP_BASELINE_ORIGIN){
  for(const [width,height] of [[320,568],[390,844]]){
@@ -157,17 +169,34 @@ if(process.env.TIP_BASELINE_ORIGIN){
   await page.close();
  }
 }
-// Exercise two public partner entry paths and the legacy anchor. Never submit/open email.
+// Exercise both conversion paths, legacy entry points and focused showcase return links.
 const journey=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
 await journey.goto(origin);await journey.locator('.menu-toggle').click();await journey.locator('#navigation .nav-partners').click();
 const navPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/');
-await journey.locator('.partner-hero-copy a[href="#enquire"]').click();
-const enquiryPass=new URL(journey.url()).hash==='#enquire'&&await journey.locator('#enquire .btn').getAttribute('href').then(h=>h.startsWith('mailto:theirishpar@gmail.com?subject=TIPGolf%20Partnership%20Enquiry'));
+await journey.locator('.solution-hero-actions a[href="events/"]').click();
+const eventPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/events/');
+await journey.locator('.solution-hero-actions a[href="#enquire"]').click();
+const eventEnquire=new URL(journey.url()).hash==='#enquire'&&await journey.locator('#enquire .btn').getAttribute('href').then(h=>h.includes('TIPGolf%20Partnership%20Enquiry%20-%20Virtual%20Golf%20Event'));
+await journey.locator('#enquire a[href="../course/"]').click();
+const coursePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/course/');
+await journey.locator('.solution-hero-actions a[href="#enquire"]').click();
+const courseEnquire=new URL(journey.url()).hash==='#enquire'&&await journey.locator('#enquire .btn').getAttribute('href').then(h=>h.includes('TIPGolf%20Partnership%20Enquiry%20-%20Virtual%20Course'));
+await journey.locator('#enquire a[href="../"]').click();
+const backPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/');
 await journey.goto(origin);await journey.locator('#partnerships .btn').click();
-const homePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/')&&await journey.locator('h1').textContent()==='Your course. Your community. More ways to play.';
+const homePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/')&&await journey.locator('h1').textContent()==='Give your golfers more reasons to play.';
+await journey.locator('.solution-hero-actions a[href="course/"]').click();
+const directCoursePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/course/');
 await journey.goto(origin+'golf/#partnerships');await journey.locator('#partnerships .btn').click();
 const legacyPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/');
-await journey.locator('.partner-hero-copy a[href="showcase/"]').click();const showcasePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/showcase/');await journey.locator('#enquire a[href="../"]').click();const backPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/');const journeyPass=navPass&&enquiryPass&&homePass&&legacyPass&&showcasePass&&backPass;console.log('PARTNER_JOURNEY '+JSON.stringify({navPass,enquiryPass,homePass,legacyPass,showcasePass,backPass,journeyPass}));if(!journeyPass)failed++;await journey.close();
+await journey.locator('#showcase a[href="showcase/"]').click();
+const showcasePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/showcase/');
+await journey.locator('.showcase-card a[href="../events/"]').click();
+const returnEventPass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/events/');
+await journey.goto(origin+'golf/partnerships/showcase/');await journey.locator('.showcase-card a[href="../course/"]').click();
+const returnCoursePass=new URL(journey.url()).pathname.endsWith('/golf/partnerships/course/');
+const journeyChecks={navPass,eventPass,eventEnquire,coursePass,courseEnquire,backPass,homePass,directCoursePass,legacyPass,showcasePass,returnEventPass,returnCoursePass};const journeyPass=Object.values(journeyChecks).every(Boolean);
+console.log('PARTNER_JOURNEY '+JSON.stringify({...journeyChecks,journeyPass}));if(!journeyPass)failed++;await journey.close();
 
 // Verify external destination reachability with read-only GETs, no game actions or data writes.
 const external=[];
@@ -187,12 +216,12 @@ const projectionPass=await projectedRow.getAttribute('href')==='https://gavinole
 console.log('PAGES PROJECTION: '+(projectionPass?'PASS':'FAIL'));if(!projectionPass)failed++;
 await projectionContext.close();
 const linkAudit=[]; const ctx=await browser.newContext();const p=await ctx.newPage();const urls=new Set();for(const path of Object.values(routes)){await p.goto(origin+path);for(const href of await p.locator('a[href]').evaluateAll(a=>a.map(x=>x.href)))urls.add(href)}for(const href of urls){if(href.startsWith('mailto:')){linkAudit.push({href,result:'MAILTO PRESERVED — not sent'});continue}try{const u=new URL(href);if(u.origin===new URL(origin).origin){const r=await p.goto(href);const exists=!u.hash||await p.evaluate(()=>!!document.getElementById(decodeURIComponent(location.hash.slice(1))));linkAudit.push({href,status:r?.status()??200,fragment:exists,result:exists&&(r?.ok()??true)?'PASS':'CHECK'})}else if(!process.env.TIP_BRAND_ISOLATED&&href!==clubhouse&&!Object.values(products).some(x=>x[3]===href)){const r=await ctx.request.get(href,{timeout:12000,maxRedirects:6});linkAudit.push({href,status:r.status(),result:r.ok()?'REACHABLE':'CHECK'})}}catch(e){linkAudit.push({href,result:'NOT TESTED',error:e.message})}}await ctx.close();console.log('URL_AUDIT '+JSON.stringify(linkAudit));console.log('EXTERNAL '+JSON.stringify(external));
-await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.8.2',designVersion:'1.1.0',report,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
+await fs.writeFile('qa-artifacts/results.json',JSON.stringify({websiteVersion:'4.8.3',designVersion:'1.1.0',report,projectionPass,baselineComparisons,journeyPass,external,linkAudit},null,2));
 await browser.close();console.log('RESPONSIVE SUMMARY: '+(report.length-failed)+'/'+report.length+' passing route/viewport combinations');if(failed||linkAudit.some(x=>x.result==='CHECK'||x.result==='NOT TESTED'))process.exitCode=1;
 
 if(process.env.TIP_TEST_WEBKIT==='1'){
  const safari=await webkit.launch({headless:true});
- for(const route of ['','golf/partnerships/','golf/partnerships/showcase/'])for(const [width,height] of [[320,568],[390,844],[1363,936],[667,375]]){
+ for(const route of ['','golf/partnerships/','golf/partnerships/events/','golf/partnerships/course/','golf/partnerships/showcase/'])for(const [width,height] of [[320,568],[390,844],[1363,936],[667,375]]){
   const page=await safari.newPage({viewport:{width,height},reducedMotion:'reduce'});
   await page.goto(origin+route);
   const scrolled=width<=1200?await scrolledMenuChecks(page):{};const scrolledPass=Object.values(scrolled).every(Boolean);

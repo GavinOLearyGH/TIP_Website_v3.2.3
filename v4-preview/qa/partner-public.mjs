@@ -17,7 +17,8 @@ try{
   assert.equal(await p.evaluate(k=>document.documentElement.dataset[k],dataset),expected,await p.locator('body').innerText());
  };
  const noDev=async()=>assert.equal(await p.locator('a[href]').evaluateAll(a=>a.filter(x=>x.getClientRects().length&&/configure\.html|organiser\.html|commercial-partnership|course-development|marketing-partnerships|estate-back-nine/.test(x.href)).length),0);
- await p.goto(showcase);assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.8.2');
+ await p.goto(web+'golf/partnerships/');assert.equal(await p.locator('meta[name=tip-website-version]').getAttribute('content'),'4.8.3');
+ await p.locator('.solution-hero-actions a[href="events/"]').click();assert.ok(p.url().endsWith('/golf/partnerships/events/'));
  await p.getByRole('link',{name:'Try the event demo'}).click();await assertReady('eventState','ready');
  assert.equal(p.url(),base+'partner-event/public.html');await noDev();
  assert.equal(await p.locator('#remaining').innerText(),'5');
@@ -39,7 +40,8 @@ try{
  await p.screenshot({path:'qa-artifacts/public-event-result.png',fullPage:true});
  await p.getByRole('link',{name:'Back to showcase'}).first().click();
  await p.waitForURL(showcase);
- await p.getByRole('link',{name:'Explore the course',exact:false}).click();
+ await p.locator('.showcase-card a[href="../course/"]').click();assert.ok(p.url().endsWith('/golf/partnerships/course/'));
+ await p.getByRole('link',{name:'View an example virtual course'}).click();
  await assertReady('terrainState','ready');assert.equal(p.url(),base+'estate-vegetation/public.html');await noDev();
  assert.equal(await p.locator('#export-plan').isVisible(),false);assert.equal(await p.locator('.routing-study').isVisible(),false);
  assert.ok(await p.locator('#map').isVisible());
@@ -49,6 +51,6 @@ try{
  await p.waitForTimeout(1200);await p.screenshot({path:'qa-artifacts/public-course-aerial.png',fullPage:true});
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  await p.getByRole('link',{name:'Back to showcase'}).click();await p.waitForURL(showcase);
- console.log('PASS PUBLIC PARTNERSHIP: showcase → free event → real tee shot → result → showcase → interactive course map/aerial → showcase. Fixed session scope, hidden internal controls, no page errors.');
+ console.log('PASS PUBLIC PARTNERSHIP: TIPPartnerships → event solution → free event → real tee shot → result → showcase → course solution → interactive course map/aerial → showcase. Fixed session scope, hidden internal controls, no page errors.');
  await ctx.close();
 }finally{await browser.close()}
