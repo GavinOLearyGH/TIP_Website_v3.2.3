@@ -1,4 +1,4 @@
-name: Website V4.8.3 preview QA
+name: Website V4.9.0 preview QA
 on:
   push:
     paths:
@@ -28,9 +28,9 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tip-website-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/v4-preview/ >/dev/null && break; sleep 1; done
-          mkdir -p /tmp/tip-v482-baseline
-          git archive fd6661690cb91a06d61695b06fda4f3a1a36bedb v4-preview assets | tar -x -C /tmp/tip-v482-baseline
-          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/tip-v482-baseline > /tmp/tip-website-baseline-http.log 2>&1 &
+          mkdir -p /tmp/tip-v483-baseline
+          git archive cb6b2972cbb26be6e3f82f7d8ec0b905453aa530 v4-preview assets | tar -x -C /tmp/tip-v483-baseline
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/tip-v483-baseline > /tmp/tip-website-baseline-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8766/v4-preview/ >/dev/null && break; sleep 1; done
           TIP_BASELINE_ORIGIN=http://127.0.0.1:8766/v4-preview/ TIP_BRAND_ISOLATED=1 TIP_TEST_WEBKIT=1 node v4-preview/qa/check.mjs
       - name: Verify published Pages routes and identity assets
@@ -43,6 +43,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tip-website-v483-browser-evidence
+          name: tip-website-v490-browser-evidence
           path: qa-artifacts/
           retention-days: 30

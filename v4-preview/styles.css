@@ -717,3 +717,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
  .solution-evidence-copy .btn{width:100%}
 }
 @media(max-width:360px){.solutions-hero h1{font-size:2.2rem}.solution-hero-actions .btn{padding-inline:12px;font-size:15px}.solution-card{padding:16px}}
+
+/* V4.9 — The operating Workshop is distinct from the digital product preview. */
+.page-home .home-studio{background:var(--deep);color:var(--paper)}
+.home-studio .section-head .eyebrow{color:#b8d9bc}
+.home-studio .section-head p:not(.eyebrow),.home-workshop-copy p,.studio-digital-heading p{color:#e0eee4}
+.home-workshop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,52px);padding:clamp(16px,3vw,32px);background:var(--forest);border:1px solid #ffffff30;border-radius:var(--tip-radius-lg)}
+.workshop-art{min-width:0;overflow:hidden;border:1px solid #ffffff30;border-radius:var(--tip-radius-md);background:var(--deep)}
+.workshop-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.workshop-art figcaption{padding:9px 12px;color:#e0eee4;font-size:12px;line-height:1.45;background:var(--deep)}
+.home-workshop-copy{min-width:0}
+.home-workshop-copy h3{font:500 clamp(2rem,4.1vw,3.65rem)/1.04 Georgia,serif;letter-spacing:-.05em;margin-bottom:12px}
+.home-workshop-copy p{font-size:clamp(15px,1.4vw,18px);max-width:46ch}
+.home-workshop-copy .actions{margin-top:18px;gap:8px 16px}
+.home-studio .home-workshop-copy a:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--deep)}
+.studio-digital-heading{margin:26px 0 12px;padding-top:24px;border-top:1px solid #ffffff38}
+.studio-digital-heading h3{font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-.025em;margin-bottom:4px;color:var(--paper)}
+.studio-digital-heading p{font-size:14px}
+.home-studio .studio-digital{color:var(--ink)}
+.page-studio .studio-app-section{background:var(--cream)}
+.studio-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.studio-tool-grid .service-detail{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);min-width:0}
+.studio-tool-grid .text-link{margin-top:auto}
+@media(max-width:760px){
+ .home-workshop{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}
+ .workshop-art img{max-height:230px}
+ .home-workshop-copy .actions{margin-top:12px;gap:4px 12px}
+ .studio-digital-heading{margin-top:22px;padding-top:18px}
+ .studio-tool-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+}
