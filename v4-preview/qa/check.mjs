@@ -70,11 +70,17 @@ async function livePulseChecks(engine){
   animation.currentTime=1900;const end=getComputedStyle(dot).boxShadow;
   const after=dot.getBoundingClientRect(),badgeAfter=badge.getBoundingClientRect();
   const stable=(a,b)=>['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<.1);
-  return {duration,repeat,start,middle,end,pass:duration==='3s'&&repeat==='infinite'&&start!==middle&&middle!==end&&stable(before,after)&&stable(badgeBefore,badgeAfter)&&getComputedStyle(dot).opacity==='1'&&getComputedStyle(dot).backgroundColor===color&&other.every(d=>getComputedStyle(d).animationName==='none')};
+  const result={duration,repeat,start,middle,end,pass:duration==='3s'&&repeat==='infinite'&&start!==middle&&middle!==end&&stable(before,after)&&stable(badgeBefore,badgeAfter)&&getComputedStyle(dot).opacity==='1'&&getComputedStyle(dot).backgroundColor===color&&other.every(d=>getComputedStyle(d).animationName==='none')};
+  // Resume the paused inspection animation, then test the preference change during normal playback.
+  animation.play();await animation.ready;return result;
  });
  await page.emulateMedia({reducedMotion:'reduce'});
- const reduced=await page.evaluate(()=>{const dot=document.querySelector('.quick-play .availability.live>span');return getComputedStyle(dot).animationName==='none'&&getComputedStyle(dot).opacity==='1'&&dot.getAnimations().length===0});
- await page.close();return {normal,reduced,pass:normal.pass&&reduced};
+ // Media changes and animation cancellation may be applied on the next rendering frame.
+ const reducedState=()=>{const dot=document.querySelector('.quick-play .availability.live>span'),s=getComputedStyle(dot);return {preference:matchMedia('(prefers-reduced-motion:reduce)').matches,animation:s.animationName,shadow:s.boxShadow,opacity:s.opacity,active:dot.getAnimations().filter(a=>a.playState!=='idle').length}};
+ await page.waitForFunction(()=>{const d=document.querySelector('.quick-play .availability.live>span'),s=getComputedStyle(d);return matchMedia('(prefers-reduced-motion:reduce)').matches&&s.animationName==='none'&&s.boxShadow==='none'&&d.getAnimations().every(a=>a.playState==='idle')},null,{timeout:4000}).catch(()=>{});
+ const state=await page.evaluate(reducedState);
+ const reduced=state.preference&&state.animation==='none'&&state.shadow==='none'&&state.opacity==='1'&&state.active===0;
+ await page.close();return {normal,reduced,state,pass:normal.pass&&reduced};
 }
 await fs.mkdir('qa-artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});

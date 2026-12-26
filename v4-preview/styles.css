@@ -773,3 +773,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--tip-focus);outline-
 @media(prefers-reduced-motion:no-preference){
  .page-home .quick-play .availability.live>span{animation:tip-live-pulse 3s ease-out infinite}
 }
+@media(prefers-reduced-motion:reduce){
+ .page-home .quick-play .availability.live>span{animation:none;box-shadow:none}
+}
